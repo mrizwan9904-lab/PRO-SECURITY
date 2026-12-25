@@ -47,8 +47,8 @@
 - Field classification hardened: labels/headings no longer hide the
   real focused field; hidden signup forms no longer block login chips;
   payment/message/search fields never receive a chip.
-- Same package and signing key as before — install over the old app,
-  do not uninstall.
+- First public release: download the APK and extension zip from the
+  Releases page, install, and create your vault.
 
 ### Documentation
 

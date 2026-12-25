@@ -28,15 +28,14 @@ Extension akeli poori chalti hai — kisi desktop app ki zaroorat nahi.
 
 1. `PRO-SECURITY.apk` download karke install karen. Android agar
    "unknown apps" ki ijazat mange to apne browser/files app ko allow karen.
-2. App kholen aur vault banayen, ya Continue with Google se purana
+2. App kholen aur vault banayen, ya Continue with Google se apna
    backup wapas layen.
 3. **Settings → Autofill** mein ja kar PRO SECURITY ko **default
    autofill service** select karen. Is ke baghair login screens par
    chip nahi ayegi.
 
-**Update karte waqt:** nayi APK purani app ke **upar** install karen.
-Uninstall **mat** karen — uninstall karne se phone par mojood vault
-delete ho sakti hai.
+Ye pehli public release hai. APK download karke install karen aur
+apna vault banayen.
 
 ---
 
@@ -181,7 +180,7 @@ Settings mein ye cheezen milti hain:
 - **Google Drive backup** sab se asan hai (Section 3 dekhen).
 - **Export** se encrypted backup file bana kar apne paas rakh sakte hain.
   Ye file bhi master password ke baghair nahi khulti.
-- **Restore/Import** karte waqt purana vault pehle mehfooz kar liya jata
+- **Restore/Import** karte waqt maujooda vault pehle mehfooz kar liya jata
   hai, taake ghalti ho to wapas ja saken.
 - Naya phone ya naya computer ho to: app/extension install karen,
   Continue with Google karen, master password daalen — sab wapas aa

@@ -80,10 +80,9 @@ changes.
 
 ## 8. Updates
 
-Updates may change features or fix defects. Install Android updates
-over the existing app; do not uninstall first, or the local vault may
-be deleted. Continued use after an update means you accept the updated
-software under these terms.
+This is the first public release. Future updates may change features
+or fix defects. Continued use after an update means you accept the
+updated software under these terms.
 
 ## 9. Changes to these terms
 

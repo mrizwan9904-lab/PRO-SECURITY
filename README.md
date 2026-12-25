@@ -37,8 +37,8 @@ The extension works fully on its own — no desktop app is required.
 4. In Settings, set PRO SECURITY as the default autofill service so the
    "Verify to fill login" chip appears on login screens.
 
-Updating: install the new APK over the old app — do not uninstall, your
-vault stays.
+This is the first public release. Download the APK, install it, and
+create your vault to get started.
 
 ## Privacy summary
 
