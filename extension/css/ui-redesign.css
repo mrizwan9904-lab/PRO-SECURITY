@@ -1,0 +1,240 @@
+
+/* PRO SECURITY — UI/UX REDESIGN v2.4.26
+   Visual-only layer: preserves existing IDs, JS hooks and interaction model.
+   Theme-aware: all emphasis comes from the active semantic accent variables.
+*/
+:root{
+  --ux-radius-xl:18px;
+  --ux-radius-lg:14px;
+  --ux-radius-md:11px;
+  --ux-radius-sm:8px;
+  --ux-gap:12px;
+  --ux-shadow:0 18px 50px rgba(0,0,0,.22);
+  --ux-shadow-soft:0 8px 24px rgba(0,0,0,.14);
+  --ux-focus:color-mix(in srgb,var(--accent, #D4AF37) 42%,transparent);
+}
+
+/* ===== Shared surfaces ===== */
+.topbar,.panel,.card,.list-box,.stat-card,.item-card,.theme-card,.sec-level-card,
+.row-card,.settings-card,.site-card,.gate-box{
+  border-radius:var(--ux-radius-lg)!important;
+  box-shadow:var(--ux-shadow-soft);
+  border-width:1px!important;
+}
+button,input,select,textarea{font-family:inherit}
+button{transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--ux-focus)!important;outline-offset:2px;
+}
+
+/* ===== Dashboard navigation: compact tabs, NOT pill-shaped ===== */
+.top-tabs{
+  gap:4px!important;
+  padding:5px!important;
+  border-radius:12px!important;
+  background:color-mix(in srgb,var(--card,#181818) 92%,transparent)!important;
+  border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 13%,var(--card-border,#333))!important;
+}
+.top-tabs .nav-group{gap:3px!important}
+.top-tabs .nav-item{
+  border-radius:9px!important;
+  padding:9px 13px!important;
+  min-height:38px;
+  border:1px solid transparent!important;
+  background:transparent!important;
+  position:relative;
+}
+.top-tabs .nav-item:hover{
+  background:color-mix(in srgb,var(--accent,#D4AF37) 8%,transparent)!important;
+}
+.top-tabs .nav-item.active{
+  background:color-mix(in srgb,var(--accent,#D4AF37) 12%,var(--card,#181818))!important;
+  border-color:color-mix(in srgb,var(--accent,#D4AF37) 24%,transparent)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent,#D4AF37) 5%,transparent);
+}
+.top-tabs .nav-item.active:after{
+  content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;
+  border-radius:2px;background:var(--accent,#D4AF37);
+}
+.brand{gap:10px!important}
+.brand img,.brand .brand-icon{filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--accent,#D4AF37) 20%,transparent))}
+
+/* Dashboard content hierarchy */
+.content{padding:22px!important}
+.panel{padding:20px!important}
+.panel h1,.panel h2,.panel h3{letter-spacing:-.02em}
+.list-box{padding:16px!important}
+.row-card{padding:13px 15px!important}
+.stat-card{padding:15px!important}
+
+/* ===== Mini popup ===== */
+.mini-shell{
+  border-radius:16px!important;
+  padding:14px!important;
+}
+.ps-header{
+  padding:4px 2px 12px!important;
+  border-bottom:1px solid color-mix(in srgb,var(--accent,#D4AF37) 14%,var(--border,#333))!important;
+  margin-bottom:12px!important;
+}
+.ps-brand{font-weight:750!important;letter-spacing:.02em}
+.status-line{border-radius:10px!important}
+.summary-row{gap:8px!important}
+.summary-cell{
+  border-radius:11px!important;
+  padding:10px 8px!important;
+  border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 12%,var(--border,#333))!important;
+}
+.site-card{padding:12px!important}
+.btn-outline,.btn-primary,.btn-secondary,.btn{
+  border-radius:10px!important;
+  min-height:38px;
+}
+
+/* ===== Vault ===== */
+.view-container{padding:20px!important}
+.form-group{margin-bottom:14px!important}
+input,select,textarea{
+  border-radius:10px!important;
+  min-height:40px;
+}
+.mp-requirements,.captcha-box,.info-box{
+  border-radius:11px!important;
+}
+.link-btn{border-radius:8px!important}
+
+/* ===== Notes ===== */
+.pn-shell{border-radius:16px!important;overflow:hidden}
+.pn-sidebar{border-right:1px solid color-mix(in srgb,var(--accent,#D4AF37) 12%,var(--border,#333))!important}
+.pn-filter-tabs{
+  padding:4px!important;border-radius:10px!important;
+  background:color-mix(in srgb,var(--accent,#D4AF37) 5%,var(--card,#181818))!important;
+}
+.pn-filter-tab{
+  border-radius:7px!important;
+  background:transparent!important;
+}
+.pn-filter-tab.active{
+  background:color-mix(in srgb,var(--accent,#D4AF37) 12%,var(--card,#181818))!important;
+  color:var(--accent,#D4AF37)!important;
+}
+.pn-icon-btn{border-radius:8px!important}
+.pn-list>*{border-radius:10px!important}
+.pn-editor{border-radius:0!important}
+.pn-editor-top{padding:12px 16px!important}
+
+/* ===== Browser lock / authentication ===== */
+body:has(.box){
+  background:
+    radial-gradient(900px 520px at 50% -10%,color-mix(in srgb,var(--accent,#D4AF37) 10%,transparent),transparent 65%),
+    var(--bg-top,#0e0e0e)!important;
+}
+.box{
+  width:min(430px,calc(100vw - 28px))!important;
+  max-height:92vh!important;
+  padding:28px 28px 22px!important;
+  border-radius:20px!important;
+  border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 25%,var(--card-border,#333))!important;
+  box-shadow:0 28px 80px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.04)!important;
+  backdrop-filter:blur(20px)!important;
+}
+.box .lock-icon,.box .lock-shield-wrap .lock-icon{
+  width:58px;height:58px;border-radius:16px!important;
+  margin-bottom:14px!important;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--accent,#D4AF37) 16%,transparent)!important;
+}
+.box h2{font-size:22px!important;font-weight:700!important;letter-spacing:-.025em}
+.box .subtitle{font-size:12.5px!important;line-height:1.55!important;max-width:330px;margin:5px auto 18px!important}
+.step-label{font-size:10px!important;letter-spacing:.12em!important}
+.method-group{gap:8px}
+.method-btn{
+  margin:0!important;
+  padding:12px!important;
+  min-height:62px;
+  border-radius:12px!important;
+  border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 15%,var(--key-border,#333))!important;
+  background:color-mix(in srgb,var(--card,#181818) 78%,var(--accent,#D4AF37) 3%)!important;
+}
+.method-btn:hover{
+  transform:translateY(-1px);
+  background:color-mix(in srgb,var(--accent,#D4AF37) 9%,var(--card,#181818))!important;
+  border-color:color-mix(in srgb,var(--accent,#D4AF37) 48%,var(--key-border,#333))!important;
+}
+.method-btn .m-icon{
+  width:38px!important;height:38px!important;border-radius:10px!important;
+  background:color-mix(in srgb,var(--accent,#D4AF37) 10%,transparent)!important;
+}
+.m-title{font-weight:700!important}
+.m-desc{line-height:1.35}
+.m-badge{font-size:8px!important;padding:3px 7px!important}
+.more-methods-toggle{
+  margin-top:3px;border-top:1px solid color-mix(in srgb,var(--accent,#D4AF37) 10%,transparent);
+  padding-top:12px!important;
+}
+.mf-progress{height:3px!important;margin:6px 0 18px!important}
+.mf-progress-seg{height:3px!important;border-radius:2px!important}
+
+.dots{gap:11px!important;margin:16px 0!important}
+.dot{width:13px;height:13px!important}
+.keypad{gap:8px!important;margin-top:10px!important}
+.key{
+  min-height:48px!important;padding:10px 0!important;
+  border-radius:10px!important;
+  border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 18%,var(--key-border,#333))!important;
+  background:color-mix(in srgb,var(--accent,#D4AF37) 6%,var(--card,#181818))!important;
+}
+.key:hover{background:color-mix(in srgb,var(--accent,#D4AF37) 13%,var(--card,#181818))!important}
+.password-field{margin:12px 0 8px!important}
+.password-field input{min-height:46px!important;border-radius:10px!important;border-width:1px!important}
+.fingerprint-btn{border-radius:12px!important;padding:17px 0!important}
+.pattern-grid{width:205px!important;height:205px!important}
+.toggle-row{border-radius:10px!important;border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 10%,transparent)}
+.lock-footer{border-top-width:1px!important}
+.links{font-size:11.5px!important}
+.toast{border:1px solid color-mix(in srgb,var(--accent,#D4AF37) 20%,transparent);box-shadow:var(--ux-shadow-soft)}
+
+@media(max-width:480px){
+  .box{padding:24px 18px 18px!important}
+  .content{padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+/* ===== NAV CONTRAST FIX — v2.4.27 =====
+   Navigation labels must follow the theme's readable foreground, not the
+   accent's "on-accent" color. This prevents dark text on dark themes and
+   white text on light themes. */
+.top-tabs .nav-item,
+.top-tabs .nav-item > span:last-child {
+  color: var(--theme-text-strong, var(--text-primary, var(--text))) !important;
+  text-shadow: none !important;
+}
+
+.top-tabs .nav-item .ico,
+.top-tabs .nav-item .ico svg {
+  color: var(--theme-accent, var(--accent, var(--gold))) !important;
+}
+
+.top-tabs .nav-item:hover,
+.top-tabs .nav-item:focus-visible {
+  color: var(--theme-text-strong, var(--text-primary, var(--text))) !important;
+  background: color-mix(in srgb, var(--theme-accent, var(--accent)) 10%, var(--theme-surface-2, var(--card))) !important;
+}
+
+/* Selected tab uses a tinted accent surface instead of a solid accent fill,
+   so the label always remains readable in both dark and light themes. */
+.top-tabs .nav-item.active {
+  color: var(--theme-text-strong, var(--text-primary, var(--text))) !important;
+  background: color-mix(in srgb, var(--theme-accent, var(--accent)) 14%, var(--theme-surface-2, var(--card))) !important;
+  border-color: color-mix(in srgb, var(--theme-accent, var(--accent)) 48%, var(--theme-border, var(--border))) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent),
+    0 4px 14px color-mix(in srgb, var(--theme-accent, var(--accent)) 14%, transparent) !important;
+}
+
+.top-tabs .nav-item.active .ico,
+.top-tabs .nav-item.active .ico svg {
+  color: var(--theme-accent-hover, var(--gold-light, var(--accent))) !important;
+}

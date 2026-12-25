@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <title>Pro Password Manager</title>
+  <link rel="stylesheet" href="css/animations.css">
+  <script src="shared/theme-sync.js"></script>
+  <style>
+    :root {
+      /* 🏆 Black Gold (Premium) - default */
+      --bg-color: #0D0D0D;
+      --card-bg: #1A1A1A;
+      --accent: #D4AF37; --accent-rgb: 212,175,55;
+      --accent-hover: #E5C158;
+      --text-main: #F5F5F5;
+      --text-muted: #B8B8B8;
+      --danger: #EF4444;
+      --success: #22C55E;
+      --border: #2A2A2A;
+      --input-bg: #0D0D0D;
+      --accent-dim: rgba(var(--accent-rgb),0.3);
+      /* Shared theme aliases: metallic UI and dashboard-style components use these names. */
+      --gold: var(--accent);
+      --gold-light: var(--accent-hover);
+      --card: var(--card-bg);
+      --text: var(--text-main);
+      --card-border: var(--border);
+      --on-gold: var(--bg-color);
+    }
+    :root[data-theme="midnight"] {
+      --bg-color: #0B1120;
+      --card-bg: #172033;
+      --accent: #3B82F6; --accent-rgb: 59,130,246;
+      --accent-hover: #60A5FA;
+      --text-main: #FFFFFF;
+      --text-muted: #94A3B8;
+      --border: #24304A;
+      --input-bg: #0B1120;
+    }
+    :root[data-theme="cybergreen"] {
+      --bg-color: #000000;
+      --card-bg: #101010;
+      --accent: #00E676; --accent-rgb: 0,230,118;
+      --accent-hover: #66FFA6;
+      --text-main: #E5E5E5;
+      --text-muted: #9CA3AF;
+      --border: #232323;
+      --input-bg: #000000;
+    }
+    :root[data-theme="purple"] {
+      --bg-color: #121018;
+      --card-bg: #1D1A27;
+      --accent: #8B5CF6; --accent-rgb: 139,92,246;
+      --accent-hover: #A78BFA;
+      --text-main: #FFFFFF;
+      --text-muted: #B4AEC7;
+      --border: #2A2635;
+      --input-bg: #121018;
+    }
+    :root[data-theme="red"] {
+      --bg-color: #141414;
+      --card-bg: #1F1F1F;
+      --accent: #DC2626; --accent-rgb: 220,38,38;
+      --accent-hover: #F87171;
+      --text-main: #FFFFFF;
+      --text-muted: #B8B8B8;
+      --danger: #F87171;
+      --border: #2A2A2A;
+      --input-bg: #141414;
+    }
+    :root[data-theme="lightgold"] {
+      --bg-color: #FAFAFA;
+      --card-bg: #FFFFFF;
+      --accent: #D4AF37; --accent-rgb: 212,175,55;
+      --accent-hover: #B8952C;
+      --text-main: #111827;
+      --text-muted: #6B7280;
+      --danger: #DC2626;
+      --success: #16A34A;
+      --border: #E5E7EB;
+      --input-bg: #FFFFFF;
+    }
+    :root[data-theme="orange"] {
+      --bg-color: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --accent: #FF5A1F; --accent-rgb: 255,90,31;
+      --accent-hover: #E8501A;
+      --text-main: #221B14;
+      --text-muted: #8A7F72;
+      --danger: #DC2626;
+      --success: #16A34A;
+      --border: #EFE7DD;
+      --input-bg: #FFFFFF;
+    }
+    :root[data-theme="silver"] {
+      --bg-color: #F3F4F6;
+      --card-bg: #FFFFFF;
+      --accent: #6B7280; --accent-rgb: 107,114,128;
+      --accent-hover: #565C66;
+      --text-main: #1F2328;
+      --text-muted: #6B7280;
+      --danger: #DC2626;
+      --success: #16A34A;
+      --border: #DFE1E6;
+      --input-bg: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Trebuchet MS', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+    textarea:focus-visible, [tabindex]:focus-visible, [role="button"]:focus-visible {
+      outline: 2px solid var(--gold, var(--accent, #d4af37));
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    /* Dedicated Password Generator tab */
+    .generator-view { max-width: 760px; margin: 0 auto; padding: 28px 22px 36px; }
+    .generator-header { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:18px; }
+    .generator-kicker { color:var(--gold-light); font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; margin-bottom:5px; }
+    .generator-header h2 { color:var(--text); font-size:24px; line-height:1.15; margin-bottom:6px; }
+    .generator-header p { color:var(--text-secondary); font-size:12px; line-height:1.5; }
+    .generator-status { display:inline-flex; align-items:center; gap:7px; flex:0 0 auto; padding:7px 10px; border:1px solid color-mix(in srgb,var(--gold) 38%,var(--border)); border-radius:999px; color:var(--gold-light); background:color-mix(in srgb,var(--card) 82%,var(--gold) 18%); font-size:11px; font-weight:800; }
+    .generator-status-dot { width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 9px currentColor; }
+    .generator-result-card, .generator-options-card { border:1px solid var(--border); border-radius:14px; background:var(--card); box-shadow:0 8px 24px color-mix(in srgb,var(--theme-shadow) 35%,transparent); }
+    .generator-result-card { padding:18px; margin-bottom:12px; }
+    .generator-result-label { color:var(--text-secondary); font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; margin-bottom:9px; }
+    .generator-result-row { display:flex; align-items:center; gap:10px; }
+    .generator-result-value { flex:1; min-width:0; padding:14px 15px; border:1px solid color-mix(in srgb,var(--gold) 35%,var(--border)); border-radius:10px; background:color-mix(in srgb,var(--bg) 86%,var(--gold) 14%); color:var(--text); font-family:'Cascadia Mono','Consolas',monospace; font-size:18px; font-weight:700; letter-spacing:.04em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .generator-refresh { width:46px; height:46px; display:grid; place-items:center; flex:0 0 46px; border:1px solid var(--border); border-radius:10px; background:var(--card); color:var(--gold-light); cursor:pointer; }
+    .generator-refresh:hover { border-color:var(--gold); background:color-mix(in srgb,var(--card) 82%,var(--gold) 18%); }
+    .generator-options-card { padding:18px; }
+    .generator-section-title { color:var(--text); font-size:12px; font-weight:800; margin-bottom:16px; }
+    .generator-length { margin-bottom:17px; }
+    .generator-length label { color:var(--text-secondary); display:flex; justify-content:space-between; font-size:12px; }
+    .generator-length label strong { color:var(--gold-light); }
+    .generator-length input[type="range"] { width:100%; margin:8px 0 2px; accent-color:var(--gold); }
+    .generator-range-labels { display:flex; justify-content:space-between; color:var(--text-secondary); font-size:10px; }
+    .generator-checks { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .generator-checks label { display:flex; align-items:center; gap:8px; padding:10px 11px; border:1px solid var(--border); border-radius:9px; color:var(--text-secondary); background:color-mix(in srgb,var(--bg) 72%,var(--card) 28%); cursor:pointer; }
+    .generator-checks label:hover { border-color:var(--gold); color:var(--text); }
+    .generator-checks input { accent-color:var(--gold); }
+    .generator-primary-btn { width:100%; margin-top:14px; padding:12px 16px; font-weight:800; }
+    .generator-hint { color:var(--text-secondary); text-align:center; font-size:10.5px; line-height:1.5; margin-top:10px; }
+    @media (max-width:620px) {
+      .generator-view { padding:20px 14px 28px; }
+      .generator-header { flex-direction:column; }
+      .generator-checks { grid-template-columns:1fr; }
+      .generator-result-value { font-size:15px; }
+    }
+
+    /* Vault-specific metallic surface system. The centralized theme runtime
+       supplies --theme-base/highlight/shadow/gradient so every theme gets
+       the same brushed-metal construction instead of the old flat cards. */
+    .vault-toolbar,
+    .vault-search,
+    .vault-filter-select,
+    .item-card,
+    .vault-fab-option,
+    .generator-result-card,
+    .generator-options-card {
+      background-color: var(--card);
+      background-image:
+        linear-gradient(135deg, color-mix(in srgb, var(--theme-highlight) 20%, transparent) 0%, transparent 25%, transparent 62%, color-mix(in srgb, var(--theme-base) 8%, transparent) 100%),
+        linear-gradient(165deg, color-mix(in srgb, var(--card) 94%, white 6%), color-mix(in srgb, var(--card) 99%, var(--theme-shadow) 1%) 48%, color-mix(in srgb, var(--card) 92%, var(--theme-base) 8%));
+      border-color: color-mix(in srgb, var(--border) 58%, var(--theme-base) 42%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.12), 0 6px 18px color-mix(in srgb, var(--theme-shadow) 22%, transparent);
+    }
+
+    .vault-toolbar .vault-search,
+    .vault-toolbar .vault-filter-select {
+      background-image: linear-gradient(145deg, color-mix(in srgb, var(--theme-highlight) 10%, var(--input-bg) 90%), color-mix(in srgb, var(--input-bg) 94%, var(--theme-base) 6%));
+    }
+
+    .item-card:hover,
+    .vault-fab-option:hover {
+      border-color: var(--theme-base);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.20), 0 8px 22px color-mix(in srgb, var(--theme-shadow) 28%, transparent), 0 0 0 1px color-mix(in srgb, var(--theme-base) 18%, transparent);
+    }
+
+    .generator-result-card,
+    .generator-options-card {
+      border-color: color-mix(in srgb, var(--border) 55%, var(--theme-base) 45%);
+    }
+
+    .generator-result-value {
+      background-image: linear-gradient(145deg, color-mix(in srgb, var(--theme-highlight) 10%, var(--bg) 90%), color-mix(in srgb, var(--bg) 92%, var(--theme-base) 8%));
+      border-color: color-mix(in srgb, var(--theme-base) 42%, var(--border) 58%);
+    }
+
+    .btn, .generator-refresh {
+      background-image: var(--theme-gradient) !important;
+      border-color: color-mix(in srgb, var(--theme-base) 70%, white 30%) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 5px 16px color-mix(in srgb, var(--theme-shadow) 28%, transparent) !important;
+    }
+
+    .vault-fab {
+      background-image: var(--theme-gradient) !important;
+      border-color: color-mix(in srgb, var(--theme-base) 72%, white 28%) !important;
+      color: var(--on-accent, #fff) !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.26), 0 8px 24px color-mix(in srgb, var(--theme-shadow) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--theme-base) 18%, transparent) !important;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Views container */
+    .view-container {
+      width: 100%;
+      padding: 16px 22px;
+    }
+
+    #setupView, #unlockView, #pinUnlockView, #pinSetupView, #settingsView,
+    #vaultView, #addItemView, #genView, #itemDetailView, #unlockingView {
+      animation: rise .3s ease;
+    }
+
+    /* Inputs & Buttons */
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+    .mp-requirements { margin: -4px 0 14px; padding: 10px 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 10px; }
+    .mp-req { font-size: 11.5px; color: var(--text-muted); padding: 2px 0; display: flex; align-items: center; gap: 6px; transition: color .15s ease; }
+    .mp-req .mp-req-icon { font-size: 12px; width: 14px; text-align: center; }
+    .mp-req.met { color: var(--success); }
+    .mp-req.met .mp-req-icon::before { content: "✓"; }
+    .mp-req:not(.met) .mp-req-icon::before { content: "○"; }
+    input[type="password"], input[type="text"], select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-main);
+      font-size: 13px;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb),0.12);
+    }
+    select { cursor: pointer; }
+
+    .btn {
+      width: 100%;
+      padding: 11px;
+      background: var(--accent);
+      color: var(--on-accent, var(--bg-color));
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: filter .15s, transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+    }
+    .btn:hover { filter: brightness(1.08); box-shadow: 0 0 16px var(--accent-dim); }
+    .btn:active { transform: scale(0.97); box-shadow: none; }
+    .btn-secondary { background: var(--border); color: var(--text-main); margin-top: 8px; }
+    .btn-secondary:hover { background: #475569; filter: none; }
+
+    /* Cards & Lists */
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color .15s, transform .2s cubic-bezier(.2,.8,.2,1), box-shadow .2s;
+    }
+    .item-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+    /* Compact density (Dashboard > Settings > Density): tighter rows so
+       more logins fit on screen at once, for people with large vaults. */
+    html[data-density="compact"] .item-card { padding: 7px 12px; margin-bottom: 4px; gap: 10px; }
+    html[data-density="compact"] .item-icon { width: 32px; height: 32px; font-size: 15px; }
+    html[data-density="compact"] .item-age { display: none; }
+    html[data-density="compact"] .item-title { font-size: 13px; }
+    html[data-density="compact"] .item-sub { font-size: 11px; }
+    .item-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+    }
+    .item-icon-login { background: rgba(var(--accent-rgb),0.1); border-color: rgba(var(--accent-rgb),0.35); }
+    .item-icon-card { background: rgba(56,189,248,0.1); border-color: rgba(56,189,248,0.35); }
+    .item-icon-note { background: rgba(148,163,184,0.12); border-color: rgba(148,163,184,0.35); }
+    .item-info { flex: 1; overflow: hidden; }
+    .item-title { font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-age { font-size: 10.5px; color: var(--text-muted); opacity: .75; margin-top: 2px; }
+    .item-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+    .icon-btn {
+      background: var(--border);
+      border: none;
+      color: var(--text-main);
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, color .15s, transform .1s;
+    }
+    .icon-btn:hover { background: var(--accent); color: var(--on-accent, var(--bg-color)); }
+    .icon-btn:active { transform: scale(0.9); }
+    @keyframes favPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.4) rotate(-10deg); }
+      100% { transform: scale(1); }
+    }
+    .fav-pop { animation: favPop .35s ease; }
+    .btn-view {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, color .15s, transform .1s;
+    }
+    .btn-view:hover { background: var(--accent); color: var(--on-accent, var(--bg-color)); }
+    .btn-view:active { transform: scale(0.95); }
+
+    /* Generator Box */
+    .gen-result {
+      background: var(--input-bg);
+      border: 1px solid var(--accent);
+      padding: 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 15px;
+      text-align: center;
+      word-break: break-all;
+      color: var(--accent);
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+    .badge-strong { background: rgba(34,197,94,0.2); color: var(--success); }
+    .badge-weak { background: rgba(239,68,68,0.2); color: var(--danger); }
+
+    .hidden { display: none !important; }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 22px;
+      letter-spacing: 10px;
+      text-align: center;
+    }
+    .pin-input:focus { outline: none; border-color: var(--accent); }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+      width: auto;
+      display: block;
+      margin: 10px auto 0;
+    }
+    .info-box {
+      background: rgba(56,189,248,0.08);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+    hr.sep { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+    @keyframes pvlShake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-8px); }
+      40%, 60% { transform: translateX(8px); }
+    }
+    .pvl-shake { animation: pvlShake .45s ease; }
+
+    .search-wrap { position: relative; }
+    .search-wrap input { padding-right: 32px; font-size: 13.5px; }
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 4px 6px;
+      line-height: 1;
+    }
+    .search-clear-btn:hover { color: var(--accent); }
+
+    .view-back-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0 0 12px 0;
+      display: block;
+    }
+    .view-back-btn:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .item-tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+    .tag-chip {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb),0.12);
+      border: 1px solid rgba(var(--accent-rgb),0.3);
+      border-radius: 10px;
+      padding: 2px 8px;
+    }
+    .item-totp-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 6px 5px 10px;
+    }
+    .item-totp-code {
+      font-family: monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      transition: color .2s;
+    }
+    @keyframes pulseGlowDanger {
+      0%, 100% { text-shadow: 0 0 6px rgba(239,68,68,0.3); }
+      50% { text-shadow: 0 0 14px rgba(239,68,68,0.8); }
+    }
+    .item-totp-code-low { color: var(--danger); animation: pulseGlowDanger 1s ease-in-out infinite; }
+    .item-totp-time { font-size: 10px; color: var(--text-muted); min-width: 20px; }
+    .item-totp-copy {
+      background: var(--border);
+      border: none;
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, color .15s;
+    }
+    .item-totp-copy:hover { background: var(--accent); color: var(--on-accent, var(--bg-color)); }
+
+    .item-dup-badge {
+      font-size: 10px;
+      color: var(--danger);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    #bulkActionBar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+    .bulk-action-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bulk-action-buttons .btn {
+      width: auto;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      margin-top: 0;
+    }
+
+    #btnToggleSelect.active-select { background: var(--accent); color: var(--on-accent, var(--bg-color)); border-color: var(--accent); }
+
+    .vault-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .vault-search { flex: 2; min-width: 200px; }
+    .vault-filter-select { flex: 1; min-width: 130px; }
+    .vault-toolbar .icon-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+    /* Floating action button: fixed to the iframe viewport, never affected by
+       the toolbar/card button styles. The old .btn + .vault-fab combination
+       inherited the metallic .btn gradient in some theme/load-order cases,
+       making the button look like a solid gold circle with no visible icon. */
+    .vault-fab-wrap {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .vault-fab {
+      width: 50px !important;
+      min-width: 50px !important;
+      max-width: 50px !important;
+      height: 50px !important;
+      min-height: 50px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-radius: 50% !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: var(--card-bg) !important;
+      background-image: none !important;
+      color: var(--accent) !important;
+      border: 1.5px solid var(--accent) !important;
+      box-shadow: 0 8px 24px rgba(0,0,0,.24), 0 0 0 1px rgba(var(--accent-rgb),.12) !important;
+      flex-shrink: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease, background-color .18s ease;
+    }
+    .vault-fab:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: color-mix(in srgb, var(--card-bg) 86%, var(--accent) 14%) !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,.28), 0 0 0 4px rgba(var(--accent-rgb),.10) !important;
+    }
+    .vault-fab:active { transform: scale(.96); }
+    .vault-fab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .vault-fab-icon {
+      width: 21px !important;
+      height: 21px !important;
+      display: block !important;
+      color: var(--accent) !important;
+      stroke: currentColor;
+      transition: transform .2s cubic-bezier(.22,1,.36,1);
+    }
+    .vault-fab-wrap.open .vault-fab-icon { transform: rotate(45deg); }
+
+    .vault-fab-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0;
+      width: auto;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(8px) scale(.9);
+      pointer-events: none;
+      transition: opacity .15s, transform .15s;
+    }
+    .vault-fab-wrap.open .vault-fab-option {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .vault-fab-option-label {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .vault-fab-option-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      flex: none;
+    }
+    .vault-fab-option:hover .vault-fab-option-circle { border-color: var(--accent); }
+
+    .item-select-checkbox {
+      width: 16px;
+      height: 16px;
+      margin-right: 10px;
+      align-self: center;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+    .item-card-selected { border-color: var(--accent); background: rgba(var(--accent-rgb),0.06); }
+
+    .pvl-clip-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      z-index: 9999;
+      min-width: 220px;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+    .pvl-clip-toast-label { display:flex; justify-content:space-between; margin-bottom:6px; }
+    .pvl-clip-toast-bar-track { height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+    .pvl-clip-toast-bar-fill { height: 100%; width: 100%; background: var(--accent); transition: width 1s linear; }
+
+    .pvl-undo-toast {
+      position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+      background: var(--card-bg); border: 1px solid var(--accent); border-radius: 10px;
+      padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); z-index: 9999;
+      display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: var(--text-main);
+      animation: rise .2s ease both;
+    }
+    .pvl-undo-toast-btn {
+      background: transparent; border: none; color: var(--accent); font-weight: 700;
+      cursor: pointer; padding: 6px; border-radius: 6px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pvl-undo-toast-btn svg { width: 18px; height: 18px; display: block; }
+    .pvl-undo-toast-btn:hover { background: rgba(var(--accent-rgb),0.12); }
+
+    .btn-busy { opacity: .85; cursor: wait !important; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-spinner {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
+      animation: pvlSpin .7s linear infinite; flex-shrink: 0;
+    }
+    @keyframes pvlSpin { to { transform: rotate(360deg); } }
+
+    .material-symbols-rounded {
+      display: inline-flex; align-items: center; justify-content: center;
+      line-height: 1; vertical-align: middle;
+    }
+    .icon-svg { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; }
+
+    /* Modern segmented password-strength meter (replaces the old thin
+       single-color fill bar). 4 rounded segments light up left-to-right
+       per strength tier, plus a small strength icon next to the label so
+       the result reads at a glance instead of only via text/color. */
+    .pw-strength-wrap { margin-top: 8px; }
+    .pw-strength-bar { display: flex; gap: 4px; }
+    .pw-strength-seg {
+      flex: 1; height: 7px; border-radius: 4px; background: var(--border);
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    .pw-strength-row {
+      display: flex; align-items: center; gap: 5px; margin-top: 6px; min-height: 15px;
+    }
+    .pw-strength-icon { display: inline-flex; width: 14px; height: 14px; flex-shrink: 0; }
+    .pw-strength-icon svg { width: 100%; height: 100%; }
+    .pw-strength-label { font-size: 11px; font-weight: 600; }
+
+    /* Password field label row: label on the left, generate-password
+       trigger (icon-only, hover tooltip via title=) on the right so the
+       generator is discoverable right where it's needed, without eating
+       extra vertical space in the Add/Edit form. */
+    .pw-field-label-row {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;
+    }
+    .pw-field-label-row label { margin-bottom: 0; }
+    .pw-generate-wrap { position: relative; }
+    .pw-generate-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; padding: 0; border-radius: 7px;
+      background: var(--border); border: none; color: var(--text-main);
+      cursor: pointer; transition: background .15s, color .15s, transform .1s;
+    }
+    .pw-generate-btn svg { width: 15px; height: 15px; }
+    .pw-generate-btn:hover, .pw-generate-btn.active { background: var(--accent); color: var(--on-accent, var(--bg-color)); }
+    .pw-generate-btn:active { transform: scale(0.92); }
+
+    /* Two-option generator menu: Random Password vs Passphrase. Each row
+       carries an icon + title + one-line description so both modes are
+       self-explanatory on first glance ("easy to explore") without needing
+       a separate help screen. */
+    .pw-generate-menu {
+      position: absolute; top: calc(100% + 6px); right: 0; z-index: 40;
+      width: 240px; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      padding: 6px; animation: pwGenMenuIn .12s ease;
+    }
+    @keyframes pwGenMenuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+    .pw-generate-menu.hidden { display: none; }
+    .pw-generate-menu-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: transparent; border: none; border-radius: 8px;
+      padding: 8px 9px; cursor: pointer; text-align: left; color: var(--text-main);
+      transition: background .12s;
+    }
+    .pw-generate-menu-item:hover, .pw-generate-menu-item:focus-visible { background: var(--input-bg); outline: none; }
+    .pw-generate-menu-icon {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(var(--accent-rgb),0.12); color: var(--accent);
+    }
+    .pw-generate-menu-icon svg { width: 16px; height: 16px; }
+    .pw-generate-menu-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .pw-generate-menu-title { font-size: 12.5px; font-weight: 600; }
+    .pw-generate-menu-desc { font-size: 10.5px; color: var(--text-muted); white-space: normal; line-height: 1.3; }
+
+    /* Confirm Password field: quiet by default, only speaks up once both
+       fields have something in them so a fresh/empty form isn't nagging
+       the person before they've typed anything. */
+    .pw-confirm-msg { font-size: 11px; margin-top: 6px; min-height: 14px; display: flex; align-items: center; gap: 5px; }
+    .pw-confirm-msg.match { color: var(--success, #22c55e); }
+    .pw-confirm-msg.mismatch { color: var(--danger); }
+    .pw-confirm-msg svg { width: 13px; height: 13px; flex-shrink: 0; }
+    #itemPasswordConfirm.pw-input-mismatch { border-color: var(--danger); }
+    #itemPasswordConfirm.pw-input-match { border-color: var(--success, #22c55e); }
+
+    /* Standalone Generator tab: Random vs Passphrase mode toggle */
+    .gen-mode-toggle { display: flex; gap: 6px; margin-bottom: 14px; }
+    .gen-mode-btn {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding: 12px 8px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input-bg); color: var(--text-muted); cursor: pointer;
+      font-size: 11.5px; font-weight: 600; transition: background .15s, color .15s, border-color .15s;
+    }
+    .gen-mode-btn svg { width: 18px; height: 18px; }
+    .gen-mode-btn.active { background: rgba(var(--accent-rgb),0.14); border-color: var(--accent); color: var(--accent); }
+    .gen-mode-btn:hover:not(.active) { border-color: var(--accent-dim); }
+    /* CAPTCHA widget shown on the Unlock Vault screen after repeated
+       failed attempts (see js/captcha.js). */
+    .captcha-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .captcha-box label { font-size: 12px; color: var(--text-muted, var(--text-main)); display: block; margin-bottom: 6px; }
+    .captcha-canvas-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .captcha-canvas-row canvas { border-radius: 8px; border: 1px solid var(--border); flex: 1; min-width: 0; }
+    .captcha-refresh-btn {
+      width: 38px; height: 38px; flex-shrink: 0; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--text-muted, var(--text-main)); cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .captcha-refresh-btn:hover { color: var(--accent); border-color: var(--accent); }
+    .captcha-box input {
+      width: 100%; box-sizing: border-box; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; color: var(--text-main); font-size: 14px; letter-spacing: 1px;
+    }
+    .captcha-box input:focus { outline: none; border-color: var(--accent); }
+  </style>
+  <link rel="stylesheet" href="css/password-visibility.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+
+  <script src="shared/icons.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+  <link rel="stylesheet" href="css/ui-redesign.css">
+</head>
+<body>
+
+  <div class="view-container">
+
+    <!-- VIEW: SETUP MASTER PASSWORD -->
+    <div id="setupView" class="hidden">
+      <h3 style="margin-bottom: 8px;">Create Master Vault</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+        Zero-Knowledge Architecture: Your Master Password encrypts your data locally. Choose a strong key.
+      </p>
+      <div class="form-group">
+        <label>Master Password</label>
+        <input type="password" id="setupPass" placeholder="Enter strong password">
+      </div>
+      <div class="mp-requirements" id="mpRequirements">
+        <div class="mp-req" id="reqLength"><span class="mp-req-icon"></span>At least 8 characters</div>
+        <div class="mp-req" id="reqUpper"><span class="mp-req-icon"></span>One uppercase letter (A–Z)</div>
+        <div class="mp-req" id="reqLower"><span class="mp-req-icon"></span>One lowercase letter (a–z)</div>
+        <div class="mp-req" id="reqNumber"><span class="mp-req-icon"></span>One number (0–9)</div>
+        <div class="mp-req" id="reqSpecial"><span class="mp-req-icon"></span>One special character (!@#$%...)</div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Master Password</label>
+        <input type="password" id="setupPassConfirm" placeholder="Re-enter password">
+      </div>
+      <button type="button" class="btn" id="btnCreateVault">Create Encrypted Vault</button>
+    </div>
+
+    <!-- VIEW: UNLOCK VAULT -->
+    <div id="unlockView" class="hidden">
+      <h3 style="margin-bottom: 8px;">Unlock Vault</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">Enter your Master Password. This also refreshes your PIN re-entry window.</p>
+      <div class="form-group">
+        <label>Master Password</label>
+        <input type="password" id="unlockPass" placeholder="Enter Master Password">
+      </div>
+      <div class="captcha-box hidden" id="mpCaptchaBox">
+        <label for="mpCaptchaInput">Too many wrong attempts - solve this to continue</label>
+        <div class="captcha-canvas-row">
+          <canvas id="mpCaptchaCanvas" width="220" height="50"></canvas>
+          <button type="button" class="captcha-refresh-btn" id="mpCaptchaRefreshBtn" title="Get a new challenge" aria-label="Get a new challenge">↻</button>
+        </div>
+        <input id="mpCaptchaInput" type="text" placeholder="Type what you see" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" class="btn" id="btnUnlock">Unlock Vault</button>
+      <button type="button" class="link-btn hidden" id="btnUsePinInstead">Use PIN instead</button>
+    </div>
+
+    <!-- VIEW: PIN QUICK UNLOCK (shown instead of Master Password once PIN is set, within 24 hrs) -->
+    <div id="pinUnlockView" class="hidden">
+      <h3 style="margin-bottom: 8px;">Enter PIN</h3>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px;">
+        Enter your PIN for quick access. (Master Password is required again periodically - configurable in Settings)
+      </p>
+      <div class="form-group">
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="pinUnlockInput" class="pin-input" placeholder="••••">
+      </div>
+      <div class="captcha-box hidden" id="pinCaptchaBox">
+        <label for="pinCaptchaInput">Too many wrong attempts - solve this to continue</label>
+        <div class="captcha-canvas-row">
+          <canvas id="pinCaptchaCanvas" width="220" height="50"></canvas>
+          <button type="button" class="captcha-refresh-btn" id="pinCaptchaRefreshBtn" title="Get a new challenge" aria-label="Get a new challenge">↻</button>
+        </div>
+        <input id="pinCaptchaInput" type="text" placeholder="Type what you see" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" class="btn" id="btnPinUnlock">Unlock with PIN</button>
+      <button type="button" class="link-btn" id="btnUsePasswordInstead">Use Master Password instead</button>
+    </div>
+
+    <!-- VIEW: UNLOCKING SUCCESS (brief transition after Master Password / PIN is verified) -->
+    <div id="unlockingView" class="hidden" style="text-align:center; padding-top:40px;">
+      <svg class="success-ring hidden" id="vaultUnlockCheck" viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+        <defs>
+          <linearGradient id="vaultSuccessGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent-hover)"/>
+            <stop offset="100%" stop-color="var(--accent)"/>
+          </linearGradient>
+        </defs>
+        <circle class="success-ring-circle" cx="40" cy="40" r="34" fill="none" stroke="url(#vaultSuccessGrad)" stroke-width="5" stroke-linecap="round" pathLength="1"/>
+        <path class="success-ring-check" d="M25 41 L35 51 L56 27" fill="none" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+      </svg>
+      <h3 style="margin-top:10px; color:var(--text-main);">Unlocked</h3>
+      <p id="unlockingSubtext" style="margin-top:4px; font-size:12px; color:var(--text-muted);">Decrypting your vault…</p>
+    </div>
+
+    <!-- VIEW: SET A PIN (offered right after vault creation / master password unlock) -->
+    <div id="pinSetupView" class="hidden">
+      <h3 style="margin-bottom: 8px;">Set a Quick-Access PIN (Optional)</h3>
+      <div class="info-box">
+        Instead of typing your Master Password every time, set an easy 4-6 digit PIN.
+        The Master Password will only be required again after your chosen re-entry period (default 1 day - adjustable later in Settings) - until then, unlock with just the PIN.
+      </div>
+      <div class="form-group">
+        <label>New PIN (4-6 digits)</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="pinSetupInput" class="pin-input" placeholder="••••">
+      </div>
+      <div class="form-group">
+        <label>Confirm PIN</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="pinSetupConfirm" class="pin-input" placeholder="••••">
+      </div>
+      <button type="button" class="btn" id="btnSetPin">Set PIN & Continue</button>
+      <button type="button" class="btn btn-secondary" id="btnSkipPin">Skip for Now</button>
+    </div>
+
+    <!-- VIEW: SETTINGS / MANAGE PIN -->
+    <div id="settingsView" class="hidden">
+      <button type="button" class="view-back-btn" data-back-to="vaultView">← Back to Vault</button>
+      <h3 style="margin-bottom: 12px;">PIN Lock Settings</h3>
+      <div class="status-row">
+        <span>Quick PIN Unlock</span>
+        <span id="pinStatusBadge" class="badge badge-weak">Off</span>
+      </div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">
+        For security, confirm your current Master Password before changing or removing your PIN.
+      </p>
+      <div class="form-group">
+        <label>Confirm Current Master Password</label>
+        <input type="password" id="settingsMpConfirm" placeholder="Current Master Password">
+      </div>
+      <div class="info-box" style="margin-bottom:12px;">
+        Changing the Master Password re-wraps the same vault encryption key. Your saved vault data and Quick PIN remain unchanged.
+      </div>
+      <div class="form-group">
+        <label>New Master Password</label>
+        <input type="password" id="settingsNewMasterPassword" placeholder="Enter new strong password" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label>Confirm New Master Password</label>
+        <input type="password" id="settingsNewMasterPasswordConfirm" placeholder="Re-enter new password" autocomplete="new-password">
+      </div>
+      <div class="mp-requirements" id="changeMpRequirements">
+        <div class="mp-req" id="changeReqLength"><span class="mp-req-icon"></span>At least 8 characters</div>
+        <div class="mp-req" id="changeReqUpper"><span class="mp-req-icon"></span>One uppercase letter</div>
+        <div class="mp-req" id="changeReqLower"><span class="mp-req-icon"></span>One lowercase letter</div>
+        <div class="mp-req" id="changeReqNumber"><span class="mp-req-icon"></span>One number</div>
+        <div class="mp-req" id="changeReqSpecial"><span class="mp-req-icon"></span>One special character</div>
+      </div>
+      <button type="button" class="btn" id="btnChangeMasterPassword">Change Master Password</button>
+      <hr class="sep">
+
+      <div class="form-group">
+        <label>Master Password required every</label>
+        <select id="mpReentryDays">
+          <option value="1">1 day</option>
+          <option value="7">7 days</option>
+          <option value="14">14 days</option>
+          <option value="30">30 days</option>
+          <option value="60">60 days</option>
+          <option value="90">90 days</option>
+        </select>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">
+          Between these check-ins your PIN unlocks the vault. Once this many days pass since you last typed your Master Password, the PIN stops working and the Master Password is required again.
+        </p>
+      </div>
+      <div class="form-group" style="display:flex; align-items:flex-start; gap:10px;">
+        <input type="checkbox" id="mpRequireOnRestart" style="width:auto; margin-top:3px;">
+        <label for="mpRequireOnRestart" style="margin:0;">
+          <span style="color:var(--text-main); font-weight:600; font-size:13px;">Require Master Password after Chrome restart</span><br>
+          <span style="font-size:11px; color:var(--text-muted);">When on, closing and reopening Chrome always asks for the Master Password, even if PIN or the re-entry window above would otherwise still allow a quick unlock. When off, only the re-entry window above decides.</span>
+        </label>
+      </div>
+      <hr class="sep">
+      <div class="form-group">
+        <label>New PIN (leave blank to keep current)</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="settingsNewPin" class="pin-input" placeholder="••••">
+      </div>
+      <div class="form-group">
+        <label>Confirm New PIN</label>
+        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="settingsNewPinConfirm" class="pin-input" placeholder="••••">
+      </div>
+      <button type="button" class="btn" id="btnSaveSettingsPin">Save / Update PIN</button>
+      <button type="button" class="btn btn-secondary" id="btnRemoveSettingsPin">Remove PIN</button>
+
+      <hr class="sep">
+      <div class="info-box">
+        Full vault backup/restore now lives in the dashboard's <strong>Backup</strong> section (covers both the vault and Browser Lock in one file). Use the importer below just for bringing logins in from another app.
+      </div>
+
+      <h3 style="margin: 20px 0 8px;"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l1.8 2h8.2A1.5 1.5 0 0 1 20.5 9v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span> Import From Another Password Manager</h3>
+      <div class="info-box">
+        Import logins exported as CSV or JSON from Chrome, Bitwarden, 1Password, Proton Pass, or similar apps. Columns/fields are matched automatically by name (title, url, username, password, TOTP) — this covers the common export formats, but very custom exports may need a quick column rename first. Rows are added alongside what's already in your vault; nothing existing is overwritten.
+      </div>
+      <div class="form-group">
+        <label>Source (for your reference — detection is automatic)</label>
+        <select id="importSourceFormat">
+          <option value="auto">Auto-detect</option>
+          <option value="chrome">Google Chrome (CSV)</option>
+          <option value="bitwarden">Bitwarden (CSV or JSON)</option>
+          <option value="1password">1Password (CSV)</option>
+          <option value="protonpass">Proton Pass (CSV or JSON)</option>
+          <option value="generic">Generic CSV / JSON</option>
+        </select>
+      </div>
+      <input type="file" id="importOtherFile" accept=".csv,.json,text/csv,application/json" class="hidden">
+      <button type="button" class="btn btn-secondary" id="btnImportOther"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l1.8 2h8.2A1.5 1.5 0 0 1 20.5 9v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span> Choose File to Import</button>
+      <div id="importOtherResult" style="font-size:12px; color:var(--text-muted); margin-top:8px;"></div>
+
+      <button type="button" class="btn btn-secondary" id="btnCloseSettings">Back to Vault</button>
+    </div>
+
+    <!-- VIEW: MAIN VAULT DASHBOARD -->
+    <div id="vaultView" class="hidden">
+      <div class="vault-toolbar">
+        <div class="search-wrap vault-search">
+          <input type="text" id="searchInput" placeholder="Search logins, cards, notes...">
+          <button type="button" id="btnClearSearch" class="search-clear-btn hidden" title="Clear search"><span class="material-symbols-rounded" style="font-size:12px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <select id="categoryFilter" class="vault-filter-select">
+          <option value="all">All Items</option>
+          <option value="favorites">Favorites</option>
+          <option value="duplicates">Duplicates</option>
+          <option value="logins">Logins</option>
+          <option value="cards">Cards</option>
+          <option value="notes">Notes</option>
+        </select>
+        <button type="button" class="icon-btn" id="btnToggleSelect" title="Select multiple"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="4.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M4.8 7l1 1 1.7-1.9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.5" y="14.5" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M11.5 6.5h9M11.5 17h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></button>
+        <div class="vault-fab-wrap" id="vaultFabWrap">
+          <button type="button" class="vault-fab-option" id="btnAddNote">
+            <span class="vault-fab-option-label">Secure Note</span>
+            <span class="vault-fab-option-circle"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1" fill="currentColor"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="15.5" cy="3.4" r="1" fill="currentColor"/><path d="M6 5.6C6 4.77157 6.67157 4.1 7.5 4.1H16.5C17.3284 4.1 18 4.77157 18 5.6V19.5C18 20.3284 17.3284 21 16.5 21H7.5C6.67157 21 6 20.3284 6 19.5V5.6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.75 10.25H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 13H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 15.75H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span></span>
+          </button>
+          <button type="button" class="vault-fab-option" id="btnAddCard">
+            <span class="vault-fab-option-label">Credit / Debit Card</span>
+            <span class="vault-fab-option-circle"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 14.3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>
+          </button>
+          <button type="button" class="vault-fab-option" id="btnAddLogin">
+            <span class="vault-fab-option-label">Login Credentials</span>
+            <span class="vault-fab-option-circle"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+          </button>
+          <button type="button" class="vault-fab" id="btnAddItem" title="Add new item" aria-label="Add new vault item" aria-expanded="false">
+            <svg class="vault-fab-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="bulkActionBar" class="hidden">
+        <span id="bulkSelectedCount">0 selected</span>
+        <div class="bulk-action-buttons">
+          <button type="button" class="btn btn-secondary" id="btnBulkTag"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.5 3.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-.3.7l-8.4 8.4a1 1 0 0 1-1.4 0l-6.7-6.7a1 1 0 0 1 0-1.4l8.4-8.4a1 1 0 0 1 .7-.3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor"/></svg></span> Add Tag</button>
+          <button type="button" class="btn btn-secondary" id="btnBulkFavorite"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8 2.6-5.4z"/></svg></span> Favorite</button>
+          <button type="button" class="btn btn-secondary" id="btnBulkDelete" style="color:var(--danger);"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7h14M9.5 7V5.3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M9 7v11.5a1.3 1.3 0 0 0 1.3 1.3h3.4A1.3 1.3 0 0 0 15 18.5V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Delete</button>
+          <button type="button" class="btn btn-secondary" id="btnBulkCancel">Cancel</button>
+        </div>
+      </div>
+
+      <div id="vaultItemList">
+        <!-- Rendered items here -->
+      </div>
+    </div>
+
+    <!-- VIEW: ITEM DETAIL (opened via "View Credential") -->
+    <div id="itemDetailView" class="hidden">
+      <button type="button" class="view-back-btn" data-back-to="vaultView">← Back to Vault</button>
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+        <h3 id="detailTitle" style="word-break: break-word; margin:0;"></h3>
+        <span style="display:flex; gap:4px;">
+        <button type="button" class="icon-btn" id="btnDetailEditTop" title="Edit" aria-label="Edit" style="font-size:18px;"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 20l.9-3.8L15.3 5.8a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L7.8 19.1 4 20z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 7.5l3 3" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+        <button type="button" class="icon-btn" id="btnDetailToggleFav" title="Toggle favorite" style="font-size:18px;"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8 2.6-5.4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span></button>
+        </span>
+      </div>
+
+      <div class="form-group" id="detailLoginUserRow">
+        <label>Username</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="detailUsername" readonly style="flex:1;">
+          <button type="button" class="icon-btn" id="btnDetailCopyUser" title="Copy Username"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8.5" y="8.5" width="10.5" height="11.5" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 8.5V6.6a1.6 1.6 0 0 0-1.6-1.6H6.6A1.6 1.6 0 0 0 5 6.6v7.3a1.6 1.6 0 0 0 1.6 1.6h1.9" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+        </div>
+      </div>
+
+      <div class="form-group" id="detailLoginPassRow">
+        <label>Password</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="password" id="detailPassword" data-no-password-toggle="true" readonly style="flex:1;">
+          <button type="button" class="icon-btn" id="btnDetailTogglePass" title="Show/Hide"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.5 12S5.8 5.8 12 5.8 21.5 12 21.5 12 18.2 18.2 12 18.2 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+          <button type="button" class="icon-btn" id="btnDetailCopyPass" title="Copy Password"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8.5" y="8.5" width="10.5" height="11.5" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 8.5V6.6a1.6 1.6 0 0 0-1.6-1.6H6.6A1.6 1.6 0 0 0 5 6.6v7.3a1.6 1.6 0 0 0 1.6 1.6h1.9" stroke="currentColor" stroke-width="1.5"/></svg></span></button>
+        </div>
+        <div class="pw-strength-wrap">
+          <div class="pw-strength-bar" id="detailPwStrengthBar">
+            <span class="pw-strength-seg"></span><span class="pw-strength-seg"></span><span class="pw-strength-seg"></span><span class="pw-strength-seg"></span>
+          </div>
+          <div class="pw-strength-row">
+            <span class="pw-strength-icon" id="detailPwStrengthIcon"></span>
+            <span id="detailPwStrengthLabel" class="pw-strength-label"></span>
+          </div>
+        </div>
+        <div id="detailBreachWarning" class="hidden" style="font-size:11px; color:var(--danger); margin-top:6px; font-weight:600;"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.2L21.3 19.8H2.7L12 4.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.7" r="0.9" fill="currentColor"/></svg></span> This password is one of the 10,000 most common/leaked passwords — change it.</div>
+      </div>
+
+      <div class="form-group hidden" id="detailTotpRow">
+        <label>2FA Code</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <div id="detailTotpCode" style="flex:1; font-size:20px; letter-spacing:3px; color:var(--accent); font-weight:700;">••• •••</div>
+          <button type="button" class="btn btn-secondary" id="btnDetailShowTotp" style="padding:6px 14px;">Show</button>
+          <span id="detailTotpTime" style="font-size:11px; color:var(--text-muted); min-width:24px;">--s</span>
+          <button type="button" class="icon-btn" id="btnDetailCopyTotp" title="Copy 2FA Code"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="13" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 9v4l2.5 1.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 2.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+        </div>
+      </div>
+
+      <div class="form-group hidden" id="detailUrlRow">
+        <label>Website</label>
+        <input type="text" id="detailUrl" readonly>
+      </div>
+
+      <!-- Card-type fields -->
+      <div class="form-group hidden" id="detailCardHolderRow">
+        <label>Cardholder Name</label>
+        <input type="text" id="detailCardHolder" readonly>
+      </div>
+      <div class="form-group hidden" id="detailCardNumberRow">
+        <label>Card Number</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="detailCardNumber" readonly style="flex:1;">
+          <button type="button" class="icon-btn" id="btnDetailCopyCardNumber" title="Copy Card Number"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 14.3h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>
+        </div>
+      </div>
+      <div class="form-group hidden" id="detailCardExpiryRow">
+        <label>Expiry</label>
+        <input type="text" id="detailCardExpiry" readonly>
+      </div>
+      <div class="form-group hidden" id="detailCardCvvRow">
+        <label>CVV</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="password" id="detailCardCvv" readonly style="flex:1;">
+          <button type="button" class="icon-btn" id="btnDetailCopyCvv" title="Copy CVV"><span class="material-symbols-rounded" style="font-size:18px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></svg></span></button>
+        </div>
+      </div>
+      <div class="form-group hidden" id="detailCardPinRow">
+        <label>Card PIN</label>
+        <input type="password" id="detailCardPin" readonly>
+      </div>
+
+      <!-- Note-type field -->
+      <div class="form-group hidden" id="detailNoteRow">
+        <label>Note Content</label>
+        <textarea id="detailNoteContent" readonly rows="6" style="width:100%; box-sizing:border-box; resize:vertical; background:var(--input-bg); border:1px solid var(--border); border-radius:6px; color:var(--text-main); padding:10px; font-family:inherit; font-size:13px;"></textarea>
+      </div>
+
+      <div class="form-group hidden" id="detailTagsRow">
+        <label>Tags</label>
+        <div id="detailTags" class="item-tags"></div>
+      </div>
+
+      <div class="form-group hidden" id="detailNotesRow">
+        <label>Notes</label>
+        <textarea id="detailNotes" readonly rows="3" style="width:100%; box-sizing:border-box; resize:vertical; background:var(--input-bg); border:1px solid var(--border); border-radius:6px; color:var(--text-main); padding:10px; font-family:inherit; font-size:13px;"></textarea>
+      </div>
+
+      <div class="form-group" id="detailMetaRow">
+        <label>Created / Updated</label>
+        <div id="detailMeta" style="font-size:12.5px; color:var(--text-muted);"></div>
+      </div>
+
+      <button type="button" class="btn" id="btnDetailEdit"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 20l.9-3.8L15.3 5.8a1.6 1.6 0 0 1 2.3 0l.6.6a1.6 1.6 0 0 1 0 2.3L7.8 19.1 4 20z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M13.5 7.5l3 3" stroke="currentColor" stroke-width="1.5"/></svg></span> Edit</button>
+      <button type="button" class="btn btn-secondary" id="btnDetailDelete"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7h14M9.5 7V5.3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M9 7v11.5a1.3 1.3 0 0 0 1.3 1.3h3.4A1.3 1.3 0 0 0 15 18.5V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Delete</button>
+      <button type="button" class="btn btn-secondary" id="btnDetailBack">Back to Vault</button>
+    </div>
+
+    <!-- VIEW: ADD / EDIT ITEM MODAL -->
+    <div id="addItemView" class="hidden">
+      <button type="button" class="view-back-btn" data-back-to="vaultView">← Back to Vault</button>
+      <h3 style="margin-bottom: 12px;" id="itemFormTitle">Add New Credentials</h3>
+      <div class="form-group">
+        <label>Item Type</label>
+        <select id="itemType">
+          <option value="login">Login Credentials</option>
+          <option value="card">Credit / Debit Card</option>
+          <option value="note">Secure Note</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="itemTitle" placeholder="e.g. Gmail / Facebook / HBL">
+      </div>
+      
+      <div id="loginFields">
+        <div class="form-group">
+          <label>Website URL</label>
+          <input type="text" id="itemUrl" placeholder="https://example.com">
+        </div>
+        <div class="form-group">
+          <label>Username / Email</label>
+          <input type="text" id="itemUsername" placeholder="user@example.com">
+        </div>
+        <div class="form-group">
+          <div class="pw-field-label-row">
+            <label for="itemPassword">Password</label>
+            <div class="pw-generate-wrap">
+              <button type="button" class="pw-generate-btn" id="btnItemPwGenerate" title="Generate password" aria-label="Generate password" aria-haspopup="true" aria-expanded="false"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 12.6-5.5M19.5 12a7.5 7.5 0 0 1-12.6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 3.5v3.5h-3.5M7 20.5V17h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <div class="pw-generate-menu hidden" id="itemPwGenerateMenu" role="menu">
+                <button type="button" class="pw-generate-menu-item" data-gen-mode="random" role="menuitem" title="Generate a random password">
+                  <span class="pw-generate-menu-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="8.3" cy="8.3" r="1.15" fill="currentColor"/><circle cx="15.7" cy="8.3" r="1.15" fill="currentColor"/><circle cx="12" cy="12" r="1.15" fill="currentColor"/><circle cx="8.3" cy="15.7" r="1.15" fill="currentColor"/><circle cx="15.7" cy="15.7" r="1.15" fill="currentColor"/></svg></span>
+                  <span class="pw-generate-menu-text">
+                    <span class="pw-generate-menu-title">Random Password</span>
+                    <span class="pw-generate-menu-desc">Mixed letters, numbers &amp; symbols</span>
+                  </span>
+                </button>
+                <button type="button" class="pw-generate-menu-item" data-gen-mode="passphrase" role="menuitem" title="Generate a memorable passphrase">
+                  <span class="pw-generate-menu-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                  <span class="pw-generate-menu-text">
+                    <span class="pw-generate-menu-title">Passphrase</span>
+                    <span class="pw-generate-menu-desc">Memorable phrase with uppercase, lowercase, numbers and symbols</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <input type="password" id="itemPassword" placeholder="Password" autocomplete="new-password">
+          <div class="pw-strength-wrap">
+            <div class="pw-strength-bar" id="pwStrengthBar">
+              <span class="pw-strength-seg"></span><span class="pw-strength-seg"></span><span class="pw-strength-seg"></span><span class="pw-strength-seg"></span>
+            </div>
+            <div class="pw-strength-row">
+              <span class="pw-strength-icon" id="pwStrengthIcon"></span>
+              <span id="pwStrengthLabel" class="pw-strength-label"></span>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="itemPasswordConfirm">Confirm Password</label>
+          <input type="password" id="itemPasswordConfirm" placeholder="Re-enter password" autocomplete="new-password">
+          <div class="pw-confirm-msg" id="pwConfirmMsg"></div>
+        </div>
+        <div class="form-group">
+          <label>2FA Secret Key (TOTP)</label>
+          <input type="text" id="itemTotp" placeholder="Base32 Secret, or paste an otpauth:// URI (Optional)">
+        </div>
+      </div>
+
+      <div id="cardFields" class="hidden">
+        <div class="form-group">
+          <label>Cardholder Name</label>
+          <input type="text" id="cardHolder" placeholder="Name as printed on card">
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <input type="text" id="cardNumber" inputmode="numeric" placeholder="1234 5678 9012 3456">
+        </div>
+        <div style="display:flex; gap:10px;">
+          <div class="form-group" style="flex:1;">
+            <label>Expiry (MM/YY)</label>
+            <input type="text" id="cardExpiry" placeholder="MM/YY">
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label>CVV</label>
+            <input type="password" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Card PIN (Optional)</label>
+          <input type="password" id="cardPin" inputmode="numeric" maxlength="6" placeholder="ATM/Card PIN">
+        </div>
+      </div>
+
+      <div id="noteFields" class="hidden">
+        <div class="form-group">
+          <label>Note Content</label>
+          <textarea id="noteContent" rows="6" placeholder="Write any secure note here..." style="width:100%; box-sizing:border-box; resize:vertical; background:var(--input-bg); border:1px solid var(--border); border-radius:6px; color:var(--text-main); padding:10px; font-family:inherit; font-size:13px;"></textarea>
+        </div>
+      </div>
+
+      <div class="form-group" id="itemTagsGroup">
+        <label>Tags (comma-separated)</label>
+        <input type="text" id="itemTags" placeholder="e.g. work, personal, urgent">
+      </div>
+
+      <div class="form-group" id="itemNotesGroup">
+        <label>Notes (optional)</label>
+        <textarea id="itemNotes" rows="3" placeholder="Any extra details..." style="width:100%; box-sizing:border-box; resize:vertical; background:var(--input-bg); border:1px solid var(--border); border-radius:6px; color:var(--text-main); padding:10px; font-family:inherit; font-size:13px;"></textarea>
+      </div>
+
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input type="checkbox" id="itemFavorite" style="width:auto;">
+        <label for="itemFavorite" style="margin:0;"><span class="material-symbols-rounded" style="font-size:15px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8 2.6-5.4z"/></svg></span> Mark as favorite</label>
+      </div>
+
+      <button type="button" class="btn" id="btnSaveItem">Save Encrypted Entry</button>
+      <button type="button" class="btn btn-secondary" id="btnCancelItem">Cancel</button>
+    </div>
+
+    <!-- VIEW: GENERATOR — dedicated standalone Generator tab -->
+    <div id="genView" class="hidden generator-view">
+      <div class="generator-header">
+        <div>
+          <div class="generator-kicker">PRO SECURITY</div>
+          <h2>Password Generator</h2>
+          <p>Create a strong, unique password without adding it to the Vault.</p>
+        </div>
+        <div class="generator-status" id="genStrengthStandalone">
+          <span class="generator-status-dot"></span>
+          <span id="genStrengthTextStandalone">Strong</span>
+        </div>
+      </div>
+
+      <div class="generator-result-card">
+        <div class="generator-result-label">Generated Password</div>
+        <div class="generator-result-row">
+          <div class="gen-result generator-result-value" id="genResultStandalone">Gen-Pass-123!</div>
+          <button type="button" class="icon-btn generator-refresh" id="btnRegenStandalone" title="Generate and copy" aria-label="Generate and copy">
+            <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 0 0-13.7-5.7L4 7.5M4 7.5V3.5M4 7.5h4M4 13a8 8 0 0 0 13.7 5.7L20 16.5M20 16.5v4M20 16.5h-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="generator-options-card">
+        <div class="generator-section-title">Generator Type</div>
+        <div class="gen-mode-toggle" id="genModeToggleStandalone" role="tablist">
+          <button type="button" class="gen-mode-btn active" data-gen-mode="random" role="tab" aria-selected="true" title="Mixed letters, numbers &amp; symbols">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="8.3" cy="8.3" r="1.15" fill="currentColor"/><circle cx="15.7" cy="8.3" r="1.15" fill="currentColor"/><circle cx="12" cy="12" r="1.15" fill="currentColor"/><circle cx="8.3" cy="15.7" r="1.15" fill="currentColor"/><circle cx="15.7" cy="15.7" r="1.15" fill="currentColor"/></svg>
+            <span>Random Password</span>
+          </button>
+          <button type="button" class="gen-mode-btn" data-gen-mode="passphrase" role="tab" aria-selected="false" title="Memorable phrase with uppercase, lowercase, numbers and symbols">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Passphrase</span>
+          </button>
+        </div>
+        <div class="generator-section-title">Password Options</div>
+        <div class="form-group generator-length">
+          <label for="genLengthStandalone">Length <strong><span id="lengthValStandalone">16</span></strong></label>
+          <input type="range" id="genLengthStandalone" min="8" max="32" value="16">
+          <div class="generator-range-labels"><span>8</span><span>32</span></div>
+        </div>
+        <div class="generator-checks" id="genChecksStandalone">
+          <label><input type="checkbox" id="chkUpperStandalone" checked> <span>Uppercase A-Z</span></label>
+          <label><input type="checkbox" id="chkLowerStandalone" checked> <span>Lowercase a-z</span></label>
+          <label><input type="checkbox" id="chkNumStandalone" checked> <span>Numbers 0-9</span></label>
+          <label><input type="checkbox" id="chkSymStandalone" checked> <span>Symbols !@#</span></label>
+        </div>
+        <p class="generator-hint" id="genPassphraseHintStandalone" style="display:none;margin:0;">Passphrases use memorable dictionary words joined together - easier to type and remember, still strong thanks to length.</p>
+      </div>
+
+      <button class="btn generator-primary-btn" id="btnGenerateStandalone" type="button">Generate New Password</button>
+      <p class="generator-hint">Generated passwords are copied to your clipboard for 30 seconds and are not saved automatically.</p>
+    </div>
+
+    <!-- VIEW: LOGIN HISTORY -->
+  </div>
+
+  <script src="shared/crypto.js"></script>
+  <script src="shared/vault-lib.js"></script>
+  <script src="js/captcha.js"></script>
+  <script src="vault.js"></script>
+  <script src="shared/password-visibility.js"></script>
+</body>
+</html>

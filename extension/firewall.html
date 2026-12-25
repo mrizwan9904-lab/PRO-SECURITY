@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Firewall</title>
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/metallic-theme.css">
+<style>
+  html, body { min-height:100%; }
+  body { overflow-y:auto; }
+  .fw-shell { max-width:980px; margin:0 auto; padding:28px 30px 56px; }
+  .fw-header { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .fw-header h1 { font-size:22px; font-weight:800; letter-spacing:-.02em; flex:1; margin:0; }
+  .fw-header > svg { width:26px; height:26px; color:var(--metal-accent,var(--accent)); }
+  .fw-intro { max-width:780px; color:var(--text-secondary,var(--text-muted)); font-size:12.5px; line-height:1.6; margin:0 0 20px; }
+  .fw-card { border:1px solid color-mix(in srgb,var(--metal-border) 65%,var(--metal-accent) 35%); border-radius:15px; background:var(--metal-card,var(--card-bg)); padding:18px 20px; margin-bottom:16px; box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 22px rgba(0,0,0,.12); }
+  .fw-card h2 { font-size:14px; font-weight:800; margin:0 0 4px; }
+  .fw-card .sub { font-size:11.5px; color:var(--text-secondary,var(--text-muted)); margin:0 0 12px; line-height:1.5; }
+  .fw-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-bottom:16px; }
+  .fw-stat { border:1px solid var(--metal-border); border-radius:12px; padding:12px; background:var(--metal-card); text-align:center; }
+  .fw-stat b { display:block; font-size:22px; font-weight:800; color:var(--metal-accent); }
+  .fw-stat span { font-size:10.5px; color:var(--text-secondary,var(--text-muted)); }
+  .fw-toggle { display:flex; align-items:center; gap:14px; padding:11px 0; border-top:1px solid color-mix(in srgb,var(--metal-border) 70%,transparent); }
+  .fw-toggle:first-of-type { border-top:0; }
+  .fw-toggle .txt { flex:1; min-width:0; }
+  .fw-toggle .txt b { font-size:13px; display:block; }
+  .fw-toggle .txt span { font-size:11.5px; color:var(--text-secondary,var(--text-muted)); line-height:1.45; }
+  .fw-switch { position:relative; width:42px; height:24px; flex:0 0 auto; }
+  .fw-switch input { opacity:0; width:0; height:0; position:absolute; }
+  .fw-switch .knob { position:absolute; inset:0; border-radius:999px; background:color-mix(in srgb,var(--metal-border) 80%,black 20%); transition:.18s; cursor:pointer; }
+  .fw-switch .knob::after { content:""; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.18s; box-shadow:0 1px 3px rgba(0,0,0,.4); }
+  .fw-switch input:checked + .knob { background:var(--metal-accent); }
+  .fw-switch input:checked + .knob::after { transform:translateX(18px); }
+  .fw-switch input:focus-visible + .knob { outline:2px solid var(--metal-accent); outline-offset:2px; }
+  .fw-switch input:disabled + .knob { opacity:.45; cursor:not-allowed; }
+  .fw-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .fw-row input[type=text] { flex:1; min-width:180px; padding:9px 11px; border-radius:9px; border:1px solid var(--metal-border); background:rgba(0,0,0,.18); color:var(--text); font-size:13px; }
+  .fw-btn { padding:9px 14px; border-radius:9px; border:1px solid var(--metal-border); background:transparent; color:var(--text); font-size:12.5px; font-weight:700; cursor:pointer; }
+  .fw-btn.primary { background:var(--metal-accent); border-color:var(--metal-accent); color:var(--on-gold,#111); }
+  .fw-btn.danger { color:var(--danger); border-color:color-mix(in srgb,var(--danger) 60%,var(--metal-border)); }
+  .fw-btn:hover { filter:brightness(1.12); }
+  .fw-lists { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .fw-chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; min-height:26px; }
+  .fw-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 6px 5px 10px; border-radius:999px; border:1px solid var(--metal-border); font-size:12px; background:rgba(0,0,0,.14); }
+  .fw-chip button { border:0; background:transparent; color:var(--text-secondary,var(--text-muted)); cursor:pointer; font-size:14px; line-height:1; padding:0 4px; }
+  .fw-empty { font-size:12px; color:var(--text-secondary,var(--text-muted)); }
+  .fw-result { margin-top:12px; padding:11px 13px; border-radius:10px; border:1px solid var(--metal-border); font-size:12.5px; line-height:1.55; display:none; }
+  .fw-result.ok { border-color:#16a34a; } .fw-result.warn { border-color:#f59e0b; } .fw-result.bad { border-color:var(--danger); }
+  .fw-log { width:100%; border-collapse:collapse; font-size:12px; }
+  .fw-log th { text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-secondary,var(--text-muted)); padding:6px 8px; }
+  .fw-log td { padding:7px 8px; border-top:1px solid color-mix(in srgb,var(--metal-border) 70%,transparent); vertical-align:top; word-break:break-word; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:999px; font-size:10.5px; font-weight:800; border:1px solid var(--metal-border); }
+  .tag.block, .tag.flood, .tag.deny { color:var(--danger); border-color:var(--danger); }
+  .tag.warn { color:#f59e0b; border-color:#f59e0b; }
+  .fw-note { font-size:11.5px; color:var(--text-secondary,var(--text-muted)); line-height:1.6; }
+  @media (max-width:760px){ .fw-shell{padding:20px 16px 44px;} .fw-stats{grid-template-columns:repeat(2,1fr);} .fw-lists{grid-template-columns:1fr;} }
+</style>
+<script src="shared/theme-sync.js"></script>
+<link rel="stylesheet" href="css/theme-contrast.css">
+</head>
+<body>
+<div class="fw-shell">
+  <div class="fw-header">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Firewall</h1>
+  </div>
+  <p class="fw-intro">Protects your vault from malicious pages and phishing. It runs entirely on this device, adds no new browser permissions, and the log keeps only the website name and a reason - never passwords, paths or page content.</p>
+
+  <div class="fw-stats" id="stats"></div>
+
+  <div class="fw-card">
+    <h2>Protection</h2>
+    <p class="sub">Turn the whole Firewall off, or choose which layers are active.</p>
+    <div id="toggles"></div>
+  </div>
+
+  <div class="fw-card">
+    <h2>Check an address</h2>
+    <p class="sub">See what the Firewall would do with a website before you visit it.</p>
+    <div class="fw-row">
+      <input type="text" id="testUrl" placeholder="e.g. paypa1.com or https://example.com/login" autocomplete="off" spellcheck="false">
+      <button class="fw-btn primary" id="testBtn" type="button">Check</button>
+    </div>
+    <div class="fw-result" id="testResult" role="status" aria-live="polite"></div>
+  </div>
+
+  <div class="fw-lists">
+    <div class="fw-card">
+      <h2>Block list</h2>
+      <p class="sub">These sites (and their subdomains) are never opened and never get autofill.</p>
+      <div class="fw-row"><input type="text" id="blockInput" placeholder="example.com" autocomplete="off" spellcheck="false"><button class="fw-btn primary" id="blockAdd" type="button">Block</button></div>
+      <div class="fw-chips" id="blockChips"></div>
+    </div>
+    <div class="fw-card">
+      <h2>Trusted sites</h2>
+      <p class="sub">Exempt from look-alike warnings and from the http:// autofill block.</p>
+      <div class="fw-row"><input type="text" id="allowInput" placeholder="example.com" autocomplete="off" spellcheck="false"><button class="fw-btn primary" id="allowAdd" type="button">Trust</button></div>
+      <div class="fw-chips" id="allowChips"></div>
+    </div>
+  </div>
+
+  <div class="fw-card">
+    <div class="fw-header" style="margin-bottom:6px;">
+      <h2 style="flex:1;margin:0;">Firewall log</h2>
+      <button class="fw-btn danger" id="clearLog" type="button">Clear log</button>
+    </div>
+    <table class="fw-log" id="logTable"><thead><tr><th>When</th><th>Event</th><th>Site</th><th>Reason</th></tr></thead><tbody id="logBody"></tbody></table>
+    <p class="fw-empty" id="logEmpty">No events yet.</p>
+  </div>
+
+  <div class="fw-card">
+    <h2>What this can and cannot do</h2>
+    <p class="fw-note">A browser extension cannot replace your computer's network firewall. The address check runs when a tab's address changes, so the first request to a bad site may already have started before the warning appears. Look-alike detection compares against the sites saved in your vault and works best while the vault is unlocked (the site names are kept in memory only, never saved to disk). Protection against page abuse - request limits, the http:// autofill block and the automatic vault lock on a flood - works from the moment the browser starts.</p>
+  </div>
+</div>
+<script src="firewall-panel.js"></script>
+</body>
+</html>

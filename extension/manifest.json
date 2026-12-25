@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "name": "PRO SECURITY",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt2WfjfFIV9wpRx4W9JReWzU1C4HBo5IBvLf3oyO0Pk4fwp+DwgQEY8SrEF7CmWGW8WkZPFg1zeS7H0Cw9vY2vdLKNHC05F/hSVz2w63W/V4w3fhWTk2Yqzf/AwYUFIhlTfIhTlE0o6KR3lKRb26ewSDFHG3K/KqZ4KdlY96ITgA3PAj7NlNZqy39WjJB3sRPfigntLdbDjNmh9OgQoYCtX6AJAAitVlPp2lTIUueC+JeG4kQCXAJlvsj51X3XdfWjRyjP6NjyIs29lYdkUsPOmeM2EfNDL1iNdfeKOI3+fglV/a7Bw28Hpb9c7+RlP+E5wPM81VdOd076r6x4YPPfQIDAQAB",
+  "version": "2.6.1",
+  "description": "PRO SECURITY \u2014 standalone encrypted password vault with autofill, TOTP, notes and Google Drive backup. Developed by Muhammad Rizwan.",
+  "author": "Muhammad Rizwan",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "clipboardWrite",
+    "offscreen",
+    "alarms",
+    "tabs",
+    "idle",
+    "history",
+    "identity",
+    "notifications"
+  ],
+  "oauth2": {
+    "client_id": "963774147778-3u4i4qkj53itk7ehp962e13i87s3b1e0.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/drive.appdata",
+      "https://www.googleapis.com/auth/userinfo.email"
+    ]
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "content.css"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "popup-mini.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "commands": {
+    "panic-lock": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Instantly lock the browser (Panic Lock)"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "settings-panel.html",
+    "open_in_tab": true
+  },
+  "incognito": "not_allowed"
+}

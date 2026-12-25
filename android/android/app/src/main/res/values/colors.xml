@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default theme Light Gold; JS recolors system bars per theme.
+         Previously navigationColor was black, which MIUI showed as
+         the black strip below the tab bar. -->
+    <color name="colorPrimary">#FBF8F0</color>
+    <color name="colorPrimaryDark">#FBF8F0</color>
+    <color name="colorAccent">#D4AF37</color>
+    <color name="backgroundColor">#FBF8F0</color>
+    <color name="navigationColor">#FBF8F0</color>
+    <color name="ic_launcher_background">#0D0D0D</color>
+</resources>

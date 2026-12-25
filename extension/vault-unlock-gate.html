@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>PRO SECURITY — Secure Unlock</title>
+  <link rel="stylesheet" href="popup-mini.css">
+  <link rel="stylesheet" href="css/password-visibility.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+  <link rel="stylesheet" href="css/ui-redesign.css">
+</head>
+<body class="vault-gate-window">
+  <main class="mini-shell vault-gate-shell">
+    <div class="vault-gate-brand">PRO SECURITY</div>
+    <h2 class="vault-gate-title">Secure Vault Unlock</h2>
+    <p class="hint vault-gate-hint">Authentication happens inside the extension, not on the website.</p>
+
+    <div class="gate-box vault-gate-box" id="gateBox">
+      <label id="gateLabel" for="gateInput">Enter Vault PIN</label>
+      <input id="gateInput" type="password" placeholder="Enter your PIN" autocomplete="off" spellcheck="false">
+      <div class="gate-actions">
+        <button class="btn-secondary small" id="cancelBtn" type="button">Cancel</button>
+        <button class="btn-primary small" id="submitBtn" type="button">Unlock</button>
+      </div>
+      <p id="gateStatus" class="gate-status hidden" aria-live="polite"></p>
+      <p id="gateError" class="gate-error hidden" aria-live="polite"></p>
+      <button class="gate-switch-btn hidden" id="modeToggleBtn" type="button">Use Master Password instead</button>
+      <div class="captcha-box hidden" id="captchaBox">
+        <label for="captchaInput">Too many wrong attempts - solve this to continue</label>
+        <div class="captcha-canvas-row">
+          <canvas id="captchaCanvas" width="200" height="46"></canvas>
+          <button type="button" class="captcha-refresh-btn" id="captchaRefreshBtn" title="Get a new challenge" aria-label="Get a new challenge">↻</button>
+        </div>
+        <input id="captchaInput" type="text" placeholder="Type what you see" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+  </main>
+
+  <script src="shared/icons.js"></script>
+  <script src="shared/crypto.js"></script>
+  <script src="shared/vault-lib.js"></script>
+  <script src="js/captcha.js"></script>
+  <script src="vault-unlock-gate.js"></script>
+  <script src="shared/password-visibility.js"></script>
+</body>
+</html>

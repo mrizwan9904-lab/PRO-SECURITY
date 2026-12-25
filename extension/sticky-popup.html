@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sticky Note</title>
+  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="sticky-popup.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+</head>
+<body>
+  <div class="sp-shell" id="spShell">
+    <header class="sp-header">
+      <button type="button" class="sp-btn sp-new" id="newBtn" title="New sticky note">
+        <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="sp-drag-handle"><svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1" fill="currentColor"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="15.5" cy="3.4" r="1" fill="currentColor"/><path d="M6 5.6C6 4.77157 6.67157 4.1 7.5 4.1H16.5C17.3284 4.1 18 4.77157 18 5.6V19.5C18 20.3284 17.3284 21 16.5 21H7.5C6.67157 21 6 20.3284 6 19.5V5.6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.75 10.25H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 13H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 15.75H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+      <div class="sp-actions">
+        <button type="button" class="sp-btn" id="pinBtn" title="Keep this note above other Chrome windows">
+          <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M9.5 3.5H14.5V6.2L16.8 8.5V11.2H13V19.5L12 21.5L11 19.5V11.2H7.2V8.5L9.5 6.2V3.5Z" fill="currentColor"/></svg>
+        </button>
+        <label class="sp-temp-label" title="Temporary notes clear when the browser closes">
+          <input type="checkbox" id="tempToggle"> <span>Temp</span>
+        </label>
+        <div class="sp-more-wrap">
+          <button type="button" class="sp-btn" id="moreBtn" title="More options">
+            <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="6" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="18" cy="12" r="1.7" fill="currentColor"/></svg>
+          </button>
+          <div class="sp-more-menu hidden" id="moreMenu">
+            <button type="button" class="sp-menu-item" id="notesListBtn">
+              <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Notes list
+            </button>
+            <button type="button" class="sp-menu-item sp-menu-danger" id="deleteNoteBtn">
+              <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7H19M9 7V5C9 4.4 9.4 4 10 4H14C14.6 4 15 4.4 15 5V7M7 7L8 19C8 19.6 8.4 20 9 20H15C15.6 20 16 19.6 16 19L17 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 11V16M14 11V16" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+              Delete note
+            </button>
+          </div>
+        </div>
+        <button type="button" class="sp-btn sp-close" id="closeBtn" title="Close">
+          <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="sp-swatches" id="swatches"></div>
+
+    <div class="sp-body" id="body" contenteditable="true" spellcheck="false" placeholder="Type your note…"></div>
+
+    <div class="sp-toolbar" id="toolbar">
+      <button type="button" class="sp-tb-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+      <button type="button" class="sp-tb-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+      <button type="button" class="sp-tb-btn" data-cmd="underline" title="Underline"><u>U</u></button>
+      <button type="button" class="sp-tb-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+      <span class="sp-tb-sep"></span>
+      <button type="button" class="sp-tb-btn" data-cmd="insertUnorderedList" title="Bullet list">
+        <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="5" cy="7" r="1.3" fill="currentColor"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="5" cy="17" r="1.3" fill="currentColor"/><path d="M9 7H19M9 12H19M9 17H15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+      <button type="button" class="sp-tb-btn" id="spImageBtn" title="Insert image">
+        <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.6" stroke="currentColor" stroke-width="1.4"/><circle cx="8.2" cy="9" r="1.4" fill="currentColor"/><path d="M4 17L9 12L12.5 15.2L16 11L20 15.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <input type="file" id="spImageFileInput" accept="image/*" style="display:none;">
+      <span class="sp-tb-sep"></span>
+      <button type="button" class="sp-tb-btn" id="spClearFormatBtn" title="Clear formatting">
+        <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 17L15.5 8.5C16.3 7.7 17.6 7.7 18.4 8.5L19.9 10C20.7 10.8 20.7 12.1 19.9 12.9L13.4 19.4C13 19.8 12.5 20 12 20H6L7 17Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 20H12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <footer class="sp-footer">
+      <span class="muted" id="pinHint"></span>
+      <span id="saveStatus" class="muted">Saved</span>
+    </footer>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="shared/crypto.js"></script>
+<script src="shared/notes-lib.js"></script>
+  <script src="sticky-popup.js"></script>
+</body>
+</html>

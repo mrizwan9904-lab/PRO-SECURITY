@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/lock.css">
+  <link rel="stylesheet" href="css/password-visibility.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <script src="shared/icons.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+  <link rel="stylesheet" href="css/ui-redesign.css">
+</head>
+<body>
+  <div id="particles"></div>
+<div class="box">
+
+    <!-- METHOD FLOW: choose + enroll an unlock method. Reused for first-time
+         setup AND for re-enrolling after "Reset method" / "Lost access". -->
+    <div id="methodFlowScreen" class="hidden">
+      <span class="lock-shield-wrap"><img class="lock-icon" src="icons/icon128.png" alt="Pro Browser Lock"></span>
+      <div class="step-label" id="mfStepLabel">Choose an unlock method</div>
+      <h2 id="mfTitle">How do you want to unlock?</h2>
+      <div class="subtitle" id="mfSubtitle">You can change this later in Settings</div>
+
+      <div class="mf-progress" id="mfProgress">
+        <span class="mf-progress-seg filled" id="mfProgressSeg1"></span>
+        <span class="mf-progress-seg" id="mfProgressSeg2"></span>
+      </div>
+
+      <!-- Step: choose method -->
+      <div id="mfChooseMethod">
+        <div class="method-group">
+          <button type="button" class="method-btn" data-method="pin">
+            <span class="m-icon"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7" cy="6.5" r="1.3" fill="currentColor"/><circle cx="12" cy="6.5" r="1.3" fill="currentColor"/><circle cx="17" cy="6.5" r="1.3" fill="currentColor"/><circle cx="7" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17" cy="12" r="1.3" fill="currentColor"/><circle cx="7" cy="17.5" r="1.3" fill="currentColor"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor"/><circle cx="17" cy="17.5" r="1.3" fill="currentColor"/></svg></span></span>
+            <span class="m-text">
+              <span class="m-title-row"><span class="m-title">PIN</span><span class="m-badge">Recommended</span></span>
+              <span class="m-desc">Fast, secure and easy to use</span>
+            </span>
+          </button>
+          <button type="button" class="method-btn" data-method="password">
+            <span class="m-icon"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="8" width="17" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="12.5" r="1.05" fill="currentColor"/><circle cx="12" cy="12.5" r="1.05" fill="currentColor"/><circle cx="16.5" cy="12.5" r="1.05" fill="currentColor"/></svg></span></span>
+            <span class="m-text"><span class="m-title">Password</span><span class="m-desc">Any word or phrase, min 6 characters</span></span>
+          </button>
+        </div>
+
+        <button class="more-methods-toggle ripple-host" id="mfMoreToggle" type="button">
+          <span>More methods</span>
+          <span class="material-symbols-rounded mf-chevron" id="mfChevron"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5.5 9l6.5 6.5L18.5 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>
+
+        <div class="method-group method-group-more hidden" id="mfMoreGroup">
+          <button type="button" class="method-btn" data-method="totp">
+            <span class="m-icon"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>
+            <span class="m-text"><span class="m-title">Authenticator app</span><span class="m-desc">Google Authenticator, Authy, etc.</span></span>
+          </button>
+          <button type="button" class="method-btn" data-method="pattern">
+            <span class="m-icon"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 15.5c2-4 4-6 6-6s2 3 3.5 3 2.5-4.5 5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="15.5" r="1.3" fill="currentColor"/><circle cx="18.5" cy="8" r="1.3" fill="currentColor"/></svg></span></span>
+            <span class="m-text"><span class="m-title">Pattern</span><span class="m-desc">Connect at least 4 dots</span></span>
+          </button>
+          <button type="button" class="method-btn" data-method="fingerprint" id="fingerprintMethodBtn">
+            <span class="m-icon"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12a7.5 7.5 0 0 1 2.5-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 5.8A7.4 7.4 0 0 1 12 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 12a5 5 0 0 1 10 0v2c0 2.3-.7 4.1-2 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 12a2.5 2.5 0 0 1 5 0v1.7c0 2.8-1 5-3 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v2.2c0 2-.5 3.5-1.6 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></span>
+            <span class="m-text"><span class="m-title">Fingerprint</span><span class="m-desc" id="fingerprintMethodDesc">Uses your device's fingerprint sensor</span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Enroll: PIN -->
+      <div id="mfEnrollPin" class="hidden">
+        <div class="pin-length-picker" role="group" aria-label="PIN length">
+          <span class="pin-length-label">PIN length</span>
+          <button type="button" class="pin-length-btn active" data-pin-length="4">4</button>
+          <button type="button" class="pin-length-btn" data-pin-length="5">5</button>
+          <button type="button" class="pin-length-btn" data-pin-length="6">6</button>
+        </div>
+        <div class="dots-row"><div class="dots" id="mfPinDots"></div></div>
+        <div class="pin-length-hint" id="mfPinLengthHint">Choose 4, 5, or 6 digits. The dots always match your selected PIN length.</div>
+        <div id="mfPinKeypad" class="keypad"></div>
+      </div>
+
+      <!-- Enroll: Password -->
+      <div id="mfEnrollPassword" class="hidden">
+        <div class="password-field">
+          <input type="password" id="mfPasswordInput" placeholder="New password" autocomplete="off">
+          <button type="button" class="eye-btn" id="mfPasswordEye"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.5 12S5.8 5.8 12 5.8 21.5 12 21.5 12 18.2 18.2 12 18.2 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+          <button type="button" class="kbd-toggle-btn" id="mfPasswordKbdToggle" title="On-screen keyboard"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M6.5 13.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <div id="mfPasswordMsg" style="color:var(--danger);font-size:12px;min-height:16px;"></div>
+        <div id="mfPasswordKbd" class="onscreen-kbd hidden"></div>
+        <button type="button" class="key" id="mfPasswordContinue" style="width:100%; margin-top:6px;">Continue</button>
+      </div>
+
+      <!-- Enroll: TOTP (2 sub-steps) -->
+      <div id="mfEnrollTotp" class="hidden">
+        <div id="mfTotpSecretStep">
+          <div class="subtitle">Scan the QR code or add the key manually to your authenticator app</div>
+          <div id="mfTotpQr" class="totp-qr"></div>
+          <div class="key-code-box" id="mfSecretBox"></div>
+          <div class="row-2">
+            <button type="button" class="key" id="mfCopySecretBtn">Copy key</button>
+            <button type="button" class="key primary" id="mfContinueSecretBtn">I've added it</button>
+          </div>
+        </div>
+        <div id="mfTotpVerifyStep" class="hidden">
+          <div class="subtitle">Enter the 6-digit code it shows now</div>
+          <div class="dots dots6" id="mfTotpDots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <div id="mfTotpMsg" style="color:var(--danger);font-size:12px;min-height:16px;"></div>
+          <div id="mfTotpKeypad" class="keypad"></div>
+        </div>
+      </div>
+
+      <!-- Enroll: Fingerprint -->
+      <div id="mfEnrollFingerprint" class="hidden">
+        <div class="subtitle">You'll be prompted by your OS to scan your fingerprint</div>
+        <button type="button" class="fingerprint-btn" id="mfFingerprintBtn"><span class="material-symbols-rounded f-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12a7.5 7.5 0 0 1 2.5-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 5.8A7.4 7.4 0 0 1 12 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 12a5 5 0 0 1 10 0v2c0 2.3-.7 4.1-2 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 12a2.5 2.5 0 0 1 5 0v1.7c0 2.8-1 5-3 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v2.2c0 2-.5 3.5-1.6 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Scan to enroll</button>
+        <div id="mfFingerprintMsg" style="color:var(--danger);font-size:12px;min-height:16px;"></div>
+      </div>
+
+      <!-- Enroll: Pattern -->
+      <div id="mfEnrollPattern" class="hidden">
+        <div class="pattern-grid" id="mfPatternGrid">
+          <svg class="pattern-lines" id="mfPatternSvg"></svg>
+          <div class="pattern-dot" data-idx="0"></div>
+          <div class="pattern-dot" data-idx="1"></div>
+          <div class="pattern-dot" data-idx="2"></div>
+          <div class="pattern-dot" data-idx="3"></div>
+          <div class="pattern-dot" data-idx="4"></div>
+          <div class="pattern-dot" data-idx="5"></div>
+          <div class="pattern-dot" data-idx="6"></div>
+          <div class="pattern-dot" data-idx="7"></div>
+          <div class="pattern-dot" data-idx="8"></div>
+        </div>
+        <div id="mfPatternMsg" style="color:var(--danger);font-size:12px;min-height:16px; text-align:center;"></div>
+      </div>
+
+      <div class="links hidden" id="mfBackLinkRow"><a id="mfBackLink">← Choose a different method</a></div>
+    </div>
+
+    <!-- RECOVERY KEY (first-time setup only) -->
+    <div id="recoveryScreen" class="hidden">
+      <img class="lock-icon" src="icons/icon128.png" alt="Pro Browser Lock">
+      <div class="step-label">Last step</div>
+      <h2>Save your recovery key</h2>
+      <p class="subtitle">This is the only way back in if you lose access to your unlock method</p>
+      <div class="key-code-box" id="recoveryKeyBox"></div>
+      <div class="row-2">
+        <button type="button" class="key" id="copyKeyBtn">Copy</button>
+        <button type="button" class="key primary" id="finishSetupBtn">Done</button>
+      </div>
+      <div class="toggle-row">
+        <span>Auto-lock when idle</span>
+        <select id="idleSelect">
+          <option value="0">Off</option>
+          <option value="5">5 min</option>
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- LOCK SCREEN -->
+    <div id="lockScreen" class="hidden">
+      <img class="lock-icon" src="icons/icon128.png" alt="Pro Browser Lock">
+      <h2 id="lockTitle">Browser Locked</h2>
+      <div class="subtitle" id="lockSubtitle">Enter your PIN to continue</div>
+
+      <div class="captcha-box captcha-box-top hidden" id="lockCaptchaBox">
+        <div class="captcha-heading" id="lockCaptchaHeading">Fill the captcha first</div>
+        <div class="captcha-subtext" id="lockCaptchaSubtext">Too many wrong attempts - solve this to continue</div>
+        <div class="captcha-canvas-row">
+          <canvas id="lockCaptchaCanvas" width="160" height="42"></canvas>
+          <button type="button" class="captcha-refresh-btn" id="lockCaptchaRefreshBtn" title="Get a new challenge" aria-label="Get a new challenge">↻</button>
+        </div>
+        <input id="lockCaptchaInput" type="text" placeholder="Type what you see" autocomplete="off" spellcheck="false">
+      </div>
+
+      <div id="lockPinArea" class="hidden">
+        <div class="dots-row">
+          <div class="dots" id="lockDots">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+          <button type="button" class="eye-btn" id="eyeToggle" title="Show/hide code"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.5 12S5.8 5.8 12 5.8 21.5 12 21.5 12 18.2 18.2 12 18.2 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+        </div>
+        <div id="lockKeypad" class="keypad"></div>
+      </div>
+
+      <div id="lockPasswordArea" class="hidden">
+        <div class="password-field">
+          <input type="password" id="lockPasswordInput" placeholder="Password" autocomplete="off">
+          <button type="button" class="eye-btn" id="lockPasswordEye"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.5 12S5.8 5.8 12 5.8 21.5 12 21.5 12 18.2 18.2 12 18.2 2.5 12 2.5 12z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.6"/></svg></span></button>
+          <button type="button" class="kbd-toggle-btn" id="lockPasswordKbdToggle" title="On-screen keyboard"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M6.5 13.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <div id="lockPasswordKbd" class="onscreen-kbd hidden"></div>
+        <button type="button" class="key" id="lockPasswordSubmit" style="width:100%; margin-top:6px;">Unlock</button>
+      </div>
+
+      <div id="lockFingerprintArea" class="hidden">
+        <button type="button" class="fingerprint-btn" id="lockFingerprintBtn"><span class="material-symbols-rounded f-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12a7.5 7.5 0 0 1 2.5-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 5.8A7.4 7.4 0 0 1 12 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 12a5 5 0 0 1 10 0v2c0 2.3-.7 4.1-2 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 12a2.5 2.5 0 0 1 5 0v1.7c0 2.8-1 5-3 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v2.2c0 2-.5 3.5-1.6 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Unlock with fingerprint</button>
+      </div>
+
+      <div id="lockPatternArea" class="hidden">
+        <div class="pattern-grid" id="lockPatternGrid">
+          <svg class="pattern-lines" id="lockPatternSvg"></svg>
+          <div class="pattern-dot" data-idx="0"></div>
+          <div class="pattern-dot" data-idx="1"></div>
+          <div class="pattern-dot" data-idx="2"></div>
+          <div class="pattern-dot" data-idx="3"></div>
+          <div class="pattern-dot" data-idx="4"></div>
+          <div class="pattern-dot" data-idx="5"></div>
+          <div class="pattern-dot" data-idx="6"></div>
+          <div class="pattern-dot" data-idx="7"></div>
+          <div class="pattern-dot" data-idx="8"></div>
+        </div>
+      </div>
+
+      <div id="msg"></div>
+      <div class="links">
+        <span id="attemptsLine">3 attempts remaining</span> ·
+        <a id="changePinLink">Reset method</a> ·
+        <a id="forgotPinLink">Lost access?</a>
+      </div>
+    </div>
+
+    <!-- UNLOCKING / SUCCESS -->
+    <div id="unlockingScreen" class="hidden">
+      <div class="spinner" id="unlockSpinner"></div>
+      <svg class="success-ring hidden" id="unlockCheck" viewBox="0 0 80 80" width="64" height="64" aria-hidden="true">
+        <defs>
+          <linearGradient id="successGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent-hover, var(--accent))"/>
+            <stop offset="100%" stop-color="var(--accent)"/>
+          </linearGradient>
+        </defs>
+        <circle class="success-ring-circle" cx="40" cy="40" r="34" fill="none" stroke="url(#successGrad)" stroke-width="5" stroke-linecap="round" pathLength="1"/>
+        <path class="success-ring-check" d="M25 41 L35 51 L56 27" fill="none" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+      </svg>
+      <h2 id="unlockingLabel">Unlocking…</h2>
+    </div>
+
+    <!-- FORGOT: enter recovery key -->
+    <div id="forgotScreen" class="hidden">
+      <div class="lock-icon" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg, var(--accent), #7aa2ff);"><span class="material-symbols-rounded" style="font-size:26px;color:#14100a;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="step-label">Recover access</div>
+      <h2>Enter your recovery key</h2>
+      <div class="subtitle">The key you saved during setup</div>
+      <input type="text" id="forgotAnswer" placeholder="XXXX-XXXX-XXXX-XXXX" style="margin-top:6px; font-family:monospace; letter-spacing:1px; text-align:center; width:100%; padding:12px; background:var(--key-bg); border:1px solid var(--key-border); border-radius:12px; color:var(--text);">
+      <div id="forgotMsg" style="color:var(--danger);font-size:12.5px;min-height:16px;margin-top:8px;"></div>
+      <button type="button" class="key" id="forgotSubmitBtn" style="width:100%; margin-top:10px;">Verify</button>
+      <div class="links"><a id="cancelForgotLink">Cancel</a></div>
+    </div>
+
+    <!-- VERIFY OLD: confirm current method before letting you switch -->
+    <div id="verifyOldScreen" class="hidden">
+      <div class="lock-icon" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg, var(--accent), #7aa2ff);"><span class="material-symbols-rounded" style="font-size:26px;color:#14100a;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="step-label">Reset method</div>
+      <h2>Verify it's you first</h2>
+      <div class="subtitle" id="voSubtitle">Enter your current PIN</div>
+
+      <div id="voPinArea" class="hidden">
+        <div class="dots" id="verifyOldDots">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div id="verifyOldKeypad" class="keypad"></div>
+      </div>
+
+      <div id="voPasswordArea" class="hidden">
+        <div class="password-field">
+          <input type="password" id="voPasswordInput" placeholder="Current password" autocomplete="off">
+          <button type="button" class="kbd-toggle-btn" id="voPasswordKbdToggle" title="On-screen keyboard"><span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="6.5" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h.01M9.5 10h.01M12.5 10h.01M15.5 10h.01M17.5 10h.01M6.5 13.5h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        </div>
+        <div id="voPasswordKbd" class="onscreen-kbd hidden"></div>
+        <button type="button" class="key" id="voPasswordSubmit" style="width:100%; margin-top:6px;">Verify</button>
+      </div>
+
+      <div id="voFingerprintArea" class="hidden">
+        <button type="button" class="fingerprint-btn" id="voFingerprintBtn"><span class="material-symbols-rounded f-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12a7.5 7.5 0 0 1 2.5-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 5.8A7.4 7.4 0 0 1 12 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 12a5 5 0 0 1 10 0v2c0 2.3-.7 4.1-2 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 12a2.5 2.5 0 0 1 5 0v1.7c0 2.8-1 5-3 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v2.2c0 2-.5 3.5-1.6 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>Verify fingerprint</button>
+      </div>
+
+      <div id="voPatternArea" class="hidden">
+        <div class="pattern-grid" id="voPatternGrid">
+          <svg class="pattern-lines" id="voPatternSvg"></svg>
+          <div class="pattern-dot" data-idx="0"></div>
+          <div class="pattern-dot" data-idx="1"></div>
+          <div class="pattern-dot" data-idx="2"></div>
+          <div class="pattern-dot" data-idx="3"></div>
+          <div class="pattern-dot" data-idx="4"></div>
+          <div class="pattern-dot" data-idx="5"></div>
+          <div class="pattern-dot" data-idx="6"></div>
+          <div class="pattern-dot" data-idx="7"></div>
+          <div class="pattern-dot" data-idx="8"></div>
+        </div>
+      </div>
+
+      <div id="verifyOldMsg" style="color:var(--danger);font-size:12.5px;min-height:16px;"></div>
+      <div class="links"><a id="cancelChangeLink">Cancel</a></div>
+    </div>
+
+  </div>
+
+  <div class="pvl-footer">
+    <span class="pvl-footer-name">Developed by Muhammad Rizwan</span>
+    <span class="pvl-footer-sep">&middot;</span>
+    <span class="pvl-footer-email">mrizwan9904@gmail.com</span>
+    <span class="pvl-footer-sep">&middot;</span>
+    <span class="pvl-footer-copyright">&copy; <span id="footerYear"></span> Muhammad Rizwan. All rights reserved.</span>
+  </div>
+
+  <script src="js/crypto-lock.js"></script>
+  <script src="js/totp.js"></script>
+  <script src="js/webauthn.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/qrcode.js"></script>
+  <script src="js/captcha.js"></script>
+  <script src="lock.js"></script>
+  <script src="shared/password-visibility.js"></script>
+</body>
+</html>

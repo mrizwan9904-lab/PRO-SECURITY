@@ -1,0 +1,196 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-color: #0D0D0D; --card-bg: #181818; --accent: #D4AF37; --accent-rgb: 212,175,55;
+  --text-main: #F5F5F5; --text-muted: #B3B3B3; --border: #333333;
+  --accent-dim: rgba(var(--accent-rgb),0.18); --on-gold: #14100a;
+  --gold: var(--accent); --gold-light: var(--accent); --card: var(--card-bg);
+  --text: var(--text-main); --card-border: var(--border);
+}
+:root[data-theme="midnight"] {
+  --bg-color: #0B1120; --card-bg: #172033; --accent: #3B82F6; --accent-rgb: 59,130,246;
+  --text-main: #FFFFFF; --text-muted: #94A3B8; --border: #24304A;
+  --accent-dim: rgba(59,130,246,0.18); --on-gold: #0a1220;
+}
+:root[data-theme="cybergreen"] {
+  --bg-color: #000000; --card-bg: #101010; --accent: #00E676; --accent-rgb: 0,230,118;
+  --text-main: #E5E5E5; --text-muted: #9CA3AF; --border: #232323;
+  --accent-dim: rgba(0,230,118,0.18); --on-gold: #00220f;
+}
+:root[data-theme="purple"] {
+  --bg-color: #121018; --card-bg: #1D1A27; --accent: #8B5CF6; --accent-rgb: 139,92,246;
+  --text-main: #FFFFFF; --text-muted: #B4AEC7; --border: #2A2635;
+  --accent-dim: rgba(139,92,246,0.18); --on-gold: #180f2e;
+}
+:root[data-theme="red"] {
+  --bg-color: #141414; --card-bg: #1F1F1F; --accent: #DC2626; --accent-rgb: 220,38,38;
+  --text-main: #FFFFFF; --text-muted: #B8B8B8; --border: #2A2A2A;
+  --accent-dim: rgba(220,38,38,0.18); --on-gold: #2a0505;
+}
+:root[data-theme="lightgold"] {
+  --bg-color: #FAFAFA; --card-bg: #FFFFFF; --accent: #B8952C; --accent-rgb: 184,149,44;
+  --text-main: #111827; --text-muted: #6B7280; --border: #E5E7EB;
+  --accent-dim: rgba(184,149,44,0.14); --on-gold: #111827;
+}
+
+/* Orange Metallic - warm neutral background, vivid orange accent (NayaPay-inspired) */
+body[data-theme="orange"], :root[data-theme="orange"] {
+  --bg: #FAF7F2; --bg-lowest: #FFFFFF; --card: #FFFFFF; --card-high: #FFF1E4;
+  --gold: #FF5A1F; --gold-light: #FF8555; --accent: #FF5A1F; --accent-rgb: 255,90,31; --on-gold: #FFFFFF;
+  --text: #221B14; --text-secondary: #8A7F72; --border: #EFE7DD;
+  --danger: #DC2626; --success: #16A34A; --warning: #D97706;
+  --accent-rgb: 255,90,31;
+}
+
+/* Silver Metallic - cool neutral background, brushed-steel silver accent */
+body[data-theme="silver"], :root[data-theme="silver"] {
+  --bg: #F3F4F6; --bg-lowest: #FFFFFF; --card: #FFFFFF; --card-high: #E9EAEE;
+  --gold: #6B7280; --gold-light: #9CA3AF; --accent: #6B7280; --accent-rgb: 107,114,128; --on-gold: #FFFFFF;
+  --text: #1F2328; --text-secondary: #6B7280; --border: #DFE1E6;
+  --danger: #DC2626; --success: #16A34A; --warning: #D97706;
+  --accent-rgb: 107,114,128;
+}
+
+
+body {
+  font-family: 'Trebuchet MS', 'Inter', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.pin-arrow {
+  position: fixed;
+  top: 6px;
+  right: 88px; /* was 6px — arrowhead now lands near the puzzle-piece icon
+                  instead of the profile/kebab-menu icons further right */
+  z-index: 2;
+  animation: pinArrowPulse 1.6s ease-in-out infinite;
+  color: var(--accent);
+}
+
+@keyframes pinArrowPulse {
+  0%, 100% { opacity: .55; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(4px); }
+}
+
+.pin-callout {
+  position: fixed;
+  top: 118px;
+  right: 96px; /* was 14px — moved left in step with .pin-arrow */
+  z-index: 2;
+  background: var(--card-bg);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: right;
+  color: var(--text-main);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+
+.welcome-card {
+  max-width: 480px;
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px 36px;
+  text-align: center;
+}
+
+.welcome-card h1 {
+  font-size: 21px;
+  font-weight: 800;
+  margin: 16px 0 6px;
+}
+
+.welcome-card .lead {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.pin-steps {
+  list-style: none;
+  text-align: left;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pin-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: var(--on-gold);
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-text {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 6px;
+}
+.btn-text:hover { color: var(--text-main); text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .pin-callout { display: none; }
+}
+
+/* v2.3.53 — GLOBAL TEXT CONTRAST POLICY
+ * Dark themes: all textual UI content defaults to white.
+ * Light themes: all textual UI content defaults to black.
+ * Accent/background colors remain reserved for controls, icons and decorative UI.
+ */
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) { color: #FFFFFF !important; }
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,dt,dd,legend,caption,figcaption,blockquote,summary,button,a,td,th,.title,.heading,.subtitle,.subheading,.description,.desc,.muted,.note,.hint,.helper,.label,.section-title,.group-title,.sec-level-name,.sec-level-desc,.panel-intro) { color: #FFFFFF !important; }
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) :where(input,textarea,select) { color: #FFFFFF !important; caret-color: #FFFFFF; }
+
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) { color: #000000 !important; }
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,dt,dd,legend,caption,figcaption,blockquote,summary,button,a,td,th,.title,.heading,.subtitle,.subheading,.description,.desc,.muted,.note,.hint,.helper,.label,.section-title,.group-title,.sec-level-name,.sec-level-desc,.panel-intro) { color: #000000 !important; }
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) :where(input,textarea,select) { color: #000000 !important; caret-color: #000000; }

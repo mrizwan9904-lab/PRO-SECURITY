@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pro Browser Lock — Settings</title>
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/lock-theme.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <script src="shared/icons.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- GENERAL -->
+  <div class="panel" id="panel-general">
+    <div class="row" id="row-enable">
+      <div><div class="label">Browser Lock</div><div class="desc">Master switch — turn the whole lock feature on or off</div></div>
+      <label class="switch"><input type="checkbox" id="lockFeatureEnabled"><span class="slider"></span></label>
+    </div>
+    <div class="row row-stacked" id="row-method">
+      <div>
+        <div class="label">Unlock method</div>
+        <div class="desc" id="currentMethodDesc">Set a PIN, password, pattern, fingerprint, or authenticator app to protect your browser</div>
+      </div>
+      <div class="method-pick-grid" id="methodPickGrid">
+        <button type="button" class="method-pick-card" data-method="pin">
+          <span class="m-check">✓</span>
+          <span class="m-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7" cy="6.5" r="1.3" fill="currentColor"/><circle cx="12" cy="6.5" r="1.3" fill="currentColor"/><circle cx="17" cy="6.5" r="1.3" fill="currentColor"/><circle cx="7" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="17" cy="12" r="1.3" fill="currentColor"/><circle cx="7" cy="17.5" r="1.3" fill="currentColor"/><circle cx="12" cy="17.5" r="1.3" fill="currentColor"/><circle cx="17" cy="17.5" r="1.3" fill="currentColor"/></svg></span>
+          <span class="m-title">PIN</span>
+        </button>
+        <button type="button" class="method-pick-card" data-method="password">
+          <span class="m-check">✓</span>
+          <span class="m-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3.5" y="8" width="17" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="12.5" r="1.05" fill="currentColor"/><circle cx="12" cy="12.5" r="1.05" fill="currentColor"/><circle cx="16.5" cy="12.5" r="1.05" fill="currentColor"/></svg></span>
+          <span class="m-title">Password</span>
+        </button>
+        <button type="button" class="method-pick-card" data-method="pattern">
+          <span class="m-check">✓</span>
+          <span class="m-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 15.5c2-4 4-6 6-6s2 3 3.5 3 2.5-4.5 5-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="4" cy="15.5" r="1.3" fill="currentColor"/><circle cx="18.5" cy="8" r="1.3" fill="currentColor"/></svg></span>
+          <span class="m-title">Pattern</span>
+        </button>
+        <button type="button" class="method-pick-card" data-method="fingerprint" id="fingerprintPickCard">
+          <span class="m-check">✓</span>
+          <span class="m-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.5a7.5 7.5 0 0 1 7.5 7.5v2.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.5 12a7.5 7.5 0 0 1 2.5-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M8 5.8A7.4 7.4 0 0 1 12 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 12a5 5 0 0 1 10 0v2c0 2.3-.7 4.1-2 5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M9.5 12a2.5 2.5 0 0 1 5 0v1.7c0 2.8-1 5-3 6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 12v2.2c0 2-.5 3.5-1.6 4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <span class="m-title">Fingerprint</span>
+        </button>
+        <button type="button" class="method-pick-card" data-method="totp">
+          <span class="m-check">✓</span>
+          <span class="m-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M11 18h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span class="m-title">TOTP</span>
+        </button>
+      </div>
+    </div>
+    <div class="row">
+      <div><div class="label">Lock on browser startup</div><div class="desc">Show the lock screen every time the browser opens</div></div>
+      <label class="switch"><input type="checkbox" id="lockOnStartup"><span class="slider"></span></label>
+    </div>
+    <div class="row" id="row-autolock">
+      <div><div class="label">Lock when idle</div><div class="desc">Auto-lock after no activity</div></div>
+      <select id="autoLockMinutes">
+        <option value="0">Off</option>
+        <option value="5">5 min</option>
+        <option value="15">15 min</option>
+        <option value="30">30 min</option>
+      </select>
+    </div>
+    <div class="row" id="row-scheduledLock">
+      <div><div class="label">Lock at a set time every day</div><div class="desc">Independent of the idle timer above - locks at this clock time even if you're active</div></div>
+      <label class="switch"><input type="checkbox" id="scheduledLockEnabled"><span class="slider"></span></label>
+    </div>
+    <div class="row hidden" id="row-scheduledLockTime">
+      <div><div class="label">Daily lock time</div><div class="desc">Uses this device's local time</div></div>
+      <input type="time" id="scheduledLockTime">
+    </div>
+    <div class="row" id="row-panicShortcut">
+      <div><div class="label">Panic lock shortcut</div><div class="desc">A keyboard shortcut that locks the browser instantly from anywhere, without opening this dashboard first</div></div>
+      <button type="button" class="btn secondary" id="panicShortcutBtn">Set Shortcut</button>
+    </div>
+    <div class="row">
+      <div><div class="label">Lock when window minimized</div><div class="desc">Best-effort; may not catch every case</div></div>
+      <label class="switch"><input type="checkbox" id="lockOnMinimize"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div><div class="label">Max attempts before cooldown</div><div class="desc">3 → 5 → 10 wrong tries escalate the wait time</div></div>
+      <select id="maxAttempts">
+        <option value="3">3</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+      </select>
+    </div>
+    <div class="row">
+      <div><div class="label">Sound on lock/unlock</div></div>
+      <label class="switch"><input type="checkbox" id="soundEnabled"><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div><div class="label" style="color:var(--danger);">Delete browsing history on repeated wrong code</div><div class="desc">Permanently wipes browser history after too many failed unlock attempts. Cannot be undone.</div></div>
+      <label class="switch"><input type="checkbox" id="deleteHistoryOnMaxFail"><span class="slider"></span></label>
+    </div>
+    <div class="row" id="activityRetentionRow">
+      <div><div class="label">Activity log self-destruction</div><div class="desc">Automatically delete Activity history after the selected number of days. Passwords and PINs are never logged.</div></div>
+      <select id="activityRetentionDays" aria-label="Activity log retention period" style="display:block !important; visibility:visible !important; opacity:1 !important; min-width:132px; flex:0 0 auto; position:relative; z-index:5;">
+        <option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="45">45 days</option><option value="60">60 days</option><option value="90">90 days</option><option value="180">180 days</option><option value="365">365 days</option><option value="0">Never</option>
+      </select>
+    </div>
+    <div class="row" id="deleteHistoryAttemptsRow">
+      <div><div class="label">Wipe after this many wrong attempts</div></div>
+      <select id="deleteHistoryAttempts">
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+      </select>
+    </div>
+    <p class="note">Note: browser extensions can't block DevTools access to their own pages, and there's no API for detecting system sleep directly — idle detection is the closest available signal. These limits come from the browser platform, not this extension.</p>
+
+    <div class="danger-zone">
+      <h2 class="group-title danger">Danger Zone</h2>
+      <div class="row">
+        <div><div class="label" style="color:var(--danger);">Reset extension</div><div class="desc">Erases your unlock method, recovery key, settings, and activity log</div></div>
+        <button type="button" class="btn danger" id="resetBtn">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECURITY -->
+  <div class="panel hidden" id="panel-security">
+
+    <h2 class="group-title" id="sec-level">Security Level</h2>
+    <p class="note" style="margin-top:0;">A quick starting point — applies a sensible bundle of Browser Lock and Password Health settings in one click. You can still fine-tune any individual setting afterward.</p>
+    <div class="sec-level-row">
+      <button type="button" class="sec-level-card" id="secLevelStandardBtn" data-level="standard">
+        <div class="sec-level-name">Standard Security</div>
+        <div class="sec-level-desc">Balanced for everyday use</div>
+        <ul class="sec-level-list">
+          <li>Auto-lock after 15 minutes idle</li>
+          <li>5 attempts before lockout</li>
+          <li>Password-age reminder: 90 days</li>
+        </ul>
+      </button>
+      <button type="button" class="sec-level-card" id="secLevelHighBtn" data-level="high">
+        <div class="sec-level-name">High Security</div>
+        <div class="sec-level-desc">Stricter, for shared or public computers</div>
+        <ul class="sec-level-list">
+          <li>Auto-lock after 5 minutes idle, and on minimize</li>
+          <li>3 attempts before lockout, history wiped after 10 wrong tries</li>
+          <li>Password-age reminder: 60 days</li>
+          <li>Exact-domain autofill, 10-second clipboard clear and re-authentication policy</li>
+        </ul>
+      </button>
+      <button type="button" class="sec-level-card" id="secLevelCustomBtn" data-level="custom">
+        <div class="sec-level-name">Custom Security</div>
+        <div class="sec-level-desc">Keep and fine-tune your own security rules</div>
+        <ul class="sec-level-list">
+          <li>No preset values are forced</li>
+          <li>Individual settings stay exactly as you configure them</li>
+          <li>Ideal for advanced or personal requirements</li>
+        </ul>
+      </button>
+    </div>
+    <p class="note" id="secLevelStatus"></p>
+
+    <h2 class="group-title" id="sec-vaultSecurity">Password Vault</h2>
+    <div class="row" id="row-vault-pin">
+      <div><div class="label">Password Vault PIN</div><div class="desc">Manage your Vault's Quick PIN Unlock and Master Password re-entry policy</div></div>
+      <button type="button" class="btn secondary" id="vaultPinSettingsBtn">Manage PIN Settings</button>
+    </div>
+    <div class="row" id="row-master-password">
+      <div><div class="label">Master Password</div><div class="desc">Change the Password Vault Master Password without changing your encrypted vault data or Quick PIN.</div></div>
+      <button type="button" class="btn secondary" id="masterPasswordChangeBtn">Change Password</button>
+    </div>
+    <div class="row" id="row-vault-lock">
+      <div><div class="label">Lock Password Vault</div><div class="desc">Immediately lock the vault - Master Password or PIN will be required again to reopen it</div></div>
+      <button type="button" class="btn secondary" id="vaultLockBtn">Lock Vault Now</button>
+    </div>
+
+    <h2 class="group-title" id="sec-lockAuth">Browser Lock Authentication</h2>
+    <div class="row" id="row-totp">
+      <div><div class="label">TOTP Authenticator</div><div class="desc">Unlock this browser with a 6-digit code from an authenticator app instead of a PIN/password</div></div>
+      <span id="totpStatusLabel" style="font-weight:600;">—</span>
+    </div>
+    <div class="row" id="row-passkey">
+      <div><div class="label">Passkey / Fingerprint</div><div class="desc">Uses your device's platform authenticator (Windows Hello, Touch ID, etc.)</div></div>
+      <span id="passkeyStatusLabel" style="font-weight:600;">—</span>
+    </div>
+    <div class="row" id="row-recovery-status">
+      <div><div class="label">Recovery Key</div><div class="desc">Used on the lock screen's "Reset method" flow if you forget your PIN/password. Generate or regenerate it from the Backup tab.</div></div>
+      <span id="recoveryKeyStatusLabel" style="font-weight:600;">—</span>
+    </div>
+    <p class="note">To change or add an unlock method (PIN, password, authenticator app, or fingerprint), lock the browser and use "Reset method" on the lock screen — this proves it's really you before letting the method change.</p>
+
+    <h2 class="group-title" id="sec-encryption">Encryption &amp; Diagnostics</h2>
+    <div class="row" id="row-encryption">
+      <div><div class="label">Vault encryption</div><div class="desc">Your saved logins are encrypted with AES-256-GCM. The encryption key is derived from your master password using PBKDF2, and never leaves this device.</div></div>
+    </div>
+    <div class="row">
+      <div><div class="label">Lock secret storage</div><div class="desc">Your browser-lock PIN/password is never stored — only a salted SHA-256 hash of it, used to verify attempts.</div></div>
+    </div>
+
+    <div class="row clock-diagnostic" style="align-items:flex-start;">
+      <div class="clock-diagnostic-copy">
+        <div class="label"><span class="clock-inline-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v4.8l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> System clock accuracy</div>
+        <div class="desc">TOTP codes depend on both devices being close to real time. Run a quick check if a code here does not match your authenticator app.</div>
+        <div class="clock-privacy-note"><span class="clock-inline-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> Only a time check is performed. No vault, account, or TOTP secret is sent.</div>
+      </div>
+      <button type="button" class="btn secondary clock-check-btn" id="checkClockBtn"><span class="clock-inline-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none"><path d="M4.5 12a7.5 7.5 0 0 1 12.6-5.5M19.5 12a7.5 7.5 0 0 1-12.6 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17 3.5v3.5h-3.5M7 20.5V17h3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Check my clock</span></button>
+    </div>
+    <div id="clockCheckResult" class="hidden clock-check-result" aria-live="polite"></div>
+    <div id="clockCorrectionControls" class="clock-correction-controls hidden" aria-live="polite">
+      <button type="button" class="btn secondary" id="applyClockCorrectionBtn"><span class="clock-inline-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none"><path d="M4.5 6.5h7M15 6.5h4.5M4.5 12h11M17.5 12h2M4.5 17.5h4M11 17.5h8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="13" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15.5" cy="12" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8.5" cy="17.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span><span>Apply correction to TOTP</span></button>
+      <button type="button" class="btn ghost hidden" id="disableClockCorrectionBtn"><span class="clock-inline-icon" aria-hidden="true"><svg class="icon-svg" viewBox="0 0 24 24" fill="none"><path d="M19.5 10a7.7 7.7 0 1 0 .3 5.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M19.5 4.5v5.5H14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Use PC time</span></button>
+      <span id="clockCorrectionStatus" class="clock-correction-status"></span>
+    </div>
+  </div>
+    <footer class="branding-footer" style="text-align:center;padding:22px 16px 10px;margin-top:18px;border-top:1px solid rgba(212,175,55,.25);">
+      <div style="color:#d4af37;font-weight:700;font-size:14px;">Developed by Muhammad Rizwan</div>
+      <a href="mailto:mrizwan9904@gmail.com" style="display:inline-block;margin-top:4px;color:inherit;opacity:.8;font-size:13px;text-decoration:none;">mrizwan9904@gmail.com</a>
+      <div style="margin-top:4px;opacity:.65;font-size:12px;">&copy; <span id="settingsYear"></span> Muhammad Rizwan. All rights reserved.</div>
+    </footer>
+
+</div>
+<script src="js/crypto-lock.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/webauthn.js"></script>
+<script src="settings-panel.js"></script>
+</body>
+</html>

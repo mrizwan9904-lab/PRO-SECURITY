@@ -1,0 +1,571 @@
+:root {
+  /* Aureum Security - Black & Gold (default) */
+  --accent: #f2ca50; --accent-rgb: 242,202,80;
+  --accent-dim: rgba(var(--accent-rgb),0.28);
+  --accent2: #ffe088;
+  --gold: #f2ca50;
+  --on-accent: #241a00;
+  --danger: #ffb4ab;
+  --success: #22C55E;
+  --bg-top: #1c1b1b;
+  --bg-bottom: #0e0e0e;
+  --card: rgba(26,28,28,0.92);
+  --card-border: rgba(var(--accent-rgb),0.28);
+  --text: #e3e2e2;
+  --text-dim: #99907c;
+  --key-bg: rgba(var(--accent-rgb),0.08);
+  --key-border: rgba(var(--accent-rgb),0.25);
+  --key-hover: rgba(var(--accent-rgb),0.18);
+}
+
+:root[data-theme="midnight"] {
+  --accent: #3B82F6; --accent-rgb: 59,130,246;
+  --accent-dim: #3B82F64d;
+  --accent2: #60A5FA;
+  --gold: #3B82F6;
+  --bg-top: #172033;
+  --bg-bottom: #0B1120;
+  --card: rgba(23,32,51,0.90);
+  --card-border: rgba(59,130,246,0.28);
+  --text: #FFFFFF;
+  --text-dim: #94A3B8;
+  --key-bg: rgba(59,130,246,0.08);
+  --key-border: rgba(59,130,246,0.25);
+  --key-hover: rgba(59,130,246,0.18);
+}
+
+:root[data-theme="cybergreen"] {
+  --accent: #00E676; --accent-rgb: 0,230,118;
+  --accent-dim: #00E6764d;
+  --accent2: #66FFA6;
+  --gold: #00E676;
+  --bg-top: #101010;
+  --bg-bottom: #000000;
+  --card: rgba(16,16,16,0.90);
+  --card-border: rgba(0,230,118,0.28);
+  --text: #E5E5E5;
+  --text-dim: #9CA3AF;
+  --key-bg: rgba(0,230,118,0.08);
+  --key-border: rgba(0,230,118,0.25);
+  --key-hover: rgba(0,230,118,0.18);
+}
+
+:root[data-theme="purple"] {
+  --accent: #8B5CF6; --accent-rgb: 139,92,246;
+  --accent-dim: #8B5CF64d;
+  --accent2: #A78BFA;
+  --gold: #8B5CF6;
+  --bg-top: #1D1A27;
+  --bg-bottom: #121018;
+  --card: rgba(29,26,39,0.90);
+  --card-border: rgba(139,92,246,0.28);
+  --text: #FFFFFF;
+  --text-dim: #B4AEC7;
+  --key-bg: rgba(139,92,246,0.08);
+  --key-border: rgba(139,92,246,0.25);
+  --key-hover: rgba(139,92,246,0.18);
+}
+
+:root[data-theme="red"] {
+  --accent: #DC2626; --accent-rgb: 220,38,38;
+  --accent-dim: #DC26264d;
+  --accent2: #F87171;
+  --gold: #DC2626;
+  --danger: #F87171;
+  --bg-top: #1F1F1F;
+  --bg-bottom: #141414;
+  --card: rgba(31,31,31,0.90);
+  --card-border: rgba(220,38,38,0.28);
+  --text: #FFFFFF;
+  --text-dim: #B8B8B8;
+  --key-bg: rgba(220,38,38,0.08);
+  --key-border: rgba(220,38,38,0.25);
+  --key-hover: rgba(220,38,38,0.18);
+}
+
+:root[data-theme="lightgold"] {
+  --accent: #D4AF37; --accent-rgb: 212,175,55;
+  --accent-dim: #D4AF374d;
+  --accent2: #B8952C;
+  --gold: #D4AF37;
+  --on-gold: #111827;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --bg-top: #FFFFFF;
+  --bg-bottom: #FAFAFA;
+  --card: rgba(255,255,255,0.92);
+  --card-border: #E5E7EB;
+  --text: #111827;
+  --text-dim: #6B7280;
+  --key-bg: rgba(var(--accent-rgb),0.10);
+  --key-border: #E5E7EB;
+  --key-hover: rgba(var(--accent-rgb),0.18);
+}
+
+:root[data-theme="orange"] {
+  --accent: #FF5A1F; --accent-rgb: 255,90,31;
+  --accent-dim: #FF5A1F4d;
+  --accent2: #E8501A;
+  --gold: #FF5A1F;
+  --on-gold: #FFFFFF;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --bg-top: #FFFFFF;
+  --bg-bottom: #FAF7F2;
+  --card: rgba(255,255,255,0.92);
+  --card-border: #EFE7DD;
+  --text: #221B14;
+  --text-dim: #8A7F72;
+  --key-bg: rgba(var(--accent-rgb),0.10);
+  --key-border: #EFE7DD;
+  --key-hover: rgba(var(--accent-rgb),0.18);
+}
+
+:root[data-theme="silver"] {
+  --accent: #6B7280; --accent-rgb: 107,114,128;
+  --accent-dim: #6B72804d;
+  --accent2: #565C66;
+  --gold: #6B7280;
+  --on-gold: #FFFFFF;
+  --danger: #DC2626;
+  --success: #16A34A;
+  --bg-top: #FFFFFF;
+  --bg-bottom: #F3F4F6;
+  --card: rgba(255,255,255,0.92);
+  --card-border: #DFE1E6;
+  --text: #1F2328;
+  --text-dim: #6B7280;
+  --key-bg: rgba(var(--accent-rgb),0.10);
+  --key-border: #DFE1E6;
+  --key-hover: rgba(var(--accent-rgb),0.18);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Trebuchet MS', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 0%, var(--bg-bottom), var(--bg-top));
+  color: var(--text);
+  user-select: none;
+  overflow: hidden;
+  position: relative;
+}
+
+#particles { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+
+.box {
+  position: relative;
+  z-index: 1;
+  width: 460px;
+  max-height: 96vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 36px 38px 26px;
+  border-radius: 24px;
+  background: var(--card);
+  border: 2px solid var(--card-border);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  text-align: center;
+  animation: rise .35s ease;
+  scrollbar-width: none;
+}
+.box::-webkit-scrollbar { display: none; }
+
+.lock-icon {
+  display: block;
+  width: 52px; height: 52px; margin: 0 auto 12px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, black));
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
+h2 { margin: 4px 0 4px; font-size: 20px; font-weight: 600; }
+.subtitle { font-size: 13px; color: var(--text-dim); margin-bottom: 20px; }
+
+.dots-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.dots { display: flex; justify-content: center; gap: 16px; margin: 20px 0; }
+.dot {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid var(--text-dim);
+  transition: all .15s ease;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--text);
+}
+.dot.filled { background: var(--accent); border-color: var(--accent); }
+.dot.reveal { background: transparent; }
+.dots.shake { animation: shake .4s ease; }
+.dots6 { gap: 10px; }
+.box.shake { animation: shake .45s ease; }
+.box.shake { box-shadow: 0 20px 60px rgba(0,0,0,0.35), 0 0 0 2px var(--danger); }
+.method-btn.shake { animation: shake .4s ease; }
+
+.eye-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-dim); font-size: 16px; margin-left: 6px;
+}
+
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
+.key {
+  padding: 10px 0;
+  font-size: 19px;
+  font-weight: 500;
+  background: var(--key-bg);
+  border: 2px solid var(--key-border);
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: background .12s ease, transform .08s ease;
+}
+.key:hover { background: var(--key-hover); }
+.key:active { transform: scale(0.94); }
+.key.ghost { background: transparent; border: none; color: var(--text-dim); font-size: 13px; }
+.key:disabled { opacity: 0.35; cursor: not-allowed; }
+
+#msg { color: var(--danger); font-size: 12.5px; min-height: 16px; margin-top: 4px; }
+.links { margin-top: 14px; font-size: 12px; color: var(--text-dim); }
+.links a { color: var(--accent); text-decoration: none; cursor: pointer; }
+.links a:hover { text-decoration: underline; }
+.links a:focus-visible, .key:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* ---- Lock screen footer: name / email / copyright ---- */
+.lock-footer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid var(--card-border);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.7;
+}
+.lock-footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.lock-footer a:hover { text-decoration: underline; }
+
+.hidden { display: none; }
+.step-label { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; font-weight: 600; }
+
+select, input[type="text"] {
+  background: var(--key-bg); color: var(--text); border: 2px solid var(--key-border);
+  border-radius: 8px; padding: 8px 10px; font-size: 13px; width: 100%;
+  margin-top: 4px; font-family: inherit;
+}
+
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 14px; padding: 10px 12px; border-radius: 12px;
+  background: var(--key-bg); font-size: 12.5px; color: var(--text-dim);
+}
+
+.toast {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: color-mix(in srgb, var(--theme-surface-3, #20222a) 92%, #000 8%); color: var(--theme-text-strong, #fff); padding: 8px 16px; border-radius: 10px;
+  font-size: 12.5px; opacity: 0; transition: all .25s ease; z-index: 50; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+[dir="rtl"] .links { direction: rtl; }
+
+/* ---- Multi-method auth UI ---- */
+.method-btn {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; text-align: left;
+  padding: 12px 14px; margin-bottom: 10px;
+  background: var(--key-bg); border: 2px solid var(--key-border);
+  border-radius: 14px; cursor: pointer; color: var(--text);
+  transition: background .12s ease, transform .08s ease, border-color .12s ease;
+}
+.method-btn:hover { background: var(--key-hover); border-color: var(--accent); }
+.method-btn:active { transform: scale(0.98); }
+.method-btn .m-icon { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+.method-btn .m-text { flex: 1; }
+.method-btn .m-title { font-size: 13.5px; font-weight: 600; }
+.method-btn .m-desc { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
+.method-btn.hidden { display: none; }
+.method-btn-disabled { opacity: 0.5; cursor: not-allowed; }
+.method-btn-disabled:hover { background: var(--key-bg); border-color: var(--key-border); }
+.method-btn-disabled .m-desc { color: var(--danger); }
+
+/* ---- Password field with eye + keyboard toggle ---- */
+.password-field { position: relative; margin: 14px 0 6px; }
+.password-field input {
+  width: 100%; padding: 12px 70px 12px 14px; font-size: 15px;
+  background: var(--key-bg); border: 2px solid var(--key-border); border-radius: 12px;
+  color: var(--text); font-family: inherit;
+}
+.password-field .eye-btn { position: absolute; right: 36px; top: 50%; transform: translateY(-50%); }
+
+/* On-screen keyboard toggle button */
+.kbd-toggle-btn {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer;
+  color: var(--text-dim); font-size: 15px; padding: 4px;
+  border-radius: 6px; transition: color .12s, background .12s;
+}
+.kbd-toggle-btn:hover { color: var(--accent); background: var(--key-bg); }
+.kbd-toggle-btn.kbd-toggle-active { color: var(--accent); }
+
+/* ---- On-screen QWERTY keyboard ---- */
+.onscreen-kbd {
+  margin: 6px 0 4px;
+  padding: 8px 4px;
+  background: var(--key-bg);
+  border: 2px solid var(--key-border);
+  border-radius: 14px;
+  animation: fadeIn .18s ease;
+}
+.kbd-grid { display: flex; flex-direction: column; gap: 5px; }
+.kbd-row {
+  display: flex; justify-content: center; gap: 3px; flex-wrap: nowrap;
+}
+.kbd-key {
+  min-width: 28px; height: 32px; padding: 0 5px;
+  font-size: 12px; font-weight: 500;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-bottom)); border: 2px solid var(--key-border);
+  border-radius: 7px; color: var(--text); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .1s, transform .07s;
+  flex-shrink: 0;
+}
+.kbd-key:hover { background: var(--key-hover); }
+.kbd-key:active { transform: scale(0.92); background: var(--accent-dim); }
+.kbd-mod {
+  min-width: 36px; background: var(--key-bg); color: var(--text-dim); font-size: 13px;
+}
+.kbd-mod-active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+.kbd-sym { min-width: 44px; font-size: 11px; }
+.kbd-space { flex: 1; max-width: 140px; font-size: 11px; color: var(--text-dim); }
+
+/* ---- TOTP QR code ---- */
+.totp-qr {
+  display: flex; justify-content: center; align-items: center;
+  margin: 8px auto 6px;
+  padding: 8px;
+  background: #fff;
+  border-radius: 12px;
+  border: 2px solid var(--key-border);
+  width: fit-content;
+}
+.totp-qr svg { display: block; border-radius: 4px; }
+
+.fingerprint-btn {
+  width: 100%; padding: 22px 0; margin: 14px 0 6px;
+  background: linear-gradient(145deg, var(--accent), color-mix(in srgb, var(--accent) 55%, black)); color: var(--on-gold, #14100a);
+  border: none; border-radius: 16px; font-size: 15px; font-weight: 600;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.fingerprint-btn .f-icon { font-size: 32px; }
+.fingerprint-btn:active { transform: scale(0.98); }
+.fingerprint-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.key-code-box {
+  font-family: monospace; font-size: 16px; letter-spacing: 2px;
+  background: var(--key-bg); border: 2px solid var(--key-border); border-radius: 12px;
+  padding: 14px; margin: 10px 0; word-break: break-all;
+}
+.row-2 { display: flex; gap: 8px; }
+.row-2 .key { flex: 1; }
+.row-2 .key.primary { flex: 2; }
+
+.pvl-footer {
+  position: absolute;
+  left: 0; right: 0; bottom: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+}
+.pvl-footer-name { font-size: 11px; font-weight: 600; color: var(--text-dim); }
+.pvl-footer-email { font-size: 11px; color: var(--text-dim); opacity: 0.75; }
+.pvl-footer-copyright { font-size: 11px; color: var(--text-dim); opacity: 0.55; }
+.pvl-footer-sep { font-size: 11px; color: var(--text-dim); opacity: 0.4; }
+
+/* ---- Pattern Lock grid ---- */
+.pattern-grid {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 18px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  touch-action: none;
+  user-select: none;
+}
+.pattern-grid.shake { animation: shake .4s ease; }
+.pattern-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--key-bg);
+  border: 2px solid var(--key-border);
+  transition: background .15s, border-color .15s, transform .15s;
+  z-index: 2;
+}
+.pattern-dot.visited {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.15);
+}
+.pattern-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.pattern-path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+/* ---- Shared inline-SVG icon set (replaces the old Material Symbols
+   web font, which was loaded remotely and broke the old local-first UI claim) ---- */
+.material-symbols-rounded {
+  line-height: 1;
+  vertical-align: middle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.icon-svg { width: 1em; height: 1em; display: inline-block; flex-shrink: 0; }
+
+/* ---- Offline indicator ---- */
+.offline-pill {
+  position: fixed;
+  top: 16px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex; align-items: center; gap: 6px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.32);
+  color: var(--success, #7fe0a3);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  animation: rise .3s ease .05s both;
+}
+.offline-pill .material-symbols-rounded { font-size: 14px; }
+
+/* ---- Responsive / compact box: fluid width so the flow is comfortable
+   on any zoom level, panel size, or screen density. ---- */
+.box {
+  width: clamp(300px, 90vw, 460px);
+  padding: clamp(24px, 6vw, 36px) clamp(20px, 6vw, 38px) 26px;
+}
+.lock-shield-wrap { display: block; width: fit-content; margin: 0 auto; }
+
+/* ---- Step progress bar (choose-method flow) ---- */
+.mf-progress {
+  display: flex; gap: 6px;
+  margin: 4px 0 18px;
+}
+.mf-progress-seg {
+  flex: 1; height: 4px; border-radius: 999px;
+  background: var(--key-border);
+  transition: background .3s ease;
+}
+.mf-progress-seg.filled { background: var(--accent); }
+
+/* ---- Grouped method cards + badge + collapsible "more methods" ---- */
+.method-group { display: flex; flex-direction: column; }
+.method-btn { text-align: left; animation: popIn .25s ease both; }
+.method-btn .m-icon {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  background: var(--key-bg);
+  color: var(--accent);
+  font-size: 20px;
+}
+.method-btn .m-title-row { display: flex; align-items: center; gap: 6px; }
+.m-badge {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--on-accent, #14100a);
+  background: var(--accent);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.more-methods-toggle {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 8px 0 12px;
+  cursor: pointer;
+  transition: color .15s ease;
+}
+.more-methods-toggle:hover { color: var(--accent); }
+.mf-chevron { font-size: 18px; transition: transform .25s cubic-bezier(.4,0,.2,1); }
+.mf-chevron-open { transform: rotate(180deg); }
+.method-group-more { animation: rise .25s ease; }
+.method-group-more.hidden { display: none; }
+
+
+.pin-length-picker{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 10px}.pin-length-label{font-size:11px;color:var(--text-muted);margin-right:4px}.pin-length-btn{min-width:38px;height:32px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}.pin-length-btn:hover,.pin-length-btn:focus-visible{border-color:var(--accent);outline:none}.pin-length-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent)}.pin-length-hint{font-size:10.5px;line-height:1.45;color:var(--text-muted);text-align:center;margin:-2px auto 10px;max-width:290px}@media(max-width:420px){.pin-length-picker{gap:5px}.pin-length-btn{min-width:36px}}
+
+/* CAPTCHA widget shown after repeated failed unlock attempts (see
+   js/captcha.js). Uses fallback chains through the var names this file
+   defines, with hardcoded final fallbacks, so it renders correctly
+   regardless of which theme block is active. */
+.captcha-box { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--card-border, var(--border, rgba(255,255,255,0.15))); }
+.captcha-box label { font-size: 11px; color: var(--text-dim, var(--text-muted, #999)); display: block; margin-bottom: 6px; }
+.captcha-canvas-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.captcha-canvas-row canvas { border-radius: 8px; border: 1px solid var(--card-border, var(--border, rgba(255,255,255,0.15))); flex: 0 0 auto; }
+.captcha-refresh-btn {
+  width: 30px; height: 30px; flex-shrink: 0; border-radius: 8px; border: 1px solid var(--card-border, var(--border, rgba(255,255,255,0.15)));
+  background: var(--card, #1a1a1a); color: var(--text-dim, var(--text-muted, #999)); cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+}
+.captcha-refresh-btn:hover { color: var(--accent, #d4af37); border-color: var(--accent, #d4af37); }
+.captcha-box input {
+  width: 100%; box-sizing: border-box; background: var(--card, #1a1a1a); border: 1px solid var(--card-border, var(--border, rgba(255,255,255,0.15)));
+  border-radius: 8px; padding: 9px 10px; color: var(--text, #eee); font-size: 13px; letter-spacing: 1px;
+}
+.captcha-box input:focus { outline: none; border-color: var(--accent, #d4af37); }
+
+/* Compact variant shown ABOVE the credential entry (PIN/password/pattern),
+   mirroring the "solve captcha before the field even accepts input" pattern
+   used by bank login pages. Sits between the subtitle and the credential
+   area instead of below it, and stays small so it doesn't dominate the card. */
+.captcha-box-top {
+  margin-top: 4px; margin-bottom: 14px; padding: 10px 12px;
+  border: 1px solid var(--accent, #d4af37); border-radius: 10px;
+  background: var(--accent-dim, rgba(212,175,55,0.08));
+}
+.captcha-box-top .captcha-heading {
+  font-size: 12.5px; font-weight: 700; color: var(--accent, #d4af37); text-align: center; margin-bottom: 2px;
+}
+.captcha-box-top .captcha-subtext {
+  font-size: 10.5px; color: var(--text-dim, var(--text-muted, #999)); text-align: center; margin-bottom: 8px;
+}
+.captcha-box-top canvas { width: 150px; height: 40px; }
+.captcha-box-top.captcha-shake { animation: shake .4s; }
+
+/* Pattern grid has no native disabled state (it's div-based, not a
+   <button>), so it needs its own visual dimming to match the PIN keypad /
+   password field while entry is locked behind cooldown or an unfilled
+   CAPTCHA. */
+.pattern-grid.locked-dim { opacity: 0.35; pointer-events: none; }

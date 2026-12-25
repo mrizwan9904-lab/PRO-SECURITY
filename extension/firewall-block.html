@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO SECURITY Firewall</title>
+<style>
+  :root { --bg:#12090a; --card:#1d0f11; --border:#5a2226; --text:#fbefef; --muted:#c9a9ab; --danger:#ef4444; --warn:#f59e0b; --accent:#D4AF37; --on-accent:#171000; }
+  html, body { margin:0; min-height:100%; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  body.warn { --bg:#14100a; --card:#1f180d; --border:#5f4716; --muted:#d0bd97; }
+  .wrap { max-width:620px; margin:0 auto; padding:56px 22px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:28px; box-shadow:0 14px 40px rgba(0,0,0,.45); }
+  .badge { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--danger); }
+  body.warn .badge { color:var(--warn); }
+  .badge svg { width:18px; height:18px; }
+  h1 { font-size:24px; margin:12px 0 8px; letter-spacing:-.02em; }
+  p { line-height:1.6; color:var(--muted); margin:0 0 12px; font-size:14px; }
+  .host { display:block; margin:14px 0; padding:11px 14px; border-radius:10px; background:rgba(0,0,0,.35); border:1px solid var(--border); color:var(--text); font:600 14px ui-monospace,Menlo,Consolas,monospace; word-break:break-all; }
+  .reason { color:var(--text); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  button { cursor:pointer; border-radius:10px; padding:10px 16px; font-size:13px; font-weight:700; border:1px solid var(--border); background:transparent; color:var(--text); }
+  button.primary { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  button.ghost { color:var(--muted); }
+  button:hover { filter:brightness(1.12); }
+  .foot { margin-top:18px; font-size:12px; color:var(--muted); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" role="alert">
+    <div class="badge">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8.5v4M12 15.6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span id="badgeText">PRO SECURITY Firewall</span>
+    </div>
+    <h1 id="title">Address blocked</h1>
+    <span class="host" id="host"></span>
+    <p class="reason" id="reason"></p>
+    <p id="hint"></p>
+    <div class="row">
+      <button class="primary" id="backBtn" type="button">Back to safety</button>
+      <button id="onceBtn" type="button" class="hidden">Continue anyway (this session)</button>
+      <button id="alwaysBtn" type="button" class="hidden ghost">Always trust this site</button>
+      <button id="manageBtn" type="button" class="ghost">Open Firewall settings</button>
+    </div>
+    <p class="foot" id="foot"></p>
+  </div>
+</div>
+<script src="firewall-block.js"></script>
+</body>
+</html>

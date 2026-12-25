@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PRO SECURITY</title>
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="tour.css">
+  <link rel="stylesheet" href="css/password-visibility.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <script src="shared/icons.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+  <link rel="stylesheet" href="css/ui-redesign.css">
+</head>
+<body>
+  <div class="shell">
+
+    <!-- ============ TOP BAR ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon32.png" width="22" height="22" alt="PRO SECURITY">
+        <span>PRO SECURITY</span>
+      </div>
+
+      <nav class="top-tabs" aria-label="Primary navigation">
+        <div class="nav-group" data-group="workspace" aria-label="Workspace">
+<button type="button" class="nav-item active" data-panel="home">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 10.5L12 4l8 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.5V19a1 1 0 0 0 1 1h3.5v-5a1.5 1.5 0 0 1 1.5-1.5v0a1.5 1.5 0 0 1 1.5 1.5v5H17a1 1 0 0 0 1-1V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Home</span>
+        </button>
+<button type="button" class="nav-item" data-panel="vault">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Vault</span>
+        </button>
+<button type="button" class="nav-item" data-panel="generator">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="8.3" cy="8.3" r="1.15" fill="currentColor"/><circle cx="15.7" cy="8.3" r="1.15" fill="currentColor"/><circle cx="12" cy="12" r="1.15" fill="currentColor"/><circle cx="8.3" cy="15.7" r="1.15" fill="currentColor"/><circle cx="15.7" cy="15.7" r="1.15" fill="currentColor"/></svg></span><span>Generator</span>
+        </button>
+<button type="button" class="nav-item" data-panel="notes">
+          <span class="ico"><svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1" fill="currentColor"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="15.5" cy="3.4" r="1" fill="currentColor"/><path d="M6 5.6C6 4.77157 6.67157 4.1 7.5 4.1H16.5C17.3284 4.1 18 4.77157 18 5.6V19.5C18 20.3284 17.3284 21 16.5 21H7.5C6.67157 21 6 20.3284 6 19.5V5.6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.75 10.25H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 13H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 15.75H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span><span>Notes</span>
+        </button>
+        </div>
+        <div class="nav-group" data-group="protection" aria-label="Protection">
+<button type="button" class="nav-item" data-panel="lock">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span>Lock</span>
+        </button>
+<button type="button" class="nav-item" data-panel="security">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></svg></span><span>Security</span>
+        </button>
+        <button type="button" class="nav-item" data-panel="activity">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 12h3l2-6 4 12 2-6h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Activity</span>
+        </button>
+<button type="button" class="nav-item" data-panel="firewall">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.2 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Firewall</span>
+        </button>
+        </div>
+        <div class="nav-group" data-group="data" aria-label="Data">
+<button type="button" class="nav-item" data-panel="backup">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7.5 17.5A4 4 0 0 1 8 9.6a5 5 0 0 1 9.6 1.4A3.5 3.5 0 0 1 17 17.5H7.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 12v5.2M12 17.2l-2-2M12 17.2l2-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Backup</span>
+        </button>
+<button type="button" class="nav-item" data-panel="trash">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7h14M9.5 7V5.3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M9 7v11.5a1.3 1.3 0 0 0 1.3 1.3h3.4A1.3 1.3 0 0 0 15 18.5V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Trash</span>
+        </button>
+        </div>
+        <div class="nav-group" data-group="system" aria-label="System">
+<button type="button" class="nav-item" data-panel="settings">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8v2M12 18.2v2M20.2 12h-2M5.8 12h-2M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4M17.7 17.7l-1.4-1.4M7.7 7.7L6.3 6.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>Settings</span>
+        </button>
+<button type="button" class="nav-item" data-panel="about">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="7.7" r="1" fill="currentColor"/></svg></span><span>About</span>
+        </button>
+<button type="button" class="nav-item" data-panel="guide">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3v12H8a3 3 0 0 0-3 3V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 19.5h2a1 1 0 0 0 1-1V7.5a3 3 0 0 0-3-3" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 9h5M8.5 12h5M8.5 15h3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><span>User Guide</span>
+        </button>
+        </div>
+      </nav>
+
+      <button class="account-trigger" id="accountTrigger" type="button" aria-label="Google Account" aria-haspopup="dialog">
+        <span class="account-avatar-wrap"><img id="accountAvatar" class="account-avatar hidden" alt=""><span id="accountAvatarFallback" class="account-avatar-fallback">G</span></span>
+        <span class="account-trigger-copy"><span id="accountTriggerName">Continue with Google</span><span id="accountTriggerStatus">Not connected</span></span>
+      </button>
+
+      <button type="button" class="tour-launch-btn" id="startTourBtn" title="Take a guided tour"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M2.5 9L12 5l9.5 4-9.5 4-9.5-4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 11v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4" stroke="currentColor" stroke-width="1.5"/><path d="M20.5 9.5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Tour</button>
+      <button type="button" class="lock-now-btn" id="lockNowBtn" aria-label="Lock Browser Now" data-tooltip="Lock Browser Now"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></svg></button>
+    </header>
+
+    <!-- ============ BODY: LEFT SUB-NAV COLUMN + MAIN CONTENT ============ -->
+    <div class="body-row">
+
+      <!-- Sub-tabs for whichever top tab is active. Auto-hides (via
+           .subnav:empty) for panels that already have their own internal
+           navigation, like Password Vault / Generator, so we don't stack a
+           second, non-functional nav on top of a real one. -->
+      <aside class="subnav" id="subnav"></aside>
+
+      <main class="content">
+
+        <!-- ---------- HOME ---------- -->
+        <section class="panel active" id="panel-home">
+          <h1>Home</h1>
+
+          <div class="list-box hidden" id="onboardingCard" style="margin-bottom:18px;">
+            <div class="row-label" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span>Getting Started</span>
+              <span class="muted" id="onboardingProgress"></span>
+            </div>
+            <div id="onboardingList"></div>
+          </div>
+
+          <h2 class="section-title" id="sec-passwordManager">Password Manager</h2>
+          <div class="card-grid">
+            <div class="stat-card stat-card-score">
+              <div class="stat-label">Security Score</div>
+              <div class="score-ring-wrap">
+                <svg class="score-ring-svg" viewBox="0 0 80 80" width="72" height="72" aria-hidden="true">
+                  <circle class="score-ring-track" cx="40" cy="40" r="34" fill="none" stroke-width="7"/>
+                  <circle class="score-ring-fill" id="scoreRingFill" cx="40" cy="40" r="34" fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                </svg>
+                <div class="score-ring-value" id="stat-securityScore">—</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Saved Passwords</div>
+              <div class="stat-value" id="stat-savedPasswords">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Needs Fixing</div>
+              <div class="stat-value" id="stat-needsFixing">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Browser Lock Status</div>
+              <div class="stat-value" id="stat-lockStatus">—</div>
+            </div>
+          </div>
+
+          <div class="list-box hidden" id="needsAttentionCard" style="margin-top:10px;">
+            <div class="row-label" style="margin-bottom:8px;">Needs Attention</div>
+            <div id="needsAttentionList"></div>
+          </div>
+          <!-- Activity history lives in the dedicated Activity tab. -->
+        </section>
+
+        <!-- ---------- PASSWORD VAULT ---------- -->
+        <section class="panel" id="panel-vault">
+          <div class="iframe-wrap">
+            <iframe src="vault.html" title="Password Vault"></iframe>
+          </div>
+        </section>
+
+        <!-- ---------- PASSWORD GENERATOR (dedicated standalone tab) ---------- -->
+        <section class="panel" id="panel-generator">
+          <div class="iframe-wrap">
+            <iframe src="vault.html?view=generator" title="Password Generator"></iframe>
+          </div>
+        </section>
+
+        <!-- ---------- NOTES ---------- -->
+        <section class="panel" id="panel-notes">
+          <div class="iframe-wrap tall">
+            <iframe src="notes.html" title="Pro Notes"></iframe>
+          </div>
+        </section>
+
+        <!-- ---------- BROWSER LOCK ---------- -->
+        <section class="panel" id="panel-lock">
+          <div class="iframe-wrap tall">
+            <iframe id="lockFrame" src="settings-panel.html#general" title="Browser Lock"></iframe>
+          </div>
+        </section>
+
+        <!-- ---------- SECURITY ---------- -->
+        <section class="panel" id="panel-security">
+          <h1>Security</h1>
+
+          <h2 class="section-title" id="sec-passwordHealthDetail">Password Health</h2>
+          <div class="card-grid">
+            <div class="stat-card">
+              <div class="stat-label">Weak Passwords</div>
+              <div class="stat-value" id="stat-weakPasswords">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Common/Leaked Passwords</div>
+              <div class="stat-value" id="stat-breachedPasswords">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Reused Passwords</div>
+              <div class="stat-value" id="stat-reusedPasswords">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Passwords Due for Update</div>
+              <div class="stat-value" id="stat-oldPasswords">—</div>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-securityReport">Security Report</h2>
+          <p class="panel-intro">A snapshot of your Password Vault and Browser Lock, generated entirely on this device - nothing is sent anywhere. Useful to keep for your own records or to double-check before sharing this computer.</p>
+          <button type="button" class="btn secondary" id="generateReportBtn">Generate Report</button>
+
+          <h2 class="section-title" id="sec-securitySettings">Security Settings</h2>
+          <div class="iframe-wrap fixed-height">
+            <iframe id="securityFrame" src="settings-panel.html#security" title="Security"></iframe>
+          </div>
+        </section>
+
+        <!-- ---------- ACTIVITY ---------- -->
+        <section class="panel" id="panel-activity">
+          <div class="activity-topbar">
+            <div><h1>Activity</h1><p class="panel-intro">Complete local security and vault activity history. Passwords, PINs and Master Passwords are never stored in the log.</p></div>
+            <button type="button" class="btn danger activity-clear-btn" id="clearActivityLogBtn">Clear Logs</button>
+          </div>
+          <div class="activity-status-card" id="activityStatusCard">
+            <div class="activity-status-main"><span class="activity-status-dot"></span><div><strong id="activityStatusLabel">Activity logging active</strong><span id="activityStatusMeta">Loading status…</span> <button type="button" class="link-btn" id="activityRetentionChangeBtn">Change</button></div></div>
+            <div class="activity-status-count"><strong id="activityTotalCount">0</strong><span>events</span></div>
+          </div>
+
+          <h2 class="section-title" id="sec-browserLockActivity">Browser Lock Activity</h2>
+          <div class="card-grid activity-stat-grid" id="browserLockStats">
+            <button type="button" class="stat-card activity-stat-card" data-activity-filter="unlock" aria-label="Show successful unlock activity">
+              <div class="stat-label">Successful unlocks</div><div class="stat-value" id="activityStat-unlocks">—</div><div class="stat-hint">View activity</div>
+            </button>
+            <button type="button" class="stat-card activity-stat-card" data-activity-filter="fail" aria-label="Show failed access attempts">
+              <div class="stat-label">Failed attempts</div><div class="stat-value" id="activityStat-fails">—</div><div class="stat-hint">View activity</div>
+            </button>
+            <button type="button" class="stat-card activity-stat-card" data-activity-filter="autofill" aria-label="Show autofill activity">
+              <div class="stat-label">Autofills used</div><div class="stat-value" id="activityStat-autofills">—</div><div class="stat-hint">View activity</div>
+            </button>
+            <button type="button" class="stat-card activity-stat-card" data-activity-filter="autolock" aria-label="Show auto-lock activity">
+              <div class="stat-label">Auto-locks</div><div class="stat-value" id="activityStat-autolocks">—</div><div class="stat-hint">View activity</div>
+            </button>
+          </div>
+
+          <h2 class="section-title" id="sec-recentlyUsed">Recently Used</h2>
+          <div class="list-box" id="recentlyUsedList">
+            <p class="muted">Unlock your vault to see recently used items.</p>
+          </div>
+
+          <h2 class="section-title" id="sec-loginHistory">Login History &amp; Unlock/Attempt Log</h2>
+          <div class="list-box" id="activityTimeline">
+            <p class="muted">Loading activity…</p>
+          </div>
+        </section>
+
+        <!-- ---------- BACKUP (combined Vault + Browser Lock, single file) ---------- -->
+        <section class="panel" id="panel-firewall">
+          <div class="iframe-wrap tall">
+            <iframe src="firewall.html" title="Firewall"></iframe>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-backup">
+          <h1>Backup</h1>
+          <p class="panel-intro">One backup file covers both your encrypted Password Vault and your Browser Lock setup — no more juggling two separate exports.</p>
+
+          <h2 class="section-title" id="sec-backupStatus">Backup Status</h2>
+          <div class="row" style="align-items:flex-start;">
+            <div style="width:100%;">
+              <div class="row-label" style="display:flex; align-items:center; gap:8px;">
+                <span id="backupOverallDot" style="width:9px; height:9px; border-radius:50%; flex:0 0 auto; background:#9ca3af;"></span>
+                <span id="backupOverallLabel">Checking…</span>
+              </div>
+              <div id="backupOverallSubrows" style="margin-top:10px; display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-storageUsage">Storage Usage</h2>
+          <div class="row" style="align-items:flex-start;">
+            <div style="width:100%;">
+              <div class="row-label" style="display:flex; justify-content:space-between;">
+                <span>Local storage used</span>
+                <span id="storageUsageText" class="muted">—</span>
+              </div>
+              <div class="storage-bar-track">
+                <div class="storage-bar-fill" id="storageUsageFill" style="width:0%;"></div>
+              </div>
+              <p class="muted" id="storageUsageWarning" style="margin-top:8px;"></p>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-exportImport">Export / Import</h2>
+          <div class="row" style="align-items:flex-start;">
+            <div>
+              <div class="row-label">Protect backup file with a password</div>
+              <div class="row-desc">Optional. If set, the exported file is encrypted (AES-256-GCM) and useless without this password — even if someone gets the file, they can't read it.</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="backupPasswordToggle"><span class="slider"></span></label>
+          </div>
+          <div id="backupPasswordFields" class="hidden" style="margin:-6px 0 14px;">
+            <input type="password" id="backupPassword" placeholder="Backup password" style="width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:8px 10px; font-size:12.5px; margin-bottom:8px;">
+            <input type="password" id="backupPasswordConfirm" placeholder="Confirm backup password" style="width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); border-radius:8px; padding:8px 10px; font-size:12.5px;">
+            <p class="muted" style="margin-top:6px;">This password is separate from your Vault Master Password. If you lose it, this backup file cannot be recovered — there's no reset for it.</p>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Export everything</div>
+              <div class="row-desc">Downloads a single .json — your encrypted vault plus your Browser Lock settings. If you use an authenticator app, its secret is included in plain text unless you set a backup password above.</div>
+            </div>
+            <button type="button" class="btn secondary" id="exportAllBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Export All</button>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Import everything</div>
+              <div class="row-desc">Restores both the vault and Browser Lock settings from a backup file made here. If the file is password-protected, you'll be asked for that password.</div>
+            </div>
+            <input type="file" id="importAllFile" accept="application/json" style="display:none;">
+            <button type="button" class="btn secondary" id="importAllBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4v11M12 15l-4-4M12 15l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg> Import All</button>
+          </div>
+          <div id="importProgressWrap" class="hidden" style="margin:-6px 0 14px;">
+            <div class="row-desc" id="importProgressText" style="margin-bottom:6px;">Reading backup file… 0 KB of 0 KB</div>
+            <div class="storage-bar-track">
+              <div class="storage-bar-fill" id="importProgressFill" style="width:0%;"></div>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-driveSync">Google Drive Sync</h2>
+          <p class="muted" style="margin:-4px 0 12px;">Keeps an encrypted copy of this same backup in your Google Drive's hidden app storage. Google Drive is connected automatically when you choose <b>Continue with Google</b> from your profile.</p>
+
+          <div id="driveDisconnectedState">
+            <div class="row">
+              <div>
+                <div class="row-label">Google account required</div>
+                <div class="row-desc">Use the profile button at the top and choose <b>Continue with Google</b>. Your Google profile and encrypted Drive backup connect together in one step.</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="driveConnectedState" class="hidden">
+            <div class="row">
+              <div>
+                <div class="row-label">Connected through Google Profile</div>
+                <div class="row-desc" id="driveEmailLabel">—</div>
+              </div>
+            </div>
+            <div class="row" style="align-items:flex-start;">
+              <div>
+                <div class="row-label">Auto-sync</div>
+                <div class="row-desc">Automatically re-uploads your backup to Drive about 15 minutes after you make a change, and right after you connect.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="driveAutoSyncToggle"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+              <div>
+                <div class="row-label">Sync status</div>
+                <div class="row-desc" id="driveSyncStatusLabel">—</div>
+              </div>
+              <button type="button" class="btn secondary" id="driveSyncNowBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 12.6-5.5M19.5 12a7.5 7.5 0 0 1-12.6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 3.5v3.5h-3.5M7 20.5V17h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Sync Now</button>
+            </div>
+            <div class="row" style="align-items:flex-start;">
+              <div>
+                <div class="row-label">Restore from Drive</div>
+                <div class="row-desc">Pulls the backup down from Drive and restores the vault, notes, and settings onto this device. Use this on a fresh install to bring back an existing backup.</div>
+              </div>
+              <button type="button" class="btn secondary" id="driveRestoreBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 4v4.5h-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Restore from Drive</button>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-localBackup">Local Backup Folder</h2>
+          <p class="muted" style="margin:-4px 0 12px;">Keeps this same backup file updated in a folder on your computer or an external drive — no Google account needed. Works alongside Google Drive Sync; both can run at once.</p>
+
+          <div id="localBackupDisconnectedState">
+            <div class="row">
+              <div>
+                <div class="row-label">No folder connected</div>
+                <div class="row-desc">Choose any folder. PRO SECURITY keeps one backup file there updated automatically, about 15 minutes after you make a change.</div>
+              </div>
+              <button type="button" class="btn secondary" id="localBackupConnectBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5H9l2 2h7.5A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Choose Folder</button>
+            </div>
+          </div>
+
+          <div id="localBackupConnectedState" class="hidden">
+            <div class="row">
+              <div>
+                <div class="row-label">Connected folder</div>
+                <div class="row-desc" id="localBackupFolderLabel">—</div>
+              </div>
+              <button type="button" class="btn secondary" id="localBackupDisconnectBtn">Disconnect</button>
+            </div>
+            <div class="row" style="align-items:flex-start;">
+              <div>
+                <div class="row-label">Auto-sync</div>
+                <div class="row-desc">Automatically updates the backup file in this folder about 15 minutes after you make a change, and right after you connect.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="localBackupAutoSyncToggle"><span class="slider"></span></label>
+            </div>
+            <div class="row">
+              <div>
+                <div class="row-label">Sync status</div>
+                <div class="row-desc" id="localBackupSyncStatusLabel">—</div>
+              </div>
+              <button type="button" class="btn secondary" id="localBackupSyncNowBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 0 1 12.6-5.5M19.5 12a7.5 7.5 0 0 1-12.6 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M17 3.5v3.5h-3.5M7 20.5V17h3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Sync Now</button>
+            </div>
+            <div class="row hidden" id="localBackupReconnectRow" style="align-items:flex-start;">
+              <div>
+                <div class="row-label">Folder access expired</div>
+                <div class="row-desc">Chrome clears this permission when it fully closes and reopens, for your device's security - the folder itself hasn't changed. One click re-grants it, no need to browse and pick it again. If you'd rather point backups at a different folder instead, use Change Folder.</div>
+              </div>
+              <div style="display:flex; gap:8px; flex-shrink:0;">
+                <button type="button" class="btn secondary" id="localBackupReconnectBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M20 4v4.5h-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Reconnect Access</button>
+                <button type="button" class="btn secondary" id="localBackupChangeFolderBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 7.5a1.5 1.5 0 0 1 1.5-1.5H9l2 2h7.5A1.5 1.5 0 0 1 20 9.5v8A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-10z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> Change Folder</button>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-recoveryKey">Recovery Key</h2>
+          <div class="row">
+            <div>
+              <div class="row-label">Regenerate recovery key</div>
+              <div class="row-desc">Used on the lock screen's "Reset method" flow if you forget your PIN/password. Invalidates your old key.</div>
+            </div>
+            <button type="button" class="btn secondary" id="regenKeyBtn">Generate</button>
+          </div>
+          <div id="regenKeyDisplay" class="list-box hidden" style="margin-top:10px;">
+            <div class="row-label">Your new recovery key:</div>
+            <div id="regenKeyValue" style="font-family:monospace; font-size:13px; color:var(--gold-light); word-break:break-all; margin:8px 0;"></div>
+            <button type="button" class="btn secondary" id="regenCopyBtn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="7" y="5.5" width="10" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 5.5V4.8A1.3 1.3 0 0 1 10.8 3.5h2.4a1.3 1.3 0 0 1 1.3 1.3v.7" stroke="currentColor" stroke-width="1.6"/></svg> Copy to Clipboard</button>
+            <p class="muted" style="margin-top:8px;">Save this key — it won't be shown again. Your old key no longer works.</p>
+          </div>
+        </section>
+
+        <!-- ---------- TRASH ---------- -->
+        <section class="panel" id="panel-trash">
+          <div class="iframe-wrap tall">
+            <iframe src="trash.html" title="Trash"></iframe>
+          </div>
+        </section>
+
+        <!-- ---------- SETTINGS ---------- -->
+        <section class="panel" id="panel-settings">
+          <h1>Settings</h1>
+          <p class="panel-intro">General preferences for the whole extension. Looking for password vault or browser lock security options instead? Those live under the Security tab above.</p>
+
+          <h2 class="section-title" id="sec-passwordHealth">Password Health</h2>
+          <div class="row">
+            <div>
+              <div class="row-label">Remind me to update old passwords</div>
+              <div class="row-desc">Flags any saved login whose password hasn't been changed in a while, on the Home tab</div>
+            </div>
+            <select id="passwordExpirySelect">
+              <option value="0">Never</option>
+              <option value="30">After 30 days</option>
+              <option value="60">After 60 days</option>
+              <option value="90">After 90 days</option>
+              <option value="180">After 180 days</option>
+              <option value="365">After 1 year</option>
+            </select>
+          </div>
+
+          <h2 class="section-title" id="sec-theme">Theme</h2>
+          <p class="row-desc" style="margin-bottom:12px;">Applies across the vault, lock screen, and dashboard</p>
+          <div class="theme-grid" id="themeGrid">
+            <button type="button" class="theme-card" data-theme="gold">
+              <span class="theme-dot" style="background:#D4AF37;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Black Gold</span>
+                <span class="theme-card-desc">Pro Security Signature</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="midnight">
+              <span class="theme-dot" style="background:#2E5A9E;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Midnight Blue</span>
+                <span class="theme-card-desc">Professional interface</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="cybergreen">
+              <span class="theme-dot" style="background:#00A826;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Cyber Green</span>
+                <span class="theme-card-desc">Technical terminal style</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="purple">
+              <span class="theme-dot" style="background:#7E3EB8;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Royal Purple</span>
+                <span class="theme-card-desc">Premium aesthetics</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="lightgold">
+              <span class="theme-dot" style="background:#E6C34A;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Light Gold</span>
+                <span class="theme-card-desc">High-visibility light mode</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="red">
+              <span class="theme-dot" style="background:#B8000E;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Security Red</span>
+                <span class="theme-card-desc">High-alert red theme</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="orange">
+              <span class="theme-dot" style="background:#E88C42;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Orange Metallic</span>
+                <span class="theme-card-desc">Warm, modern light mode</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-theme="silver">
+              <span class="theme-dot" style="background:#8A97A6;"></span>
+              <span class="theme-card-text">
+                <span class="theme-card-name">Silver Metallic</span>
+                <span class="theme-card-desc">Cool, brushed-steel light mode</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+          </div>
+
+          <h2 class="section-title" id="sec-density">Density</h2>
+          <p class="row-desc" style="margin-bottom:12px;">How tightly items are spaced in the Vault and lists</p>
+          <div class="theme-grid" id="densityGrid">
+            <button type="button" class="theme-card" data-density="comfortable">
+              <span class="theme-card-text">
+                <span class="theme-card-name">Comfortable</span>
+                <span class="theme-card-desc">More breathing room (default)</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+            <button type="button" class="theme-card" data-density="compact">
+              <span class="theme-card-text">
+                <span class="theme-card-name">Compact</span>
+                <span class="theme-card-desc">Tighter rows - see more at once</span>
+              </span>
+              <span class="theme-card-active">ACTIVE</span>
+            </button>
+          </div>
+
+          <h2 class="section-title" id="sec-notifications">Notifications</h2>
+          <p class="panel-intro">All notifications are generated and shown entirely on this device - nothing about them is ever sent anywhere.</p>
+          <div class="row">
+            <div>
+              <div class="row-label">Security alerts</div>
+              <div class="row-desc">Repeated failed unlock attempts (PIN, password, or Face Unlock)</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="notifySecurityAlerts" checked><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Backup alerts</div>
+              <div class="row-desc">Google Drive sync stops working</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="notifyBackupAlerts" checked><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Weekly checkup</div>
+              <div class="row-desc">A periodic nudge about things easy to forget - no Recovery Key set, no Google account connected, old passwords due for update</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="notifyWeeklyCheckup" checked><span class="slider"></span></label>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Checkup frequency</div>
+              <div class="row-desc">How often the weekly checkup above should actually run</div>
+            </div>
+            <select id="checkupIntervalSelect">
+              <option value="1">Every day</option>
+              <option value="3">Every 3 days</option>
+              <option value="7">Every 7 days</option>
+              <option value="14">Every 14 days</option>
+              <option value="30">Every 30 days</option>
+            </select>
+          </div>
+
+          <h2 class="section-title" id="sec-shortcuts">Shortcuts</h2>
+          <div class="row">
+            <div>
+              <div class="row-label">Toolbar keyboard shortcut</div>
+              <div class="row-desc">Set a key combo to open this dashboard instantly</div>
+            </div>
+            <button type="button" class="btn secondary" id="openShortcutsBtn">Manage in Chrome</button>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Panic Lock shortcut</div>
+              <div class="row-desc">Instantly lock the browser from anywhere, without opening this dashboard first</div>
+            </div>
+            <button type="button" class="btn secondary" id="openPanicShortcutBtn">Manage in Chrome</button>
+          </div>
+
+        </section>
+
+        <!-- ---------- USER GUIDE ---------- -->
+        <section class="panel" id="panel-guide">
+          <h1>User Guide</h1>
+          <p class="panel-intro">A complete walkthrough for setting up, using, securing, backing up, and recovering PRO SECURITY. Use the sections below as a quick reference whenever you need it.</p>
+
+          <div class="guide-grid">
+            <article class="guide-card"><h2 id="sec-guide-start">1. First setup</h2><ol><li>Open <b>PRO SECURITY</b> and create a strong Master Password.</li><li>Save the Recovery Key shown during setup in a safe offline place.</li><li>Optionally enable a 4–6 digit Vault PIN for faster unlocks. Your selected length is shown exactly on the PIN screen.</li><li>Open the extension's Chrome menu and pin PRO SECURITY for one-click access.</li></ol></article>
+            <article class="guide-card"><h2 id="sec-guide-vault">2. Password Vault</h2><p>Add logins, cards, identities and other supported records from <b>Vault</b>. Search by title, username or site. Use the copy/fill controls only when needed and lock the vault when leaving a shared computer.</p><ul><li>Use <b>Generator</b> for strong random passwords.</li><li>Review <b>Password Health</b> for old or weak credentials.</li><li>Use strict domain matching when you want the most conservative autofill behavior.</li></ul></article>
+            <article class="guide-card"><h2 id="sec-guide-autofill">3. Autofill &amp; TOTP</h2><p>On a supported login page, the in-field PRO SECURITY control can offer a matching saved login. Matching is domain-aware. TOTP filling requires re-verification and is tied to the originating tab/site.</p><p><b>Tip:</b> if a site has an unusual login flow, open the extension manually and copy the credential instead of forcing autofill.</p></article>
+            <article class="guide-card"><h2 id="sec-guide-notes">4. Notes</h2><p>Use <b>Notes</b> for private text, lists and temporary information. Pin important notes to keep them at the top. Sticky notes can be attached to a specific page.</p><p>Use folders, search, filters and Trash to keep notes organized. Delete sensitive notes permanently when you no longer need them.</p></article>
+            <article class="guide-card"><h2 id="sec-guide-lock">5. Browser Lock</h2><p>Browser Lock can protect open Chrome windows using a PIN, password, authenticator app, pattern or supported fingerprint credential. Configure automatic idle locking and the Master Password re-entry policy in <b>Security</b>.</p><ul><li><b>Panic Lock:</b> immediately locks the browser.</li><li><b>Recovery Key:</b> use it if you lose access to the configured unlock method.</li><li>Keep your Recovery Key offline and never paste it into untrusted websites.</li></ul></article>
+            <article class="guide-card"><h2 id="sec-guide-backup">6. Backup &amp; restore</h2><p>Use <b>Backup</b> to export the encrypted vault and supported lock configuration. A password-protected backup is recommended whenever you move or store a backup outside the browser.</p><p>Before restoring, compare the backup date and contents with your current data. Restore is a data-changing operation; do not use an old backup just to test Drive connectivity.</p></article>
+            <article class="guide-card"><h2 id="sec-guide-drive">7. Google Drive</h2><p>Google Drive is optional. When connected, PRO SECURITY stores the backup in the extension's app storage as an encrypted backup. <b>Connected</b> and <b>Synced</b> are different states: use <b>Sync Now</b> when you want an immediate upload.</p><p>If you have newer local data, keep the local copy until you have verified the remote backup is current.</p></article>
+            <article class="guide-card"><h2 id="sec-guide-recovery">8. Recovery &amp; troubleshooting</h2><ul><li><b>Forgot PIN/password:</b> use the Recovery Key flow; the developer cannot retrieve your Master Password.</li><li><b>TOTP not accepted:</b> check the authenticator time and the extension's TOTP clock diagnostic.</li><li><b>Autofill missing:</b> check domain matching, site permissions and whether the vault is unlocked.</li><li><b>Sync failed:</b> check account connection, then use Sync Now and inspect the status message.</li><li><b>Data looks old:</b> stop restoring copies and verify backup timestamps before proceeding.</li></ul></article>
+            <article class="guide-card"><h2 id="sec-guide-privacy">9. Privacy &amp; safe use</h2><p>PRO SECURITY is designed around local encryption. Treat exported backups, Recovery Keys, copied passwords and unlocked sessions as sensitive. Do not share them through chat, email, screenshots or untrusted cloud storage.</p></article>
+          </div>
+        </section>
+
+        <!-- ---------- ABOUT ---------- -->
+        <section class="panel" id="panel-about">
+          <h1>About PRO SECURITY</h1>
+
+          <div class="about-hero">
+            <div class="about-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.8 19 5.7v5.2c0 4.4-2.8 8.2-7 10.3-4.2-2.1-7-5.9-7-10.3V5.7L12 2.8Z" stroke="currentColor" stroke-width="1.7"/><path d="m8.2 12.1 2.2 2.2 5.4-5.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <h2 id="sec-aboutOverview">Security that stays in your hands</h2>
+              <p>PRO SECURITY combines a password vault, secure autofill, browser lock and private notes in one extension designed to keep sensitive data under your control.</p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-feature"><strong>🔐 Local-first encryption</strong><span>Vault data is encrypted before storage. Your Master Password is used locally to derive an unlocking key and is not uploaded to a PRO SECURITY server.</span></div>
+            <div class="about-feature"><strong>⚡ Domain-aware autofill</strong><span>Autofill uses the current site's domain as a security boundary and requires additional verification for sensitive TOTP filling.</span></div>
+            <div class="about-feature"><strong>🛡 Browser Lock</strong><span>Protect open browser windows with PIN, password, authenticator, pattern or supported fingerprint authentication, plus idle and panic-lock controls.</span></div>
+            <div class="about-feature"><strong>📝 Private Notes</strong><span>Keep personal notes, temporary information and page-linked sticky notes organized with search, folders, filters and Trash.</span></div>
+            <div class="about-feature"><strong>💾 Safer backups</strong><span>Export the encrypted vault and supported lock configuration from one Backup area. Password-protected exports are recommended for transport or long-term storage.</span></div>
+            <div class="about-feature"><strong>🎨 Consistent experience</strong><span>The dashboard, vault, notes and security screens share the same theme, accessible controls, feedback states and guided help.</span></div>
+          </div>
+
+          <h2 class="section-title">How PRO SECURITY protects your data</h2>
+          <p class="panel-intro">
+            Sensitive vault data is encrypted with <b>AES-256-GCM</b> before storage or optional backup. PRO SECURITY is designed so that your passwords, notes and Master Password are not sent to a central password server. Optional Google Drive sync uploads an already-encrypted backup to your own account.
+          </p>
+          <div class="row">
+            <div>
+              <div class="row-label">Current version</div>
+              <div class="row-desc" id="aboutVersion">—</div>
+            </div>
+          </div>
+          <div class="row">
+            <div>
+              <div class="row-label">Created by</div>
+              <div class="row-desc">Muhammad Rizwan · mrizwan9904@gmail.com</div>
+            </div>
+          </div>
+
+          <h2 class="section-title" id="sec-privacyPolicy">Privacy Policy</h2>
+          <div class="list-box">
+            <p><b>Summary:</b> Nothing sensitive ever leaves this device unencrypted. Your Master Password, PIN, and vault contents are never sent anywhere — there's no server that could receive them, sell them, or leak them.</p>
+            <p><b>What's stored, and where:</b> your Master Password/PIN is never stored anywhere, not even encrypted — it's used for a moment to derive an encryption key, then discarded. The Vault, Notes, and Browser Lock settings live in this browser's local storage, AES-256-GCM encrypted. Browsing history is read only to match autofill to the current site and to pin notes to a page — never collected or transmitted.</p>
+            <p><b>Google Drive sync (optional):</b> if you turn this on, only your already-encrypted backup file is uploaded, to a hidden app-data folder in your own Drive that isn't visible in your normal file list or accessible to other apps.</p>
+            <p><b>What we don't do:</b> no server receives your data, nothing is sold or shared with third parties, no ads, no browsing analytics or profiling.</p>
+            <p class="muted">Full policy, including a permission-by-permission breakdown and the Master Password/PIN/lockout policy: see the <code>PRIVACY_POLICY.md</code>, <code>PERMISSIONS_JUSTIFICATION.md</code>, and <code>PASSWORD_PIN_POLICY.md</code> files included with this extension, or contact mrizwan9904@gmail.com.</p>
+          </div>
+
+          <h2 class="section-title" id="sec-termsConditions">Terms &amp; Conditions</h2>
+          <div class="list-box">
+            <p>PRO SECURITY is provided "as is," with no warranty of any kind. You're responsible for remembering your Master Password and PIN — since this extension has zero-knowledge of them, there is no way for anyone, including the developer, to recover a forgotten Master Password. Use the Recovery Key and regular backups (Dashboard → Backup) to protect against this.</p>
+            <p>You're responsible for keeping any exported backup file safe, especially one exported without a backup password (which is readable by anything that opens it, not just this extension).</p>
+            <p>This extension is independently developed and is not affiliated with, endorsed by, or sponsored by Google, Chrome, or any password-manager or note-taking service it may be compared to.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="bottom-footer">
+      <span>Developed by Muhammad Rizwan</span>
+      <span>·</span>
+      <span>mrizwan9904@gmail.com</span>
+      <span>·</span>
+      <span>&copy; <span id="footerYear"></span> Muhammad Rizwan. All rights reserved.</span>
+    </footer>
+
+    <!-- Google account profile -->
+    <div class="modal-overlay hidden" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+      <div class="modal-box account-modal-box">
+        <button class="account-modal-close" id="accountModalClose" type="button" aria-label="Close">×</button>
+        <div class="account-profile-header">
+          <div class="account-large-avatar-wrap">
+            <img id="accountModalAvatar" class="account-large-avatar hidden" alt="">
+            <span id="accountModalAvatarFallback" class="account-large-avatar-fallback">G</span>
+          </div>
+          <div><h2 id="accountModalTitle">Google Account</h2><p id="accountModalSubtitle" class="muted">Connect your Google account and Google Drive backup.</p></div>
+        </div>
+        <div id="accountDisconnectedView">
+          <p class="account-explain">Continue with Google to connect your profile and Google Drive backup together. The same Google connection powers both.</p>
+          <button class="btn account-google-btn" id="continueGoogleBtn" type="button">Continue with Google</button>
+          <p class="account-privacy-note">No password, Master Password, vault contents, or notes are sent to PRO SECURITY servers.</p>
+        </div>
+        <div id="accountConnectedView" class="hidden">
+          <div class="account-detail-list">
+            <div class="account-detail"><span>Name</span><strong id="accountNameValue">—</strong></div>
+            <div class="account-detail"><span>Email</span><strong id="accountEmailValue">—</strong></div>
+            <div class="account-detail"><span>Google status</span><strong id="accountStatusValue">Connected</strong></div>
+            <div class="account-detail"><span>Drive sync</span><strong id="accountDriveValue">Not connected</strong></div>
+          </div>
+          <div class="account-actions"><button class="btn secondary" id="accountSyncBtn" type="button">Refresh profile</button><button class="btn secondary" id="accountSignOutBtn" type="button">Sign out</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom confirm modal - replaces the native browser confirm() dialog
+         so prompts stay in the app's own dark/gold styling. -->
+    <div class="modal-overlay hidden" id="confirmOverlay">
+      <div class="modal-box">
+        <div class="modal-icon"><span class="material-symbols-rounded" id="confirmIcon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M9.3 9.3a2.7 2.7 0 1 1 3.7 2.5c-.7.3-1 .8-1 1.5v.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="16.8" r="1" fill="currentColor"/></svg></span></div>
+        <p class="modal-message" id="confirmMessage"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" id="confirmCancelBtn">Cancel</button>
+          <button type="button" class="btn" id="confirmOkBtn">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared/crypto.js"></script>
+  <script src="js/crypto-lock.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/local-backup-fs.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="tour.js"></script>
+  <script src="shared/password-visibility.js"></script>
+</body>
+</html>

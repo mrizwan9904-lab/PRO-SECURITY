@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PRO SECURITY</title>
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="popup-mini.css">
+  <link rel="stylesheet" href="css/password-visibility.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <script src="shared/icons.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+  <link rel="stylesheet" href="css/ui-redesign.css">
+</head>
+<body>
+  <div class="mini-shell" id="miniShell">
+
+    <!-- Header -->
+    <header class="ps-header">
+      <div class="ps-brand">
+        <span class="ps-shield-wrap">
+          <span class="material-symbols-rounded ps-shield-icon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+        </span>
+        <span class="ps-brand-text">PRO SECURITY</span>
+      </div>
+      <div class="ps-header-actions">
+        <button type="button" class="icon-btn ripple-host" id="settingsBtn" title="Settings" aria-label="Settings">
+          <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.8v2M12 18.2v2M20.2 12h-2M5.8 12h-2M17.5 6.5l-1.4 1.4M7.9 16.1l-1.4 1.4M17.5 17.5l-1.4-1.4M7.9 7.9L6.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        </button>
+        <button type="button" class="icon-btn ripple-host" id="moreBtn" title="More" aria-label="More">
+          <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="12" cy="5.5" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="18.5" r="1.4" fill="currentColor"/></svg></span>
+        </button>
+      </div>
+    </header>
+<!-- Lock status + quick lock -->
+    <div class="status-line stagger-in">
+      <div class="status-info">
+        <span class="status-dot pulse-dot" id="statusDot"></span>
+        <div class="status-text">
+          <span class="status-title" id="stat-lock">Checking…</span>
+          <span class="status-sub">Browser Lock</span>
+        </div>
+      </div>
+      <button type="button" class="btn-outline ripple-host" id="lockNowBtn">
+        <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></svg></span>
+        <span>Lock Now</span>
+      </button>
+    </div>
+
+    <!-- Google login (extension identity) + desktop link status -->
+    <div class="status-line stagger-in" style="flex-direction:column;align-items:stretch;gap:6px;">
+      <button type="button" class="btn-outline ripple-host" id="continueGoogleBtn" style="width:100%;">
+        <span>Continue with Google</span>
+      </button>
+      <div class="status-sub" id="googleLoginStatus" role="status">Desktop app: checking link…</div>
+    </div>
+
+    <!-- Vault summary row -->
+    <div class="summary-row stagger-in" id="summaryRow">
+      <div class="summary-cell">
+        <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="7.5" cy="14.5" r="3.3" stroke="currentColor" stroke-width="1.6"/><path d="M9.7 12.3L17.5 4.5M17.5 4.5H14M17.5 4.5V8M15 7L16.5 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="summary-value" id="stat-total">–</span>
+        <span class="summary-label">Logins</span>
+      </div>
+      <div class="summary-cell">
+        <span class="material-symbols-rounded summary-icon-warn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 4.2L21.3 19.8H2.7L12 4.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16.7" r="0.9" fill="currentColor"/></svg></span>
+        <span class="summary-value" id="stat-weak">–</span>
+        <span class="summary-label">Weak</span>
+      </div>
+      <div class="summary-cell">
+        <span class="material-symbols-rounded summary-icon-warn"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="8.5" y="8.5" width="10.5" height="11.5" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M15.5 8.5V6.6a1.6 1.6 0 0 0-1.6-1.6H6.6A1.6 1.6 0 0 0 5 6.6v7.3a1.6 1.6 0 0 0 1.6 1.6h1.9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span class="summary-value" id="stat-reused">–</span>
+        <span class="summary-label">Reused</span>
+      </div>
+    </div>
+
+    <!-- Current website -->
+    <section class="site-section stagger-in" id="siteSection">
+      <div class="section-label">
+        <span>Active Site</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="site-card">
+        <div class="site-card-head">
+          <div class="site-avatar" id="siteAvatar">–</div>
+          <div class="site-meta">
+            <div class="site-domain" id="siteDomainLabel">—</div>
+            <div class="site-sub">Checking this site…</div>
+          </div>
+          <span class="material-symbols-rounded site-verified" id="siteVerifiedIcon"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3.5l6.5 2.4v5.3c0 4.3-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5-6.5-9.3V5.9L12 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12.2l2.1 2.1 4-4.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </div>
+        <div id="siteLoginList"></div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <div id="quickAddClosed" class="quick-add-launch stagger-in">
+      <button type="button" class="btn-outline ripple-host quick-add-launch-btn" id="quickAddBtn" title="Add a new login without opening the dashboard">
+        <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+        <span>Add New Login</span>
+      </button>
+    </div>
+
+    <!-- Quick actions: Add New stays in the mini popup; Dashboard remains gated. -->
+    <div class="notes-quick-row stagger-in">
+      <button type="button" class="btn-outline ripple-host" id="quickStickyBtn" title="Add a quick sticky note">
+        <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1" fill="currentColor"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="15.5" cy="3.4" r="1" fill="currentColor"/><path d="M6 5.6C6 4.77157 6.67157 4.1 7.5 4.1H16.5C17.3284 4.1 18 4.77157 18 5.6V19.5C18 20.3284 17.3284 21 16.5 21H7.5C6.67157 21 6 20.3284 6 19.5V5.6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.75 10.25H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 13H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 15.75H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        <span>Quick Sticky Note</span>
+      </button>
+    </div>
+
+    <div id="quickAddView" class="quick-add-view hidden">
+      <div class="quick-add-header">
+        <div><strong>Add New Login</strong><span>Save directly from this mini panel</span></div>
+        <button type="button" class="icon-btn" id="quickAddClose" title="Close" aria-label="Close">×</button>
+      </div>
+      <div class="quick-add-grid">
+        <div class="quick-add-field full"><label for="qaTitle">Title</label><input id="qaTitle" type="text" placeholder="e.g. Gmail / Facebook / HBL"></div>
+        <div class="quick-add-field full"><label for="qaUrl">Website URL</label><input id="qaUrl" type="text" placeholder="https://example.com"></div>
+        <div class="quick-add-field full"><label for="qaUsername">Username / Email</label><input id="qaUsername" type="text" placeholder="user@example.com" autocomplete="username"></div>
+        <div class="quick-add-field full"><label for="qaPassword">Password</label><div class="qa-password-wrap"><input id="qaPassword" type="password" placeholder="Password" autocomplete="new-password"><button type="button" id="qaGenBtn" title="Generate strong password">↻</button></div></div>
+        <div class="quick-add-field full"><label for="qaConfirm">Confirm Password</label><input id="qaConfirm" type="password" placeholder="Re-enter password" autocomplete="new-password"></div>
+        <div class="quick-add-field full"><label for="qaTotp">2FA / TOTP Secret <span>(optional)</span></label><input id="qaTotp" type="text" placeholder="Base32 secret or otpauth:// URI"></div>
+        <div class="quick-add-field full"><label for="qaTags">Tags <span>(comma-separated)</span></label><input id="qaTags" type="text" placeholder="work, personal, important"></div>
+        <div class="quick-add-field full"><label for="qaNotes">Notes <span>(optional)</span></label><textarea id="qaNotes" rows="3" placeholder="Any extra details..."></textarea></div>
+      </div>
+      <label class="qa-favorite"><input type="checkbox" id="qaFavorite"> <span>Mark as favorite</span></label>
+      <div class="qa-actions"><button type="button" class="btn-secondary small" id="qaCancelBtn">Cancel</button><button type="button" class="btn-primary small" id="qaSaveBtn">Save Login</button></div>
+      <p class="qa-status hidden" id="qaStatus"></p>
+      <p class="hint">While the vault is unlocked, Save never asks for your PIN again. If it is locked, Save asks once and then saves automatically — nothing you typed is lost.</p>
+    </div>
+
+    <div id="securityAlertToast" class="security-alert-toast" role="status" aria-live="polite">
+      <span class="security-alert-toast-icon">⚠</span>
+      <span class="security-alert-toast-copy"><strong>Security Alert</strong><span id="securityAlertToastText"></span></span>
+      <button type="button" id="securityAlertToastClose" aria-label="Dismiss">×</button>
+    </div>
+
+    <div id="gateClosed">
+      <button type="button" class="btn-primary ripple-host" id="openDashboardBtn">
+        <span>Open Full Dashboard</span>
+        <span class="material-symbols-rounded"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+    </div>
+
+    <div id="gateOpen" class="hidden">
+      <div class="gate-box" id="gateBox">
+        <div id="gateSuccess" class="gate-success hidden">
+          <svg class="success-ring hidden" id="gateCheck" viewBox="0 0 80 80" width="40" height="40" aria-hidden="true">
+            <defs>
+              <linearGradient id="gateSuccessGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent-hover, var(--accent))"/>
+                <stop offset="100%" stop-color="var(--accent)"/>
+              </linearGradient>
+            </defs>
+            <circle class="success-ring-circle" cx="40" cy="40" r="34" fill="none" stroke="url(#gateSuccessGrad)" stroke-width="6" stroke-linecap="round" pathLength="1"/>
+            <path class="success-ring-check" d="M25 41 L35 51 L56 27" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+          </svg>
+          <span>Verified</span>
+        </div>
+        <label id="gateLabel">Enter Master Password</label>
+        <input type="password" id="gateInput" placeholder="••••••••" autocomplete="off">
+        <div class="captcha-box hidden" id="gateCaptchaBox">
+          <label for="gateCaptchaInput">Too many wrong attempts — solve this to continue</label>
+          <div class="captcha-canvas-row">
+            <canvas id="gateCaptchaCanvas" width="200" height="46"></canvas>
+            <button type="button" class="captcha-refresh-btn" id="gateCaptchaRefreshBtn" title="Get a new challenge" aria-label="Get a new challenge">↻</button>
+          </div>
+          <input id="gateCaptchaInput" type="text" placeholder="Type what you see" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="gate-lockout-timer hidden" id="gateLockoutTimer" role="status" aria-live="polite"></div>
+        <div class="gate-actions">
+          <button type="button" class="btn-secondary small ripple-host" id="gateCancelBtn">Cancel</button>
+          <button type="button" class="btn-primary small ripple-host" id="gateSubmitBtn">Unlock</button>
+        </div>
+        <button type="button" class="gate-switch-btn hidden" id="gateSwitchBtn">Use Master Password instead</button>
+        <p class="gate-error hidden" id="gateError">Incorrect. Try again.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-name">Developed by Muhammad Rizwan</div>
+      <div class="footer-email">mrizwan9904@gmail.com</div>
+      <div class="footer-copyright">&copy; <span id="footerYear"></span> Muhammad Rizwan. All rights reserved.</div>
+    </div>
+  </div>
+
+  <script src="shared/crypto.js"></script>
+  <script src="shared/vault-lib.js"></script>
+  <script src="js/captcha.js"></script>
+  <script src="shared/notes-lib.js"></script>
+  <script src="popup-mini.js"></script>
+  <script src="shared/password-visibility.js"></script>
+</body>
+</html>

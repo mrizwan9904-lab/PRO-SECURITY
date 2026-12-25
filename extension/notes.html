@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pro Notes</title>
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="notes.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <script src="shared/icons.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+  <link rel="stylesheet" href="css/ui-redesign.css">
+</head>
+<body>
+  <div class="pn-shell" id="pnShell">
+
+    <div id="pnLockedOverlay" class="pn-locked-overlay hidden">
+      <div class="pn-locked-box">
+        <span class="material-symbols-rounded" style="font-size:32px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/></svg></span>
+        <h2>Notes are locked</h2>
+        <p>Saved notes are encrypted with your Password Vault key. Unlock the vault to view, create, or edit them.</p>
+        <button type="button" class="btn" id="pnUnlockRedirectBtn">Open Password Vault</button>
+      </div>
+    </div>
+
+    <!-- ============ LEFT: NOTE LIST ============ -->
+    <aside class="pn-sidebar">
+      <div class="pn-sidebar-head">
+        <h1><svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1" fill="currentColor"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="15.5" cy="3.4" r="1" fill="currentColor"/><path d="M6 5.6C6 4.77157 6.67157 4.1 7.5 4.1H16.5C17.3284 4.1 18 4.77157 18 5.6V19.5C18 20.3284 17.3284 21 16.5 21H7.5C6.67157 21 6 20.3284 6 19.5V5.6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.75 10.25H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 13H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 15.75H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg> Pro Notes</h1>
+        <button type="button" class="pn-select-toggle" id="selectModeBtn" title="Select multiple notes">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 12.3l2.5 2.5L16 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Select</span>
+        </button>
+      </div>
+
+      <div class="pn-search-wrap">
+        <input type="text" id="searchInput" placeholder="Search notes…" autocomplete="off">
+      </div>
+
+      <div class="pn-filter-tabs" id="filterTabs">
+        <button type="button" class="pn-filter-tab active" data-filter="all">All</button>
+        <button type="button" class="pn-filter-tab" data-filter="pinned">
+          <svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.5 3.5l6 6-3 3-1-1-3.3 3.3.5 3.7-1.4 1.4-4-4-4 4-1.4-1.4 4-4-4-4 1.4-1.4 3.7.5L10.5 8l-1-1 3-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          Pinned
+        </button>
+      </div>
+
+      <!-- Bulk action bar: appears only while selection mode is on -->
+      <div class="pn-bulk-bar hidden" id="bulkBar">
+        <span class="pn-bulk-count" id="bulkCount">0 selected</span>
+        <div class="pn-bulk-actions">
+          <select id="bulkFolderSelect" class="pn-select" title="Move selected notes to folder">
+            <option value="" selected disabled>Move to…</option>
+          </select>
+          <button type="button" class="pn-icon-btn danger" id="bulkDeleteBtn" title="Delete selected notes"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7h14M9.5 7V5.3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M9 7v11.5a1.3 1.3 0 0 0 1.3 1.3h3.4A1.3 1.3 0 0 0 15 18.5V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <button type="button" class="pn-icon-btn" id="bulkCancelBtn" title="Cancel selection"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+        </div>
+      </div>
+
+      <div class="pn-folders" id="foldersList">
+        <div class="pn-folders-head">
+          <span>Folders</span>
+          <button type="button" class="pn-icon-btn small" id="newFolderBtn" title="New folder">＋</button>
+        </div>
+        <div class="pn-folder-items" id="folderItems"></div>
+      </div>
+
+      <div class="pn-list" id="notesList">
+        <p class="pn-empty muted">No notes yet — create your first one.</p>
+      </div>
+    </aside>
+
+    <!-- ============ RIGHT: EDITOR ============ -->
+    <main class="pn-editor-wrap" id="editorWrap">
+
+      <!-- Placeholder shown when nothing is selected -->
+      <div class="pn-placeholder" id="editorPlaceholder">
+        <div class="pn-placeholder-ico"><svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="8.5" cy="3.4" r="1" fill="currentColor"/><circle cx="12" cy="3.4" r="1" fill="currentColor"/><circle cx="15.5" cy="3.4" r="1" fill="currentColor"/><path d="M6 5.6C6 4.77157 6.67157 4.1 7.5 4.1H16.5C17.3284 4.1 18 4.77157 18 5.6V19.5C18 20.3284 17.3284 21 16.5 21H7.5C6.67157 21 6 20.3284 6 19.5V5.6Z" stroke="currentColor" stroke-width="1.4"/><path d="M8.75 10.25H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 13H15.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8.75 15.75H12.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div>
+        <p>Select a note or create a new one to get started.</p>
+      </div>
+
+      <!-- Active note editor -->
+      <div class="pn-editor hidden" id="editorActive">
+
+        <div class="pn-editor-top">
+          <input type="text" id="titleInput" class="pn-title-input" placeholder="Untitled note" spellcheck="false">
+          <div class="pn-editor-top-actions">
+            <!-- History controls kept in the top-right note action menu -->
+            <button type="button" class="pn-icon-btn" id="undoBtn" title="Undo" aria-label="Undo">↶</button>
+            <button type="button" class="pn-icon-btn" id="redoBtn" title="Redo" aria-label="Redo">↷</button>
+            <span class="pn-top-action-sep" aria-hidden="true"></span>
+            <button type="button" class="pn-icon-btn" id="folderToggleBtn" title="Folder"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l1.8 2h8.2A1.5 1.5 0 0 1 20.5 9v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></button>
+            <button type="button" class="pn-icon-btn" id="tagToggleBtn" title="Tags"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M11.5 3.5h6a1 1 0 0 1 1 1v6a1 1 0 0 1-.3.7l-8.4 8.4a1 1 0 0 1-1.4 0l-6.7-6.7a1 1 0 0 1 0-1.4l8.4-8.4a1 1 0 0 1 .7-.3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor"/></svg></span></button>
+            <button type="button" class="pn-icon-btn" id="floatBtn" title="Open as a floating window"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="4.5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5h18" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="11" width="6.5" height="5" rx="1" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.3"/></svg></span></button>
+            <button type="button" class="pn-icon-btn" id="pinBtn" title="Pin note"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M14.5 3.5l6 6-3 3-1-1-3.3 3.3.5 3.7-1.4 1.4-4-4-4 4-1.4-1.4 4-4-4-4 1.4-1.4 3.7.5L10.5 8l-1-1 3-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span></button>
+            <button type="button" class="pn-icon-btn" id="convertBtn" title="Convert sticky note to full note"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6.5 3.5h7l4 4v11.5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5V5a1.5 1.5 0 0 1 1.5-1.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M13.5 3.5V7a1 1 0 0 0 1 1h4" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 13.5h7M8.5 16.5h4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span></button>
+            <div class="pn-export-wrap">
+              <button type="button" class="pn-icon-btn" id="exportBtn" title="Export note" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 15V4M12 4L8 8M12 4l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              <div class="pn-export-menu hidden" id="exportMenu">
+                <button type="button" id="exportTxtBtn">Text file (.txt)</button>
+                <button type="button" id="exportDocxBtn">Word document (.docx)</button>
+              </div>
+            </div>
+            <button type="button" class="pn-icon-btn danger" id="deleteBtn" title="Delete note"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 7h14M9.5 7V5.3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M9 7v11.5a1.3 1.3 0 0 0 1.3 1.3h3.4A1.3 1.3 0 0 0 15 18.5V7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+            <button type="button" class="pn-icon-btn" id="closeNoteBtn" title="Close note"><span class="material-symbols-rounded" style="font-size:14px;vertical-align:-2px;"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button>
+          </div>
+        </div>
+
+        <!-- Folder assignment (all note types) — compact popover, opened via folderToggleBtn -->
+        <div class="pn-popover hidden" id="folderRow">
+          <span class="pn-color-label">Folder</span>
+          <select id="folderSelect" class="pn-select"></select>
+        </div>
+
+        <!-- Tags (all note types) — compact popover, opened via tagToggleBtn -->
+        <div class="pn-popover pn-popover-tags hidden" id="tagsRow">
+          <div class="pn-tag-chips" id="tagChips"></div>
+          <input type="text" id="tagInput" class="pn-tag-input" placeholder="Add tag, press Enter…" autocomplete="off">
+        </div>
+
+        <!-- Sticky-only: temporary vs saved -->
+        <div class="pn-temp-row" id="tempRow">
+          <span class="pn-color-label">Temporary (clears when browser closes)</span>
+          <label class="pn-switch"><input type="checkbox" id="tempToggle"><span class="pn-slider"></span></label>
+        </div>
+
+        <!-- Sticky-only: color swatches -->
+        <div class="pn-color-row" id="colorRow">
+          <span class="pn-color-label">Color</span>
+          <div class="pn-swatches" id="swatches"></div>
+        </div>
+
+        <!-- Full-note-only: rich text toolbar -->
+        <div class="pn-toolbar" id="richToolbar">
+          <div class="pn-toolbar-row pn-toolbar-row-1">
+            <div class="pn-tool-group" data-group="Font" title="Font">
+              <select id="fmtBlock" class="pn-select" title="Paragraph / heading">
+                <option value="P">Paragraph</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option>
+              </select>
+              <select id="fontFamily" class="pn-select" title="Font family">
+                <option value="Inter">Inter</option><option value="Georgia">Georgia</option><option value="'Courier New'">Courier New</option><option value="Verdana">Verdana</option><option value="'Times New Roman'">Times New Roman</option>
+              </select>
+              <button type="button" class="pn-tb-btn pn-default-font" id="setDefaultFontBtn" title="Set selected font as default">★</button>
+              <button type="button" class="pn-tb-btn" id="fontSizeDownBtn" title="Decrease font size">A−</button><button type="button" class="pn-tb-btn" id="fontSizeUpBtn" title="Increase font size">A+</button>
+            </div>
+            <div class="pn-tool-group" data-group="Text" title="Text">
+              <button type="button" class="pn-tb-btn" data-cmd="bold" title="Bold"><b>B</b></button><button type="button" class="pn-tb-btn" data-cmd="italic" title="Italic"><i>I</i></button><button type="button" class="pn-tb-btn" data-cmd="underline" title="Underline"><u>U</u></button><button type="button" class="pn-tb-btn" data-cmd="strikeThrough" title="Strikethrough"><s>S</s></button>
+              <button type="button" class="pn-tb-btn" data-cmd="superscript" title="Superscript">x²</button><button type="button" class="pn-tb-btn" data-cmd="subscript" title="Subscript">x₂</button>
+            </div>
+            <div class="pn-tool-group pn-color-group" data-group="Colors" title="Text color: click A to apply/remove"><input type="color" id="textColor" class="pn-color-input" value="#e8c766"><button type="button" class="pn-tb-btn pn-apply-color" id="textColorBtn" title="Apply/remove text color" aria-pressed="false">A</button></div>
+            <div class="pn-tool-group pn-color-group pn-color-secondary" data-group="Colors" title="Highlight: click icon to apply/remove"><input type="color" id="highlightColor" class="pn-color-input" value="#fff176"><button type="button" class="pn-tb-btn" id="highlightBtn" title="Apply/remove highlight" aria-pressed="false">▰</button></div>
+          </div>
+          <div class="pn-toolbar-row pn-toolbar-row-2">
+            <div class="pn-tool-group" data-group="Paragraph" title="Paragraph">
+              <button type="button" class="pn-tb-btn pn-align-btn" data-cmd="justifyLeft" title="Align left"></button><button type="button" class="pn-tb-btn pn-align-btn" data-cmd="justifyCenter" title="Align center"></button><button type="button" class="pn-tb-btn pn-align-btn" data-cmd="justifyRight" title="Align right"></button><button type="button" class="pn-tb-btn pn-align-btn" data-cmd="justifyFull" title="Justify"></button>
+              <button type="button" class="pn-tb-btn" data-cmd="insertUnorderedList" title="Bullet list">• ≡</button><button type="button" class="pn-tb-btn" data-cmd="insertOrderedList" title="Numbered list">1. ≡</button>
+              <button type="button" class="pn-tb-btn" id="indentBtn" title="Increase first-line indent">→|</button><button type="button" class="pn-tb-btn" id="outdentBtn" title="Decrease first-line indent">|←</button>
+            </div>
+            <div class="pn-tool-group" data-group="Insert & tools" title="Insert & tools">
+              <button type="button" class="pn-tb-btn" id="quoteBtn" title="Quote block">❝</button><button type="button" class="pn-tb-btn" id="linkBtn" title="Insert/edit link">🔗</button><button type="button" class="pn-tb-btn" id="unlinkBtn" title="Remove link">↗</button><button type="button" class="pn-tb-btn" id="hrBtn" title="Horizontal line">―</button>
+              <button type="button" class="pn-tb-btn" id="emojiToggle" title="Insert emoji">☺</button><button type="button" class="pn-tb-btn" id="maskBtn" title="Hide selected text">▣</button><button type="button" class="pn-tb-btn" id="clearFormatBtn" title="Clear formatting">⌫</button><button type="button" class="pn-tb-btn" id="imageBtn" title="Insert image">▧</button>
+              <input type="file" id="imageFileInput" accept="image/*" style="display:none;">
+            </div>
+          </div>
+          <div class="pn-emoji-pop hidden" id="emojiPop"></div>
+        </div>
+
+        <!-- The actual editable surface. For sticky notes this has no
+             toolbar above it and is styled as a small colored card body;
+             for full notes it's a full page document. -->
+        <div class="pn-body" id="noteBody" contenteditable="true" spellcheck="false"></div>
+
+        <div class="pn-savebar">
+          <span id="saveStatus" class="muted">Saved</span>
+          <button type="button" class="pn-manual-save-btn" id="manualSaveBtn" title="Save note now">Save</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating "new" action button, Google Drive style: a round + button
+         fixed to the bottom-right corner that reveals per-type options
+         (Sticky / Full Note) above it on hover or click. -->
+    <div class="pn-fab" id="pnFab">
+      <button type="button" class="pn-fab-option" id="newFullBtn">
+        <span class="pn-fab-option-label">New Note</span>
+        <span class="pn-fab-option-circle"><svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M7 3.5H14.5L18.5 7.5V19.5C18.5 20.05 18.05 20.5 17.5 20.5H7C6.45 20.5 6 20.05 6 19.5V4.5C6 3.95 6.45 3.5 7 3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M14.5 3.5V7.5H18.5" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 12H15.5M8.5 15H15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></span>
+      </button>
+      <button type="button" class="pn-fab-main" id="fabMainBtn" title="New note">
+        <svg class="pn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="shared/crypto.js"></script>
+<script src="shared/notes-lib.js"></script>
+  <script src="notes.js"></script>
+</body>
+</html>

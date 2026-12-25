@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PRO SECURITY - Verify to fill 2FA code</title>
+<link rel="stylesheet" href="popup-mini.css">
+<style>
+  html, body { width: 100%; height: 100vh; }
+  .mini-shell { padding: 18px; }
+</style>
+  <link rel="stylesheet" href="css/password-visibility.css">
+  <link rel="stylesheet" href="css/metallic-theme.css">
+  <script src="shared/theme-sync.js"></script>
+  <link rel="stylesheet" href="css/theme-contrast.css">
+</head>
+<body>
+  <div class="mini-shell">
+    <div class="brand-row">
+      <img src="icons/icon32.png" width="20" height="20" alt="PRO SECURITY">
+      <span>PRO SECURITY</span>
+    </div>
+
+    <p class="hint" style="margin-bottom:10px;">
+      Fill the 2FA code for <strong id="domainLabel">this site</strong>? This needs your Vault PIN or Master Password.
+    </p>
+
+    <div class="gate-box" id="gateBox">
+      <label id="gateLabel">Enter Master Password</label>
+      <input type="password" id="gateInput" placeholder="••••••••" autocomplete="off" autofocus>
+      <div class="gate-actions">
+        <button type="button" class="btn-secondary small" id="cancelBtn">Cancel</button>
+        <button type="button" class="btn-primary small" id="submitBtn">Fill Code</button>
+      </div>
+      <p class="gate-error hidden" id="gateError" aria-live="polite">Incorrect. Try again.</p>
+      <div class="captcha-box hidden" id="captchaBox">
+        <label for="captchaInput">Too many wrong attempts - solve this to continue</label>
+        <div class="captcha-canvas-row">
+          <canvas id="captchaCanvas" width="200" height="46"></canvas>
+          <button type="button" class="captcha-refresh-btn" id="captchaRefreshBtn" title="Get a new challenge" aria-label="Get a new challenge">↻</button>
+        </div>
+        <input id="captchaInput" type="text" placeholder="Type what you see" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="footer-name">Developed by Muhammad Rizwan</div>
+      <div class="footer-email">mrizwan9904@gmail.com</div>
+    </div>
+  </div>
+
+  <script src="shared/crypto.js"></script>
+  <script src="shared/vault-lib.js"></script>
+  <script src="js/captcha.js"></script>
+  <script src="totp-fill-gate.js"></script>
+  <script src="shared/password-visibility.js"></script>
+</body>
+</html>

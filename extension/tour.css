@@ -1,0 +1,135 @@
+/* ============ ONBOARDING TOUR (spotlight walkthrough) ============ */
+
+.tour-blocker {
+  position: fixed;
+  inset: 0;
+  z-index: 99997;
+  background: transparent;
+  cursor: default;
+}
+
+.tour-spotlight {
+  position: fixed;
+  z-index: 99998;
+  border-radius: 12px;
+  border: 2px solid var(--gold, #D4AF37);
+  box-shadow: 0 0 0 9999px rgba(8, 8, 10, 0.78), 0 0 22px rgba(212, 175, 55, 0.45);
+  pointer-events: none;
+  transition: top .28s cubic-bezier(.4,0,.2,1), left .28s cubic-bezier(.4,0,.2,1),
+              width .28s cubic-bezier(.4,0,.2,1), height .28s cubic-bezier(.4,0,.2,1),
+              opacity .18s ease;
+}
+
+.tour-tooltip {
+  position: fixed;
+  z-index: 99999;
+  width: 300px;
+  max-width: calc(100vw - 32px);
+  background: var(--card, #17171b);
+  border: 1px solid var(--border, #2a2a2f);
+  border-radius: 14px;
+  padding: 18px 18px 14px;
+  color: var(--text, #f2f2f2);
+  box-shadow: 0 14px 40px rgba(0,0,0,.45);
+  font-family: 'Trebuchet MS', 'Inter', sans-serif;
+  transition: top .28s cubic-bezier(.4,0,.2,1), left .28s cubic-bezier(.4,0,.2,1), opacity .18s ease;
+}
+
+.tour-tooltip-step {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--gold, #D4AF37);
+  margin-bottom: 6px;
+}
+
+.tour-tooltip-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+  color: var(--text, #f2f2f2);
+}
+
+.tour-tooltip-text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary, #a3a3ab);
+  margin-bottom: 14px;
+}
+
+.tour-tooltip-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tour-dots { display: flex; gap: 5px; }
+.tour-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border, #2a2a2f); transition: background .15s, transform .15s; }
+.tour-dot.active { background: var(--gold, #D4AF37); transform: scale(1.3); }
+
+.tour-btn-row { display: flex; gap: 6px; }
+.tour-btn {
+  border: 1px solid var(--border, #2a2a2f);
+  background: transparent;
+  color: var(--text, #f2f2f2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tour-btn:hover { border-color: var(--gold, #D4AF37); }
+.tour-btn-primary {
+  background: var(--gold, #D4AF37);
+  color: #1a1408;
+  border-color: var(--gold, #D4AF37);
+}
+.tour-btn-primary:hover { opacity: .9; }
+.tour-btn-skip { border: none; color: var(--text-secondary, #a3a3ab); padding: 6px 4px; }
+.tour-btn-skip:hover { color: var(--text, #f2f2f2); text-decoration: underline; }
+
+.tour-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-secondary, #a3a3ab);
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1;
+}
+.tour-close:hover { color: var(--text, #f2f2f2); }
+
+/* Launch/replay button shown in the top bar */
+.tour-launch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border, #2a2a2f);
+  background: transparent;
+  color: var(--text, #f2f2f2);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Trebuchet MS', 'Inter', sans-serif;
+}
+.tour-launch-btn:hover { border-color: var(--gold, #D4AF37); color: var(--gold, #D4AF37); }
+
+/* v2.3.53 — GLOBAL TEXT CONTRAST POLICY
+ * Dark themes: all textual UI content defaults to white.
+ * Light themes: all textual UI content defaults to black.
+ * Accent/background colors remain reserved for controls, icons and decorative UI.
+ */
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) { color: #FFFFFF !important; }
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,dt,dd,legend,caption,figcaption,blockquote,summary,button,a,td,th,.title,.heading,.subtitle,.subheading,.description,.desc,.muted,.note,.hint,.helper,.label,.section-title,.group-title,.sec-level-name,.sec-level-desc,.panel-intro) { color: #FFFFFF !important; }
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) :where(input,textarea,select) { color: #FFFFFF !important; caret-color: #FFFFFF; }
+
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) { color: #000000 !important; }
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,dt,dd,legend,caption,figcaption,blockquote,summary,button,a,td,th,.title,.heading,.subtitle,.subheading,.description,.desc,.muted,.note,.hint,.helper,.label,.section-title,.group-title,.sec-level-name,.sec-level-desc,.panel-intro) { color: #000000 !important; }
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) :where(input,textarea,select) { color: #000000 !important; caret-color: #000000; }

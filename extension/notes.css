@@ -1,0 +1,642 @@
+/* PRO SECURITY Notes — theme tokens are supplied centrally by theme-sync.js. */
+:root {
+  --bg-color: var(--bg);
+  --card-bg: var(--card);
+  --accent-hover: var(--gold-light);
+  --text-main: var(--text);
+  --text-muted: var(--text-secondary);
+  --input-bg: var(--bg);
+  --accent-dim: rgba(var(--accent-rgb),0.3);
+  --on-gold: var(--on-accent);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, button, input, select, textarea { font-family: 'Trebuchet MS', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.icon-svg { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+
+html, body { height: 100%; }
+body {
+  background: var(--bg-color);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.muted { color: var(--text-muted); font-size: 12.5px; }
+
+/* Theme-aware "Pro Notes" icon (spiral notepad SVG) - replaces the plain
+   📝 emoji everywhere notes are referenced. Sized in em so it automatically
+   matches whatever font-size the emoji it replaced used to inherit, and
+   recolors with --accent so it stays gold on the default theme and follows
+   every other theme (midnight/cybergreen/purple/red/lightgold). */
+.pn-icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.15em; color: currentColor; flex-shrink: 0; }
+.hidden { display: none !important; }
+
+.pn-shell { display: flex; height: 100vh; position: relative; }
+
+.pn-locked-overlay {
+  position: absolute; inset: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg);
+}
+.pn-locked-box { max-width: 340px; text-align: center; padding: 24px; }
+.pn-locked-box .material-symbols-rounded { color: var(--accent, var(--gold)); margin-bottom: 12px; display: inline-flex; }
+.pn-locked-box h2 { font-size: 17px; margin-bottom: 8px; }
+.pn-locked-box p { font-size: 13px; color: var(--text-muted, #999); line-height: 1.5; margin-bottom: 16px; }
+
+/* ============ SIDEBAR ============ */
+.pn-sidebar {
+  width: 280px;
+  min-width: 280px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  overflow: hidden;
+}
+.pn-sidebar-head { padding: 16px 14px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pn-sidebar-head h1 { font-size: 16px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+.pn-select-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pn-select-toggle .icon-svg { width: 13px; height: 13px; }
+.pn-select-toggle:hover { border-color: var(--accent); color: var(--text-main); }
+.pn-select-toggle.active { background: var(--accent); color: var(--on-accent, var(--bg-color)); border-color: var(--accent); }
+
+.pn-new-btns { display: flex; gap: 8px; }
+.pn-btn {
+  flex: 1;
+  border: 1px solid var(--border);
+  background: var(--bg-color);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 8px 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.pn-btn:hover { border-color: var(--accent); background: var(--accent-dim); }
+
+.pn-search-wrap { padding: 10px 14px; }
+.pn-search-wrap input {
+  width: 100%;
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.pn-search-wrap input:focus { outline: none; border-color: var(--accent); }
+
+.pn-filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 0 14px 10px;
+}
+.pn-filter-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 6px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pn-filter-tab .icon-svg { width: 13px; height: 13px; flex: none; }
+.pn-filter-tab:hover { border-color: var(--accent); color: var(--text-main); }
+.pn-filter-tab.active { background: var(--accent); color: var(--on-accent, var(--bg-color)); border-color: var(--accent); font-weight: 700; }
+
+.pn-bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--accent-dim);
+}
+.pn-bulk-bar.hidden { display: none; }
+.pn-bulk-count { font-size: 12px; font-weight: 600; color: var(--text-main); white-space: nowrap; }
+.pn-bulk-actions { display: flex; align-items: center; gap: 6px; }
+.pn-bulk-actions .pn-select { max-width: 120px; }
+.pn-bulk-actions .pn-icon-btn { border: 1px solid var(--border); border-radius: 6px; padding: 4px 7px; background: var(--bg-color); }
+
+.pn-note-card { display: flex; gap: 8px; align-items: flex-start; }
+.pn-card-checkbox {
+  display: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+.pn-list.select-mode .pn-card-checkbox { display: block; }
+.pn-note-card .pn-card-body { flex: 1; min-width: 0; }
+.pn-note-card.selected { background: var(--accent-dim); }
+
+.pn-list { flex: 1; overflow-y: auto; padding: 2px 8px 14px; }
+.pn-empty { padding: 20px 8px; text-align: center; }
+
+/* Compact single-row-per-note layout (Yandex-Notes style): a thin divider
+   list instead of tall boxed cards, so several notes are visible at once
+   and the rest sit one small scroll away - title on its own line, then a
+   single muted "date · preview" line underneath, both truncated instead of
+   wrapping. */
+.pn-note-card {
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 8px 6px;
+  margin-bottom: 0;
+  cursor: pointer;
+  transition: background .12s;
+  position: relative;
+  background: transparent;
+}
+.pn-note-card:hover { background: var(--card-bg); }
+.pn-note-card.active { background: var(--accent-dim); }
+.pn-note-card.active::before {
+  content: "";
+  position: absolute; left: 0; top: 4px; bottom: 4px; width: 3px;
+  background: var(--accent); border-radius: 2px;
+}
+
+.pn-note-card .pn-card-type {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 13.5px; font-weight: 700; color: var(--text-main);
+  margin-bottom: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pn-note-card .pn-card-type-icon { width: 12px; height: 12px; flex: none; display: inline-flex; }
+.pn-note-card .pn-card-type-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-note-card .pn-card-title { display: none; } /* title now folded into the type row for compactness */
+.pn-note-card .pn-card-meta {
+  display: flex; align-items: baseline; gap: 5px;
+  font-size: 11px; color: var(--text-muted);
+  white-space: nowrap; overflow: hidden;
+}
+.pn-note-card .pn-card-meta .pn-card-date { flex: none; }
+.pn-note-card .pn-card-meta .pn-card-preview {
+  flex: 1; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  -webkit-line-clamp: unset; -webkit-box-orient: unset; display: block;
+}
+.pn-note-card .pn-card-pin { position: absolute; top: 8px; right: 6px; font-size: 11px; color: var(--accent); }
+
+.pn-note-card .pn-card-type-icon { color: var(--accent); }
+.pn-note-card.pn-sticky-card .pn-card-type-icon { color: var(--card-color, var(--accent)); }
+.pn-note-card.pn-sticky-card .pn-card-type::before {
+  content: "";
+  display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+  background: var(--card-color, var(--accent));
+  flex: none;
+}
+
+/* ============ EDITOR ============ */
+.pn-editor-wrap { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+
+.pn-placeholder { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--text-muted); gap: 8px; }
+.pn-placeholder-ico { font-size: 40px; opacity: .5; }
+
+.pn-editor { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+.pn-editor-top { display: flex; align-items: center; gap: 10px; padding: 16px 22px 6px; position: relative; }
+.pn-title-input { flex: 1; background: transparent; border: none; color: var(--text-main); font-size: 22px; font-weight: 800; }
+.pn-title-input:focus { outline: none; }
+.pn-title-input::placeholder { color: var(--text-muted); }
+
+.pn-editor-top-actions { display: flex; gap: 4px; }
+.pn-icon-btn {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 6px 9px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.pn-icon-btn:hover { border-color: var(--accent); }
+.pn-icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+.pn-icon-btn.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent, var(--bg-color)); }
+.pn-icon-btn.has-value { position: relative; }
+.pn-icon-btn.has-value::after {
+  content: "";
+  position: absolute; top: -2px; right: -2px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  border: 1.5px solid var(--card-bg);
+}
+.pn-icon-btn.active.has-value::after { border-color: var(--accent); background: var(--on-accent, var(--bg-color)); }
+
+.pn-color-row { display: flex; align-items: center; gap: 10px; padding: 8px 22px; }
+.pn-temp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 22px 8px; }
+.pn-color-label { font-size: 12px; color: var(--text-muted); }
+
+.pn-switch { position: relative; display: inline-block; width: 34px; height: 19px; flex-shrink: 0; }
+.pn-switch input { opacity: 0; width: 0; height: 0; }
+.pn-slider {
+  position: absolute; cursor: pointer; inset: 0;
+  background: var(--border);
+  border-radius: 999px;
+  transition: background .15s;
+}
+.pn-slider:before {
+  content: ""; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 2.5px;
+  background: var(--text-main); border-radius: 50%; transition: transform .15s;
+}
+.pn-switch input:checked + .pn-slider { background: var(--accent); }
+.pn-switch input:checked + .pn-slider:before { transform: translateX(15px); background: var(--bg-color); }
+
+.pn-card-badge {
+  display: inline-block;
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  margin-left: 4px;
+  flex: none;
+  vertical-align: middle;
+}
+
+/* ============ FOLDERS (sidebar) ============ */
+.pn-folders { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 8px 0; margin-bottom: 4px; }
+.pn-folders-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px 6px;
+  font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted);
+}
+.pn-icon-btn.small { padding: 2px 7px; font-size: 12px; border-radius: 6px; }
+
+/* ============ FLOATING "NEW" BUTTON ============ */
+.pn-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  z-index: 50;
+}
+.pn-fab-main {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--card-bg);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+  transition: transform .15s, box-shadow .15s;
+}
+.pn-fab-main .pn-icon { width: 20px; height: 20px; color: var(--accent); transition: transform .2s; }
+.pn-fab.open .pn-fab-main .pn-icon { transform: rotate(45deg); }
+
+.pn-fab-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(8px) scale(.9);
+  pointer-events: none;
+  transition: opacity .15s, transform .15s;
+}
+.pn-fab.open .pn-fab-option {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.pn-fab-option-label {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+.pn-fab-option-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  flex: none;
+}
+.pn-fab-option:hover .pn-fab-option-circle { border-color: var(--accent); color: var(--accent); }
+.pn-fab-option-circle .pn-icon { color: var(--accent); }
+.pn-fab-option .pn-icon { width: 18px; height: 18px; }
+.pn-folder-items { max-height: 120px; overflow-y: auto; }
+.pn-folder-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+.pn-folder-item:hover { background: var(--card-bg); }
+.pn-folder-item.active { background: var(--accent-dim); color: var(--accent); font-weight: 700; }
+.pn-folder-count { font-size: 10.5px; color: var(--text-muted); }
+.pn-folder-item.active .pn-folder-count { color: var(--accent); }
+
+/* ============ FOLDER SELECT + TAGS (editor) ============ */
+/* ============ FOLDER / TAG POPOVERS ============
+   Opened from folderToggleBtn / tagToggleBtn in the top action bar instead
+   of sitting as permanent full-width rows - saves vertical space and keeps
+   editor chrome compact (matches the emoji-picker popover pattern below). */
+.pn-popover {
+  position: absolute;
+  top: 46px;
+  right: 22px;
+  z-index: 15;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pn-popover.hidden { display: none; }
+.pn-popover-tags { flex-direction: column; align-items: stretch; gap: 6px; }
+.pn-popover #folderSelect { flex: 1; }
+.pn-tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.pn-tag-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+.pn-tag-chip.removable .pn-tag-x { cursor: pointer; opacity: .7; }
+.pn-tag-chip.removable .pn-tag-x:hover { opacity: 1; }
+.pn-tag-input {
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+.pn-tag-input:focus { outline: none; border-color: var(--accent); }
+
+.pn-swatches { display: flex; align-items: center; gap: 6px; }
+.pn-swatch { width: 20px; height: 20px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; flex: none; }
+.pn-swatch.active { border-color: var(--text-main); }
+
+/* Custom color option: opens the native color picker for any color beyond
+   the 6 presets. */
+.pn-swatch-custom-wrap { position: relative; width: 20px; height: 20px; flex: none; margin-left: 2px; }
+.pn-swatch-custom {
+  width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--border);
+  background: conic-gradient(from 0deg, #F27878, #F5A96B, #F4D35E, #7FD1AE, #8AB4F8, #C89BF5, #F27878);
+  display: block;
+}
+.pn-swatch-custom.active { border-color: var(--text-main); }
+.pn-swatch-custom-input {
+  position: absolute; inset: 0; width: 20px; height: 20px;
+  opacity: 0; cursor: pointer; border: none; padding: 0;
+}
+
+.pn-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.pn-tb-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-main);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  cursor: pointer;
+  min-width: 28px;
+}
+.pn-tb-btn:hover { border-color: var(--border); background: var(--card-bg); }
+.pn-tb-btn.active { background: var(--accent-dim); border-color: var(--accent); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.pn-align-btn { display:inline-flex; align-items:center; justify-content:center; padding:5px 7px; }
+.pn-align-btn svg { display:block; }
+.pn-default-font { font-size:13px; font-weight:700; }
+#fontSizeDownBtn, #fontSizeUpBtn { font-weight:700; min-width:32px; letter-spacing:-.5px; }
+.pn-select {
+  background: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 6px;
+  font-size: 12px;
+}
+.pn-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.pn-color-group { display:flex; align-items:center; gap:3px; }
+.pn-color-input { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: transparent; cursor: pointer; padding: 0; }
+.pn-color-apply { height:26px; padding:0 7px; border:1px solid var(--border); border-radius:6px; background:var(--card-bg); color:var(--text-main); font-size:10px; font-weight:700; cursor:pointer; }
+.pn-color-apply:hover { background:var(--accent-dim); }
+
+.pn-emoji-pop {
+  position: absolute;
+  top: 42px;
+  right: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  z-index: 10;
+  width: 260px;
+}
+.pn-emoji-pop span { cursor: pointer; text-align: center; padding: 4px; border-radius: 6px; font-size: 16px; }
+.pn-emoji-pop span:hover { background: var(--accent-dim); }
+
+.pn-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 22px 30px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  outline: none;
+}
+.pn-body[data-empty="true"]:before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.pn-body img { max-width: 100%; border-radius: 8px; margin: 8px 0; display: block; }
+.pn-body ul, .pn-body ol { padding-left: 24px; margin: 6px 0; }
+.pn-body h1 { font-size: 24px; margin: 10px 0; }
+.pn-body h2 { font-size: 20px; margin: 8px 0; }
+.pn-body h3 { font-size: 17px; margin: 6px 0; }
+
+/* "hide selected text" mask */
+.pn-mask {
+  display: inline;
+  cursor: pointer;
+  transition: filter .14s, background .14s, color .14s;
+  background: var(--accent-dim);
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+  padding: 0 3px;
+  user-select: none;
+  filter: blur(8px);
+  -webkit-filter: blur(8px);
+}
+.pn-mask::after { content: " hidden"; filter: none; -webkit-filter:none; font-size:.78em; opacity:.9; margin-left:3px; }
+.pn-mask.revealed { filter: none; -webkit-filter:none; user-select:text; border-style:solid; }
+.pn-mask.revealed::after { content: ""; }
+.pn-mask:focus { outline:2px solid var(--accent); outline-offset:2px; }
+
+/* Sticky-note editor gets a compact colored-card look instead of a full document page */
+.pn-editor.sticky-mode .pn-body {
+  background: var(--card-color, var(--card-bg));
+  border-radius: 12px;
+  margin: 8px 22px 22px;
+  padding: 16px;
+  color: var(--text-main);
+  min-height: 160px;
+  max-height: 320px;
+}
+.pn-editor.sticky-mode .pn-title-input { color: var(--text-main); }
+
+.pn-savebar { padding: 6px 22px 12px; display:flex; align-items:center; justify-content:flex-end; gap:10px; }
+.pn-manual-save-btn { border:1px solid var(--border, rgba(180,140,40,.35)); background:var(--accent, #c79b2a); color:var(--accent-text, #1d1605); border-radius:7px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer; }
+.pn-manual-save-btn:hover { filter:brightness(1.04); }
+.pn-manual-save-btn:disabled { opacity:.6; cursor:wait; }
+/* Single export button with a compact format menu */
+.pn-export-wrap { position: relative; }
+.pn-export-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; min-width: 170px; padding: 5px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-color); box-shadow: 0 10px 24px rgba(0,0,0,.16); }
+.pn-export-menu.hidden { display: none; }
+.pn-export-menu button { width: 100%; border: 0; background: transparent; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 6px; cursor: pointer; font: inherit; font-size: 12px; }
+.pn-export-menu button:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+/* Categorized Office-style Notes ribbon */
+.pn-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:8px;flex-wrap:nowrap;padding:9px 18px 10px}
+.pn-toolbar-row{display:flex;align-items:stretch;justify-content:flex-start;gap:8px;min-height:48px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding:1px 0}
+.pn-toolbar-row::-webkit-scrollbar{height:4px}.pn-toolbar-row::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.pn-tool-group{display:flex;align-items:center;gap:3px;min-width:max-content;position:relative;padding:15px 8px 5px;border:1px solid color-mix(in srgb,var(--border) 78%,transparent);border-radius:9px;background:color-mix(in srgb,var(--card-bg) 72%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.025)}
+.pn-tool-group::before{content:attr(data-group);position:absolute;top:3px;left:8px;font-size:9px;line-height:1;text-transform:uppercase;letter-spacing:.7px;font-weight:700;color:var(--text-muted);pointer-events:none}
+.pn-color-group{border-radius:9px;padding-left:7px;padding-right:7px}
+.pn-color-group::before{display:none}
+.pn-color-secondary{margin-left:-8px;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.pn-color-group[data-group="Colors"]:has(+ .pn-color-secondary)::before{display:block}
+.pn-color-group[data-group="Colors"]:has(+ .pn-color-secondary){border-right:0;border-top-right-radius:0;border-bottom-right-radius:0;padding-top:15px}
+.pn-align-btn{font-family:Arial,sans-serif;font-size:17px;line-height:1;padding:2px 7px;position:relative}
+.pn-align-btn:nth-child(1){text-align:left}.pn-align-btn:nth-child(2){text-align:center}.pn-align-btn:nth-child(3){text-align:right}.pn-align-btn:nth-child(4){letter-spacing:-2px}
+.pn-toolbar .pn-select{max-width:145px}
+@media (max-width:1050px){.pn-toolbar{padding-left:12px;padding-right:12px}.pn-toolbar-row{gap:7px}.pn-tool-group{flex:none}}
+
+/* v2.3.23 compact single-line categorized toolbar - tighter spacing, merged color boxes, no horizontal scrollbar in normal widths */
+#richToolbar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;padding:5px 5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+#richToolbar::-webkit-scrollbar{height:5px}
+#richToolbar::-webkit-scrollbar-track{background:transparent}
+#richToolbar::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+#richToolbar::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+#richToolbar .pn-toolbar-row{display:flex!important;flex:0 0 auto;align-items:center;gap:3px;min-width:max-content}
+#richToolbar .pn-toolbar-row-1,#richToolbar .pn-toolbar-row-2{display:contents!important}
+#richToolbar .pn-tool-group{display:flex!important;align-items:center;gap:1px;margin:0!important;padding:11px 5px 3px!important;position:relative;border:1px solid color-mix(in srgb,var(--border) 75%,transparent)!important;border-radius:7px!important;background:color-mix(in srgb,var(--card-bg) 55%,transparent);box-shadow:none!important}
+#richToolbar .pn-tool-group::before{content:attr(data-group);position:absolute;top:1px;left:6px;font-size:8px;line-height:1;letter-spacing:.3px;text-transform:uppercase;font-weight:700;opacity:.6;pointer-events:none;white-space:nowrap}
+/* Merge the two "Colors" boxes (text color + highlight) into one visual box instead of two separate bordered boxes */
+#richToolbar .pn-color-group[data-group="Colors"]:has(+ .pn-color-secondary){border-right:0!important;border-top-right-radius:0!important;border-bottom-right-radius:0!important;padding-right:0!important}
+#richToolbar .pn-color-secondary{border-left:0!important;border-top-left-radius:0!important;border-bottom-left-radius:0!important;padding-left:0!important;margin-left:-3px!important}
+#richToolbar .pn-color-secondary::before{display:none}
+#richToolbar .pn-color-group{gap:2px!important}
+#richToolbar .pn-tb-btn{width:24px;height:24px;min-width:24px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;font-size:11px}
+#richToolbar .pn-select{height:24px;max-width:78px;font-size:10.5px;padding:1px 3px}
+#richToolbar .pn-color-input{width:20px;height:20px}
+#richToolbar .pn-align-btn{font-size:0!important}
+#richToolbar .pn-align-btn::before{content:"";display:block;width:14px;height:11px;background-repeat:no-repeat;background-size:14px 11px}
+#richToolbar [data-cmd="justifyLeft"]::before{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:14px 2px,10px 2px,14px 2px,7px 2px;background-position:left 0,left 4px,left 7px,left 10px}
+#richToolbar [data-cmd="justifyCenter"]::before{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:11px 2px,14px 2px,8px 2px,12px 2px;background-position:center 0,center 4px,center 7px,center 10px}
+#richToolbar [data-cmd="justifyRight"]::before{background-image:linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor),linear-gradient(currentColor,currentColor);background-size:7px 2px,14px 2px,10px 2px,14px 2px;background-position:right 0,right 4px,right 7px,right 10px}
+#richToolbar [data-cmd="justifyFull"]::before{background-image:repeating-linear-gradient(to bottom,currentColor 0 2px,transparent 2px 4px);background-size:14px 11px}
+@media(max-width:900px){#richToolbar{padding:4px 4px}#richToolbar .pn-tool-group{padding:10px 4px 3px!important}#richToolbar .pn-tb-btn{width:22px;height:22px;min-width:22px}#richToolbar .pn-select{max-width:66px}}
+
+
+
+/* v2.3.28: Emoji picker must float above the editor and stay anchored to the emoji button.
+   The single-line toolbar scroll container clips absolute children, so this popover is fixed. */
+#emojiPop.pn-emoji-pop{
+  position:fixed!important;
+  top:var(--emoji-pop-top,0px)!important;
+  left:var(--emoji-pop-left,0px)!important;
+  right:auto!important;
+  width:var(--emoji-pop-width,260px)!important;
+  max-width:calc(100vw - 16px)!important;
+  max-height:calc(100vh - 16px)!important;
+  overflow-y:auto!important;
+  z-index:99999!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.22)!important;
+}
+#emojiPop.pn-emoji-pop.hidden{display:none!important}
+
+/* v2.3.53 — GLOBAL TEXT CONTRAST POLICY
+ * Dark themes: all textual UI content defaults to white.
+ * Light themes: all textual UI content defaults to black.
+ * Accent/background colors remain reserved for controls, icons and decorative UI.
+ */
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) { color: #FFFFFF !important; }
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,dt,dd,legend,caption,figcaption,blockquote,summary,button,a,td,th,.title,.heading,.subtitle,.subheading,.description,.desc,.muted,.note,.hint,.helper,.label,.section-title,.group-title,.sec-level-name,.sec-level-desc,.panel-intro) { color: #FFFFFF !important; }
+:where(body[data-theme="gold"], body[data-theme="midnight"], body[data-theme="cybergreen"], body[data-theme="purple"], body[data-theme="red"]) :where(input,textarea,select) { color: #FFFFFF !important; caret-color: #FFFFFF; }
+
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) { color: #000000 !important; }
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,em,i,li,dt,dd,legend,caption,figcaption,blockquote,summary,button,a,td,th,.title,.heading,.subtitle,.subheading,.description,.desc,.muted,.note,.hint,.helper,.label,.section-title,.group-title,.sec-level-name,.sec-level-desc,.panel-intro) { color: #000000 !important; }
+:where(body[data-theme="lightgold"], body[data-theme="orange"], body[data-theme="silver"]) :where(input,textarea,select) { color: #000000 !important; caret-color: #000000; }
+
+/* v2.5.11: cap nested list/quote indent in note editor */
+.pn-body { overflow-wrap: break-word; word-break: normal; min-width: 0; }
+.pn-body ul, .pn-body ol { padding-left: 20px; }
+.pn-body li > ul, .pn-body li > ol { padding-left: 18px; margin-bottom: 0; }
+.pn-body ul ul ul, .pn-body ul ul ol, .pn-body ul ol ul, .pn-body ul ol ol,
+.pn-body ol ul ul, .pn-body ol ul ol, .pn-body ol ol ul, .pn-body ol ol ol {
+  padding-left: 0; margin-left: 0; }
+.pn-body blockquote { border-left: 3px solid rgba(212,175,55,.5); margin: 0 0 10px; padding-left: 10px; }
+.pn-body blockquote blockquote { border-left: 0; padding-left: 0; margin-left: 0; }
+.pn-body li { overflow-wrap: break-word; word-break: normal; }

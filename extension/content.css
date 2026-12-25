@@ -1,0 +1,175 @@
+/* PRO SECURITY v1.6.2 — themed content injection UI */
+/* Scoped focus-visible outline - deliberately limited to our own injected
+   elements only (this stylesheet runs on every webpage, so a bare
+   button:focus-visible selector would leak onto the host page's own UI). */
+.ppm-dropdown-item:focus-visible, .ppm-toast-actions button:focus-visible,
+.ppm-pin-btn:focus-visible, .ppm-pin-input:focus-visible {
+  outline: 2px solid var(--ppm-accent, #d4af37);
+  outline-offset: 2px;
+}
+.ppm-autofill-icon {
+  position: fixed !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  min-height: 28px !important;
+  margin-top: -13px;
+  padding: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2147483000;
+  color: var(--ppm-accent, #d4af37);
+  border: 1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 58%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ppm-surface, #0a0a0a) 90%, var(--ppm-accent, #d4af37) 10%);
+  box-shadow: 0 2px 8px rgba(0,0,0,.20), inset 0 1px 0 rgba(255,255,255,.16);
+  line-height: 1;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease, box-shadow .16s ease, color .16s ease;
+}
+.ppm-autofill-icon svg { width: 19px !important; height: 19px !important; min-width:19px !important; min-height:19px !important; display:block !important; pointer-events:none; overflow:visible !important; }
+/* 2FA icon is an explicit SVG: no CSS mask, so host-page styles cannot hide it. */
+.ppm-autofill-icon.ppm-otp-icon { -webkit-mask: none !important; mask: none !important; padding: 4px !important; }
+.ppm-autofill-icon.ppm-otp-icon svg { display:block !important; visibility:visible !important; opacity:1 !important; }
+.ppm-autofill-icon:hover {
+  color: var(--ppm-accent-hover, var(--ppm-accent, #d4af37));
+  border-color: var(--ppm-accent, #d4af37);
+  background: color-mix(in srgb, var(--ppm-surface, #0a0a0a) 76%, var(--ppm-accent, #d4af37) 24%);
+  transform: scale(1.10);
+  box-shadow: 0 4px 14px rgba(0,0,0,.28), 0 0 0 3px color-mix(in srgb, var(--ppm-accent, #d4af37) 14%, transparent);
+}
+.ppm-autofill-icon:focus-visible { outline: 2px solid var(--ppm-accent, #d4af37); outline-offset: 2px; }
+/* Keep the password-manager control clear of a site's own reveal-eye button. */
+.ppm-password-icon { z-index: 2147483001; }
+
+.ppm-dropdown {
+  position: fixed; width: 260px; max-height: 260px; overflow-y: auto;
+  background: var(--ppm-surface, #0a0a0a); color: var(--ppm-text, #f5f0e0);
+  border: 1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 28%, var(--ppm-surface, #0a0a0a));
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.55);
+  z-index: 2147483001; font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12px; animation: ppmToastFadeIn .15s ease;
+}
+.ppm-dropdown.ppm-closing { animation: ppmToastFadeOut .15s ease forwards; }
+.ppm-dropdown-header { padding: 8px 12px; font-weight: 700; color: var(--ppm-accent, #d4af37); border-bottom: 1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 28%, var(--ppm-surface, #0a0a0a)); }
+.ppm-dropdown-body { padding: 4px; }
+.ppm-dropdown-empty { padding: 10px 8px; color: color-mix(in srgb, var(--ppm-accent, #d4af37) 60%, var(--ppm-text, #f5f0e0)); }
+.ppm-dropdown-item { padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; border-radius: 6px; cursor: pointer; }
+.ppm-dropdown-item:hover { background: rgba(var(--ppm-accent-rgb, 212,175,55), .10); }
+.ppm-item-title { font-weight: 600; color: var(--ppm-text, #f5f0e0); }
+.ppm-item-sub { color: color-mix(in srgb, var(--ppm-accent, #d4af37) 60%, var(--ppm-text, #f5f0e0)); font-size: 11px; }
+.ppm-item-age { font-size: 10px; opacity: .65; color: var(--ppm-text, #f5f0e0); }
+.ppm-icon-inline { display: inline-flex; width: 13px; height: 13px; vertical-align: -2px; }
+.ppm-icon-inline .icon-svg { width: 100%; height: 100%; display: block; }
+.ppm-dropdown-action { border-top: 1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 28%, var(--ppm-surface, #0a0a0a)); margin-top: 4px; padding-top: 10px; color: var(--ppm-accent, #d4af37); font-weight: 600; }
+.ppm-inline-unlock { padding: 6px 4px; }
+.ppm-pin-input { width: 100%; box-sizing: border-box; padding: 8px 10px; margin: 6px 0; background: color-mix(in srgb, var(--ppm-surface, #0a0a0a) 92%, var(--ppm-accent, #d4af37) 8%); border: 1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 28%, var(--ppm-surface, #0a0a0a)); border-radius: 6px; color: var(--ppm-text, #f5f0e0); font-size: 16px; letter-spacing: 6px; text-align: center; }
+.ppm-pin-input:focus { outline: 2px solid var(--ppm-accent, #d4af37); outline-offset: 1px; border-color: var(--ppm-accent, #d4af37); }
+.ppm-pin-btn { width: 100%; padding: 8px; background: var(--ppm-accent, #d4af37); color: var(--ppm-on-accent, #0a0a0a); border: none; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.ppm-pin-btn:hover { background: var(--ppm-accent-hover, #b8952c); }
+.ppm-pin-btn:disabled { opacity: .6; cursor: default; }
+.ppm-pin-msg { font-size: 11px; color: #ef4444; margin-top: 6px; min-height: 14px; }
+.ppm-save-toast { position: fixed; top: 20px; right: 20px; max-width: 320px; background: var(--ppm-surface, #0a0a0a); color: var(--ppm-text, #f5f0e0); border: 1px solid var(--ppm-accent, #d4af37); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.55); z-index: 2147483002; padding: 12px 14px; font-family: 'Trebuchet MS', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 12px; direction: rtl; animation: ppmToastFadeInTop .2s ease; }
+.ppm-save-toast.ppm-closing { animation: ppmToastFadeOutTop .2s ease forwards; }
+@keyframes ppmToastFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ppmToastFadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(8px); } }
+@keyframes ppmToastFadeInTop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes ppmToastFadeOutTop { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
+.ppm-toast-text { margin-bottom: 10px; line-height: 1.5; }
+.ppm-toast-actions { display: flex; gap: 8px; direction: ltr; flex-wrap: wrap; justify-content: flex-end; }
+.ppm-toast-actions button { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 8px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.ppm-toast-actions button svg { width: 17px; height: 17px; display: block; }
+/* 3-button layout (Update / Save as New / Ignore): all three are now
+   fixed-size icon buttons, so a simple right-aligned row fits them without
+   the old 2-then-1 wrap. */
+.ppm-toast-save { background: var(--ppm-accent, #d4af37); color: var(--ppm-on-accent, #0a0a0a); }
+.ppm-toast-save:hover { background: var(--ppm-accent-hover, #b8952c); }
+.ppm-toast-saveasnew { background: transparent; color: var(--ppm-accent, #d4af37); border: 1px solid var(--ppm-accent, #d4af37) !important; }
+.ppm-toast-saveasnew:hover { background: rgba(var(--ppm-accent-rgb, 212,175,55), .12); }
+.ppm-toast-dismiss { background: rgba(var(--ppm-accent-rgb, 212,175,55), .10); color: var(--ppm-text, #f5f0e0); }
+@media (prefers-reduced-motion: reduce) { .ppm-autofill-icon, .ppm-dropdown, .ppm-save-toast { animation: none !important; transition: none !important; } }
+
+
+/* v1.6.7 — inline SVG icons must never depend on the removed Material Symbols font. */
+.ppm-icon-inline { display:inline-flex !important; align-items:center; justify-content:center; width:1.05em; height:1.05em; vertical-align:-0.16em; flex:0 0 auto; }
+.ppm-icon-inline svg { width:100% !important; height:100% !important; display:block !important; }
+
+/* v2.2 — explicit save/update choices: text labels make the action unambiguous. */
+.ppm-save-toast { direction:ltr !important; min-width:330px; max-width:430px; }
+.ppm-toast-title { font-weight:700; font-size:13px; margin-bottom:5px; color:var(--ppm-accent,#d4af37); }
+.ppm-toast-actions-labeled { justify-content:flex-end; }
+.ppm-toast-actions-labeled button { width:auto; min-width:40px; height:34px; padding:0 10px; gap:6px; font-size:11px; font-weight:700; white-space:nowrap; }
+.ppm-toast-actions-labeled .ppm-btn-icon { display:inline-flex; width:15px; height:15px; }
+.ppm-toast-actions-labeled .ppm-btn-icon svg { width:15px !important; height:15px !important; }
+.ppm-toast-actions-labeled .ppm-btn-cancel { background:rgba(var(--ppm-accent-rgb,212,175,55),.10); border:1px solid rgba(var(--ppm-accent-rgb,212,175,55),.22); }
+.ppm-toast-actions-labeled button:disabled { opacity:.65; cursor:wait; }
+
+
+/* v2.2.3 — host-form safety: injected controls are completely out of the
+   document flow and cannot inherit site layout rules that resize or hide
+   surrounding form controls. */
+.ppm-autofill-icon {
+  box-sizing: border-box !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  float: none !important;
+  flex: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  text-indent: 0 !important;
+  isolation: isolate !important;
+}
+.ppm-autofill-icon[style*="display: none"] { pointer-events:none !important; }
+
+
+/* v2.2.4 — form-collapse guard. The overlay is paint-only and must never
+   participate in the host form's layout, sizing or pointer calculations. */
+.ppm-autofill-icon {
+  contain: layout style paint !important;
+  position: fixed !important;
+  display: inline-flex !important;
+  max-width: 28px !important;
+  max-height: 28px !important;
+}
+
+
+/* v2.2.8 — compact dual password generators for website fields. */
+.ppm-generator-bar {
+  display:flex !important;
+  gap:6px !important;
+  padding:7px 4px 3px !important;
+  margin-top:4px !important;
+  border-top:1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 28%, var(--ppm-surface, #0a0a0a));
+}
+.ppm-generator-btn {
+  appearance:none !important;
+  -webkit-appearance:none !important;
+  flex:1 1 0 !important;
+  min-width:0 !important;
+  height:30px !important;
+  margin:0 !important;
+  padding:0 8px !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:5px !important;
+  border-radius:6px !important;
+  border:1px solid color-mix(in srgb, var(--ppm-accent, #d4af37) 34%, var(--ppm-surface, #0a0a0a)) !important;
+  background:rgba(var(--ppm-accent-rgb,212,175,55),.07) !important;
+  color:var(--ppm-accent, #d4af37) !important;
+  font:600 11px/1 'Trebuchet MS','Segoe UI',Tahoma,Geneva,Verdana,sans-serif !important;
+  white-space:nowrap !important;
+  cursor:pointer !important;
+  box-sizing:border-box !important;
+}
+.ppm-generator-btn:hover {
+  background:rgba(var(--ppm-accent-rgb,212,175,55),.16) !important;
+  border-color:var(--ppm-accent, #d4af37) !important;
+}
+.ppm-generator-btn .ppm-icon-inline { width:13px !important; height:13px !important; }
+
+/* v2.3.53 — CONTENT TEXT CONTRAST */
+.ppm-dropdown, .ppm-save-toast, .ppm-pin-input { color: var(--ppm-text, #FFFFFF) !important; }
+.ppm-dropdown :where(h1,h2,h3,h4,h5,h6,p,span,label,small,strong,b,li,.ppm-item-title,.ppm-item-sub,.ppm-item-age,.ppm-dropdown-header,.ppm-dropdown-action) { color: var(--ppm-text, #FFFFFF) !important; }
