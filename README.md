@@ -11,7 +11,8 @@ to your own Google Drive.
 - Encrypted vault (master password, PIN and fingerprint unlock on Android)
 - Autofill on real login forms only — never on payment, message or search fields
 - Generate-password chip only on signup Set/Repeat password fields
-- TOTP (authenticator) codes, with a code-only option on TOTP fields
+- **Free and unlimited** credentials and TOTP (authenticator) codes — no limits, no premium lock
+- TOTP code-only option on TOTP fields
 - Secure notes with masked secrets
 - Save prompt when you type a new credential
 - Continue with Google: encrypted backup in your Google Drive app folder,
