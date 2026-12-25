@@ -32,6 +32,10 @@ class MainActivity : FlutterActivity() {
     private var clipboardClearRunnable: Runnable? = null
     private var pendingDriveResult: MethodChannel.Result? = null
     private var pendingQrResult: MethodChannel.Result? = null
+    private var pendingImportResult: MethodChannel.Result? = null
+    private var pendingImportMaster: String? = null
+    private var pendingImportBackupPw: String? = null
+    private var pendingImportText: String? = null
     private var driveAuthInFlight = false
 
     companion object {
@@ -43,6 +47,7 @@ class MainActivity : FlutterActivity() {
         private const val DRIVE_AUTH_REQUEST = 4713
         private const val QR_SCAN_REQUEST = 4714
         private const val QR_UPLOAD_REQUEST = 4715
+        private const val IMPORT_FILE_REQUEST = 4716
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -219,6 +224,29 @@ class MainActivity : FlutterActivity() {
             }
             return
         }
+        if (requestCode == IMPORT_FILE_REQUEST) {
+            val result = pendingImportResult; pendingImportResult = null
+            val master = pendingImportMaster; pendingImportMaster = null
+            val backupPw = pendingImportBackupPw; pendingImportBackupPw = null
+            if (result == null) return
+            if (resultCode != RESULT_OK || data?.data == null) { result.error("PS", "Import cancelled — koi file select nahi hui.", null); return }
+            val uri = data.data!!
+            cryptoExecutor.execute {
+                try {
+                    val text = contentResolver.openInputStream(uri)?.use { input ->
+                        val bytes = input.readBytes()
+                        if (bytes.size > 25_000_000) throw Exception("Backup file bohat bari hai (25 MB se zyada).")
+                        String(bytes, Charsets.UTF_8)
+                    } ?: throw Exception("File parhi nahi gayi — file dobara select karo.")
+                    pendingImportText = text
+                    val protected = try { JSONObject(text.trim().trimStart('\uFEFF')).optBoolean("encrypted") } catch (t: Throwable) { false }
+                    mainHandler.post { result.success(if (protected) "protected" else "ready") }
+                } catch (t: Throwable) {
+                    mainHandler.post { result.error("PS", t.message ?: "Import failed", null) }
+                }
+            }
+            return
+        }
         if (requestCode != DRIVE_AUTH_REQUEST) return
         try {
             val res = Identity.getAuthorizationClient(this).getAuthorizationResultFromIntent(data)
@@ -227,6 +255,66 @@ class MainActivity : FlutterActivity() {
             else finishDrive(null, "Google sign-in was not completed — please try again.")
         } catch (e: ApiException) { finishDrive(null, googleAuthError(e)) }
           catch (t: Throwable) { finishDrive(null, "Google sign-in failed — please try again.") }
+    }
+
+    /** v3.3.20: backup file import. Accepts extension export
+     *  {appName,formatVersion,vault:{salt,vaultKeyEncByMP,encryptedVault}},
+     *  Drive backup (same nested shape), flat Android meta, and
+     *  password-protected extension export {encrypted:true,salt,payload}.
+     *  Master password is verified by decrypting before anything saves. */
+    private fun importBackupText(rawText: String, master: String, backupPw: String): String {
+        if (master.isEmpty()) throw Exception("Master password likho — usi se backup khulega.")
+        var root = try { JSONObject(rawText.trim().trimStart('\uFEFF')) }
+            catch (t: Throwable) { throw Exception("Ye PRO SECURITY backup file nahi lagti — sahi .json file select karo.") }
+        if (root.optBoolean("encrypted")) {
+            val effectiveBackupPw = if (backupPw.isEmpty()) master else backupPw
+            val salt = VaultCrypto.saltFromJson(root.optJSONArray("salt"))
+            if (salt.size < 8) throw Exception("Protected backup ka data kharab hai.")
+            val iterations = root.optInt("iterations", 100000)
+            if (iterations < 100000 || iterations > 10000000) throw Exception("Protected backup ki settings ghalat hain.")
+            val plain = try {
+                val key = VaultCrypto.pbkdf2(effectiveBackupPw, salt, iterations)
+                try { VaultCrypto.decryptPayload(root.optString("payload"), key) } finally { key.fill(0) }
+            } catch (t: Throwable) { throw Exception("Password ghalat hai — encrypted file nahi khuli. Kuch import nahi hua, vault add nahi hua.") }
+            root = try { JSONObject(String(plain, Charsets.UTF_8)) }
+                catch (t: Throwable) { throw Exception("Protected backup khula lekin andar ka data sahi nahi.") }
+                finally { plain.fill(0) }
+        }
+        if (root.has("appName") && root.optString("appName") != "PRO SECURITY")
+            throw Exception("Ye PRO SECURITY ki backup file nahi hai.")
+        val v = root.optJSONObject("vault") ?: root
+        val saltArr = v.optJSONArray("salt")
+        val wrapped = v.optString("vaultKeyEncByMP")
+        val encryptedVault = v.optString("encryptedVault")
+        if (saltArr == null || saltArr.length() < 8 || saltArr.length() > 128 || wrapped.isEmpty() || encryptedVault.isEmpty())
+            throw Exception("Backup file mein vault nahi mila — extension se Export ki hui .json file select karo.")
+        val iterations = v.optInt("pbkdf2Iterations", 100000)
+        if (iterations < 100000 || iterations > 10000000) throw Exception("Backup ki security settings ghalat hain.")
+        // Verify master password BEFORE replacing anything.
+        val vaultKeyRaw = try {
+            VaultCrypto.unwrapVaultKey(wrapped, master, VaultCrypto.saltFromJson(saltArr), iterations)
+        } catch (t: Throwable) { throw Exception("Master password ghalat hai — kuch import nahi hua.") }
+        val plainVault = try { VaultCrypto.decryptVault(encryptedVault, vaultKeyRaw) }
+            catch (t: Throwable) { throw Exception("Backup file kharab hai — vault nahi khula. Kuch import nahi hua.") }
+            finally { vaultKeyRaw.fill(0) }
+        // Keep previous vault recoverable, then restore.
+        val oldMeta = VaultStore.loadMeta(this)
+        if (oldMeta != null) getSharedPreferences("prosecurity_native", Context.MODE_PRIVATE)
+            .edit().putString("vaultBackupSlot", oldMeta.toString()).commit()
+        val meta = JSONObject()
+        meta.put("salt", saltArr); meta.put("vaultKeyEncByMP", wrapped)
+        meta.put("encryptedVault", encryptedVault); meta.put("pbkdf2Iterations", iterations)
+        VaultStore.saveMeta(this, meta.toString())
+        VaultStore.clearMatchMetadata(this)
+        VaultStore.clearFingerprintWrap(this)
+        vaultKey?.fill(0); vaultKey = null
+        val notes = root.opt("notes")
+        if (notes is String && notes.isNotEmpty())
+            getSharedPreferences("prosecurity_native", Context.MODE_PRIVATE)
+                .edit().putString("pendingDriveNotes", notes).commit()
+        VaultStore.setDrivePending(this, true)
+        val count = (plainVault.optJSONArray("logins")?.length() ?: 0)
+        return "Backup import ho gaya ($count logins). Ab master password se unlock karo, phir Settings se Sync now karke Google Drive par backup bhej do."
     }
     private fun finishDrive(token: String?, error: String?) {
         driveAuthInFlight = false
@@ -250,8 +338,8 @@ class MainActivity : FlutterActivity() {
         val localMeta = VaultStore.loadMeta(this)
         if (fileId == null) {
             if (localMeta == null) {
-                VaultStore.saveDriveState(this, true, email, 0, false)
-                return "Google connected. No backup in Drive yet — create your vault and it will back up."
+                VaultStore.saveDriveState(this, true, email, 0, true)
+                return "Google connected, lekin is account ke app folder mein backup nahi mila. Backup pehle wali Google connection se bana tha to extension mein Sync now karo, ya yahan vault unlock/create karo — backup khud ban jayega. Kuch overwrite nahi hua."
             }
             DriveSync.upload(token, null, DriveSync.buildBackup(localMeta, null))
             VaultStore.saveDriveState(this, true, email, System.currentTimeMillis(), false)
@@ -278,12 +366,12 @@ class MainActivity : FlutterActivity() {
         }
         if (!DriveSync.sameIdentity(localMeta, remoteVault)) {
             VaultStore.saveDriveState(this, true, email, VaultStore.driveLastSyncAt(this), true)
-            throw Exception("Drive holds a different vault. Nothing was overwritten — local vault kept.")
+            throw Exception("Backup found in Google Drive, lekin woh doosra vault hai. Nothing was overwritten — local vault kept.")
         }
         if (key == null) {
             VaultStore.saveDriveState(this, true, email, VaultStore.driveLastSyncAt(this),
                 VaultStore.drivePending(this))
-            return "Google connected. Unlock your vault, then tap Sync now."
+            return "Backup found in Google Drive. Unlock your vault, then tap Sync now."
         }
         // Same vault, unlocked: merge remote into local, save, upload.
         val localPlain = VaultCrypto.decryptVault(localMeta.getString("encryptedVault"), key)
@@ -591,15 +679,31 @@ class MainActivity : FlutterActivity() {
                             result.success(true)
                         }
                         "exportMeta" -> result.success(VaultStore.loadMeta(this)?.toString())
+                        "importBackupFile" -> {
+                            pendingImportResult = result
+                            pendingImportMaster = call.argument<String>("masterPassword") ?: ""
+                            pendingImportBackupPw = call.argument<String>("backupPassword") ?: ""
+                            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+                                .setType("*/*")
+                                .putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/json", "text/plain", "*/*"))
+                                .addCategory(Intent.CATEGORY_OPENABLE)
+                            startActivityForResult(intent, IMPORT_FILE_REQUEST)
+                        }
+                        "importBackupConfirm" -> {
+                            val text = pendingImportText ?: throw Exception("Pehle backup file select karo.")
+                            val master = call.argument<String>("masterPassword") ?: ""
+                            val backupPw = call.argument<String>("backupPassword") ?: ""
+                            runBg(result) {
+                                val msg = importBackupText(text, master, backupPw)
+                                pendingImportText = null
+                                msg
+                            }
+                        }
                         "importMeta" -> {
                             val json = call.argument<String>("meta") ?: ""
-                            val meta = JSONObject(json)
-                            if (!meta.has("encryptedVault") || !meta.has("vaultKeyEncByMP")) {
-                                throw Exception("Not a PRO SECURITY backup")
-                            }
-                            VaultStore.saveMeta(this, meta.toString())
-                            VaultStore.clearMatchMetadata(this)
-                            result.success(true)
+                            val master = call.argument<String>("masterPassword") ?: ""
+                            val backupPw = call.argument<String>("backupPassword") ?: ""
+                            runBg(result) { importBackupText(json, master, backupPw) }
                         }
                         "driveStatus" -> result.success(mapOf(
                             "connected" to VaultStore.driveConnected(this),

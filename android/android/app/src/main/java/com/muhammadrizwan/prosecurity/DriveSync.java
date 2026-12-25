@@ -57,13 +57,27 @@ final class DriveSync {
     }
 
     static String findFileId(String token) throws Exception {
-        String q = URLEncoder.encode("name='" + FILENAME + "' and trashed=false", "UTF-8");
+        // List the whole app folder (newest first), not only exact name:
+        // backup made by extension/older build may carry a name variant.
+        // NOTE: appDataFolder is scoped to the Google project/app, so a
+        // backup created under a previous project is not visible here.
         JSONObject o = new JSONObject(request(token, "GET",
-            "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=" + q
-                + "&fields=files(id,modifiedTime)&pageSize=5", null, null));
+            "https://www.googleapis.com/drive/v3/files?spaces=appDataFolder"
+                + "&fields=files(id,name,modifiedTime)&pageSize=50"
+                + "&orderBy=modifiedTime%20desc", null, null));
         JSONArray files = o.optJSONArray("files");
-        return files != null && files.length() > 0
-            ? files.getJSONObject(0).optString("id", null) : null;
+        if (files == null) return null;
+        String fallback = null;
+        for (int i = 0; i < files.length(); i++) {
+            JSONObject f = files.optJSONObject(i);
+            if (f == null) continue;
+            String name = f.optString("name", "");
+            if (FILENAME.equals(name)) return f.optString("id", null);
+            if (fallback == null && name.toLowerCase().contains("pro-security")
+                    && name.toLowerCase().endsWith(".json"))
+                fallback = f.optString("id", null);
+        }
+        return fallback;
     }
 
     static JSONObject download(String token, String fileId) throws Exception {

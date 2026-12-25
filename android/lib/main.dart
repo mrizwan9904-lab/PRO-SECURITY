@@ -322,10 +322,12 @@ class _S extends State<Home> with WidgetsBindingObserver {
   bool autofillEnabled=false; String autofillDiag='';
   String driveEmail=''; int driveLastSyncAt=0;
   final secret = TextEditingController();
+  final confirmSecret = TextEditingController();
+  bool showSecret=false, showConfirm=false;
   @override void initState() { super.initState(); WidgetsBinding.instance.addObserver(this); genPass = generate();
     _initApp();
   }
-  @override void dispose() { WidgetsBinding.instance.removeObserver(this); secret.dispose(); super.dispose(); }
+  @override void dispose() { WidgetsBinding.instance.removeObserver(this); secret.dispose(); confirmSecret.dispose(); super.dispose(); }
   @override void didChangeAppLifecycleState(AppLifecycleState state) {
     if (!autoLockEnabled || _suppressAutoLock) return;
     if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
@@ -419,11 +421,48 @@ class _S extends State<Home> with WidgetsBindingObserver {
     } on PlatformException catch (e) { toast(e.message ?? 'Google sign-in failed'); }
     finally { _suppressAutoLock = false; if (mounted) setState(() => driveBusy = false); }
   }
+  Future<void> importBackupFile() async {
+    // Flow: Continue with Google -> Import backup file (file select)
+    // -> master password prompt -> verify -> vault restored -> Sync now.
+    _suppressAutoLock = true;
+    String? state;
+    try {
+      state = await ch.invokeMethod<String>('importBackupFile', {'masterPassword': '', 'backupPassword': ''});
+    } on PlatformException catch (e) { toast(e.message ?? 'Import failed'); _suppressAutoLock = false; return; }
+    final master = TextEditingController(); final backupPw = TextEditingController();
+    final ok = await showDialog<bool>(context: context, builder: (_) => AlertDialog(
+      title: const Text('Master password'),
+      content: Column(mainAxisSize: MainAxisSize.min, children: [
+        const Text('File mil gayi. Apna master password likho — sahi hua to vault add/restore ho jayega, ghalat hua to kuch import nahi hoga.'),
+        const SizedBox(height: 12),
+        TextField(controller: master, obscureText: true, autofocus: true,
+          decoration: const InputDecoration(labelText: 'Master password')),
+        if (state == 'protected') ...[
+          const SizedBox(height: 12),
+          TextField(controller: backupPw, obscureText: true,
+            decoration: const InputDecoration(labelText: 'File password (agar master se alag hai)')),
+        ],
+      ]),
+      actions: [TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+        FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Restore vault'))]));
+    if (ok != true) { _suppressAutoLock = false; return; }
+    if (master.text.isEmpty) { toast('Master password likho'); _suppressAutoLock = false; return; }
+    try {
+      final msg = await ch.invokeMethod<String>('importBackupConfirm',
+        {'masterPassword': master.text, 'backupPassword': backupPw.text});
+      final v = await ch.invokeMethod<bool>('hasVault');
+      if (mounted) setState(() { hasVault = v ?? true; vault = null; });
+      await refreshBio(); await refreshDrive();
+      toast(msg ?? 'Vault restore ho gaya — master password se unlock karo');
+    } on PlatformException catch (e) { toast(e.message ?? 'Import failed'); }
+    finally { _suppressAutoLock = false; master.clear(); backupPw.clear(); }
+  }
   Future<void> unlockBio() async {
     _suppressAutoLock = true;
     try { final v = await ch.invokeMethod<String>('unlockBiometric');
       if (mounted) setState(() => vault = repairVault(jsonDecode(v!) as Map<String,dynamic>));
       secret.clear();
+      if (driveConnected && !driveBusy) continueWithGoogle();
     } on PlatformException catch (e) { toast(e.message ?? 'Fingerprint nahi laga — PIN / master password use karo'); }
     finally { _suppressAutoLock = false; }
   }
@@ -514,11 +553,16 @@ class _S extends State<Home> with WidgetsBindingObserver {
   }
   void toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m), behavior: SnackBarBehavior.floating));
   Future<void> unlock() async {
+    if (hasVault != true) {
+      if (secret.text.isEmpty) { toast('Master password likho'); return; }
+      if (secret.text != confirmSecret.text) { toast('Master password aur Confirm master password match nahi karte — dono ek jaise likho'); return; }
+    }
     try {
       final s = hasVault == true
         ? await ch.invokeMethod<String>('unlock', {'secret': secret.text})
         : await ch.invokeMethod<String>('createVault', {'password': secret.text});
-      setState(() => vault = repairVault(jsonDecode(s!) as Map<String,dynamic>)); secret.clear(); offerEnableBio();
+      setState(() => vault = repairVault(jsonDecode(s!) as Map<String,dynamic>)); secret.clear(); confirmSecret.clear(); offerEnableBio();
+      if (driveConnected && !driveBusy) continueWithGoogle();
     } on PlatformException catch (e) { toast(e.message ?? 'Wrong password / PIN'); }
   }
   static const _words = [
@@ -1027,7 +1071,7 @@ class _S extends State<Home> with WidgetsBindingObserver {
       Card(child: ListTile(leading: const Icon(Icons.cloud_sync, color: gold),
         title: const Text('Google Drive sync', style: TextStyle(fontWeight: FontWeight.w600)),
         subtitle: Text(driveConnected
-          ? 'Connected${driveEmail.isNotEmpty ? ' · $driveEmail' : ''}${drivePending ? ' · Pending sync' : ' · Synced ✓'}'
+          ? 'Connected${driveEmail.isNotEmpty ? ' · $driveEmail' : ''}${drivePending ? ' · Pending sync' : driveLastSyncAt == 0 ? ' · No backup yet' : ' · Synced ✓'}'
           : 'Continue with Google — encrypted backup sync'),
         trailing: Wrap(children: [
           FilledButton(onPressed: driveBusy ? null : continueWithGoogle,
@@ -1038,21 +1082,16 @@ class _S extends State<Home> with WidgetsBindingObserver {
         ]))),
       Card(child: ListTile(leading: const Icon(Icons.backup, color: gold),
         title: const Text('Backup file', style: TextStyle(fontWeight: FontWeight.w600)),
-        subtitle: const Text('Encrypted backup export / import (clipboard)'),
+        subtitle: const Text('Extension / Drive backup .json file import karo'),
         trailing: Wrap(children: [
           TextButton(onPressed: () async {
             final meta = await ch.invokeMethod<String>('exportMeta');
             await copySensitive(meta ?? '', 'Encrypted backup copied');
           }, child: const Text('Export')),
-          TextButton(onPressed: () async {
-            final data = await Clipboard.getData('text/plain');
-            try { await ch.invokeMethod('importMeta', {'meta': data?.text ?? ''});
-              toast('Backup imported — lock karke dobara unlock karo');
-            } on PlatformException catch (e) { toast(e.message ?? 'Import failed'); }
-          }, child: const Text('Import')),
+          FilledButton(onPressed: importBackupFile, child: const Text('Import file')),
         ]))),
       Card(child: ListTile(leading: const Icon(Icons.shield, color: gold),
-        title: const Text('PRO SECURITY v3.3.18 (Flutter)', style: TextStyle(fontWeight: FontWeight.w600)),
+        title: const Text('PRO SECURITY v3.3.20 (Flutter)', style: TextStyle(fontWeight: FontWeight.w600)),
         subtitle: const Text('Developed by Muhammad Rizwan\nmrizwan9904@gmail.com\nAll rights reserved'),
         trailing: CircleAvatar(radius: 28,
           backgroundImage: MemoryImage(base64Decode(developerPicB64))))),
@@ -1068,9 +1107,21 @@ class _S extends State<Home> with WidgetsBindingObserver {
         const Text('PRO SECURITY', textAlign: TextAlign.center, style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
         const Text('Your passwords, protected', textAlign: TextAlign.center, style: TextStyle(color: Colors.grey)),
         const SizedBox(height: 32),
-        TextField(controller: secret, obscureText: true,
-          decoration: InputDecoration(labelText: hasVault! ? 'Master password / PIN' : 'Create master password', prefixIcon: const Icon(Icons.lock)),
-          onSubmitted: (_) => unlock()),
+        TextField(controller: secret, obscureText: !showSecret,
+          decoration: InputDecoration(labelText: hasVault! ? 'Master password / PIN' : 'Master password', prefixIcon: const Icon(Icons.lock),
+            suffixIcon: IconButton(icon: Icon(showSecret ? Icons.visibility_off : Icons.visibility),
+              tooltip: showSecret ? 'Hide password' : 'Show password',
+              onPressed: () => setState(() => showSecret = !showSecret))),
+          onSubmitted: (_) => hasVault! ? unlock() : null),
+        if (!hasVault!) ...[
+          const SizedBox(height: 12),
+          TextField(controller: confirmSecret, obscureText: !showConfirm,
+            decoration: InputDecoration(labelText: 'Confirm master password', prefixIcon: const Icon(Icons.lock_outline),
+              suffixIcon: IconButton(icon: Icon(showConfirm ? Icons.visibility_off : Icons.visibility),
+                tooltip: showConfirm ? 'Hide password' : 'Show password',
+                onPressed: () => setState(() => showConfirm = !showConfirm))),
+            onSubmitted: (_) => unlock()),
+        ],
         const SizedBox(height: 16),
         FilledButton(onPressed: unlock, style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
           child: Text(hasVault! ? 'Unlock with PIN / master password' : 'Create vault')),
@@ -1087,6 +1138,10 @@ class _S extends State<Home> with WidgetsBindingObserver {
             child: Text('Pehle se backup hai? Continue with Google se restore karo.',
               textAlign: TextAlign.center, style: TextStyle(color: Colors.grey, fontSize: 12))),
         ],
+        const SizedBox(height: 12),
+        OutlinedButton.icon(icon: const Icon(Icons.upload_file), label: const Text('Import backup file'),
+          style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
+          onPressed: importBackupFile),
         if (hasVault! && bioAvailable && bioEnabled) ...[
           const SizedBox(height: 12),
           OutlinedButton.icon(icon: const Icon(Icons.fingerprint), label: const Text('Use fingerprint'),
@@ -1101,7 +1156,7 @@ class _S extends State<Home> with WidgetsBindingObserver {
       appBar: AppBar(title: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const Text('PRO SECURITY', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           Text(titles[tab], style: const TextStyle(fontSize: 12, color: Colors.grey))]),
-        actions: [Chip(label: Text(driveConnected ? (drivePending ? 'Pending sync' : 'Synced ✓') : 'Local vault', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
+        actions: [Chip(label: Text(driveConnected ? (drivePending ? 'Pending sync' : driveLastSyncAt == 0 ? 'No backup yet' : 'Synced ✓') : 'Local vault', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
             backgroundColor: const Color(0xFFF3EBD6), side: BorderSide.none, visualDensity: VisualDensity.compact),
           TextButton.icon(icon: const Icon(Icons.lock, size: 18), label: const Text('Lock now'),
           onPressed: () async { await ch.invokeMethod('lock'); setState(() => vault = null); _bioAutoTried = false; await refreshBio(); if (bioAvailable && bioEnabled) unlockBio(); })]),
